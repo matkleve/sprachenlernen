@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { readActiveMeaningRecall } from "./readActiveMeaningRecall";
+import { readActiveMeaningRecall } from "@/lib/db/active-meaning-recall";
 
 vi.mock("@/lib/db/learner-pools", () => ({
   poolForActiveLanguage: vi.fn(),

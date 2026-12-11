@@ -8,14 +8,12 @@ import {
   routeEscapeDestination,
   routeEscapeHref,
 } from "@/features/app-shell/resolve-route-escape";
+import type { RouteEscape } from "@/lib/platform/error-boundary";
 import { routes } from "@/lib/routes";
 
 import { useShellDestinations } from "./use-shell-destinations";
 
-export type RouteEscape = {
-  href: string;
-  label: string;
-};
+export type { RouteEscape };
 
 function isDestinationRoute(pathname: string): boolean {
   return (

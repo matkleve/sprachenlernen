@@ -11,7 +11,11 @@ import {
 } from "@/lib/errors";
 import { routes } from "@/lib/routes";
 
-export type { RouteEscape } from "@/features/app-shell/use-route-escape";
+/** Where an error surface offers to send the reader instead of retrying. */
+export type RouteEscape = {
+  href: string;
+  label: string;
+};
 
 /** Throw from server or client when you already have a full HandledError. */
 export class AppError extends Error {

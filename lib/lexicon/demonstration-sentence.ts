@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { getSpokenLanguage } from "@/lib/db/profiles";
-import { readActiveMeaningRecall } from "@/features/method-menu/readActiveMeaningRecall";
+import { readActiveMeaningRecall } from "@/lib/db/active-meaning-recall";
 import { sentenceTranslationKey } from "@/lib/lexicon/description-keys";
 import { resolveDescription } from "@/lib/lexicon/gloss-resolver";
 import { newTask, type Task } from "@/lib/review/scheduler";

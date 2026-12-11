@@ -25,12 +25,8 @@ const isLabRoute = (f) =>
   f.startsWith("app/(app)/profile/dev/") ||
   /^app\/\(app\)\/[a-z-]*bisect\//.test(f);
 
-// Known upward imports, frozen so the list can only shrink. Remove an entry in
-// the same change that fixes it (issue #215).
-const KNOWN_UPWARD = new Set([
-  "lib/platform/error-boundary.ts → @/features/app-shell/use-route-escape",
-  "lib/lexicon/demonstration-sentence.ts → @/features/method-menu/readActiveMeaningRecall",
-]);
+// No upward import is tolerated: the list emptied with issue #215 and stays empty.
+const KNOWN_UPWARD = new Set([]);
 
 const IMPORT = /(?:from|import)\s*\(?\s*["']([^"']+)["']/g;
 
