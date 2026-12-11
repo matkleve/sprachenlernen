@@ -104,3 +104,12 @@ When updating links, replace any of:
 - old numbered filename in cross-refs within old study cross-refs → `STUDY-NNN` filenames
 
 Prose references like `study/34 §3` → `DR-035-review-report-and-acknowledgement-ux.md §3`.
+
+## Late arrivals (2026-12-11)
+
+Chapters 49–56 (the learner-intent → Lernwelt chain) were written after the
+migration in the old numbering. They graduated into
+[`learner-world.md`](../specs/service/learner-world.md) and
+[`learner-world-setup.md`](../specs/feature/learner-world-setup.md), so they
+moved to `study/archive/ARCH-049` … `ARCH-056` under their old numbers. Old
+citations `study/49` … `study/56` mean those files.

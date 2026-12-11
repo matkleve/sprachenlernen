@@ -497,7 +497,7 @@ material setup** (T-W10a / T-E7) shipped 2026-08-18. **What is not:** reading
 runner remainder (T-W10 — comprehension + sentence translation on source
 detail); **T-W20** Words mixed-deck UX + `deck` filter (revised 2026-08-20); **T-W21** form explanations;
 **T-W22** session sampling (UC-079); **T-W23–T-W26** Lernwelt (UC-019 —
-[`study/56`](study/56-lernwelt-single-choice.md));
+[`ARCH-056`](study/archive/ARCH-056-lernwelt-single-choice.md));
 **T-W5** per-cell Progress breakdown; **T-W6** full form practice; most hosted exercise runners
 (6 of 34 built — see [`METHOD-IMPLEMENTATION-MATRIX.md`](METHOD-IMPLEMENTATION-MATRIX.md)).
 
