@@ -12,7 +12,7 @@ import {
 import { filterSchedulableCards } from "@/lib/forms/form-recall-staging";
 import { loadSpanishMeaningRecallDeck } from "@/lib/lexicon/starter-deck";
 import { loadLemmaTable } from "@/lib/lexicon/lemma-table";
-import { applyReview, newTask as schedulerNewTask } from "@/lib/review/scheduler";
+import { newTask as schedulerNewTask } from "@/lib/review/scheduler";
 import { bucketForTask } from "@/lib/progress/vocabulary-snapshot";
 
 describe("form-recall pool", () => {

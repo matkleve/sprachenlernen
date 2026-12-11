@@ -1,6 +1,5 @@
 import type { MethodEntry } from "@/lib/methods/method-catalogue";
 import { hasExerciseRecipe } from "@/lib/exercise/exercise-recipe-built";
-import { resolveVariantMinutes } from "@/lib/methods/method-session-budget";
 import { type ReviewDeck, parseReviewDeck } from "@/lib/review/review-deck";
 import { routes } from "@/lib/routes";
 

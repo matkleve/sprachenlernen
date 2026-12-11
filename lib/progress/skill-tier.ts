@@ -7,7 +7,6 @@ import type { EvidenceGrade, MethodEntry, Skill } from "@/lib/methods/method-cat
 import { SKILLS } from "@/lib/methods/method-catalogue";
 import {
   type ContributionLevel,
-  type SkillMark,
   isWeakTrains,
   skillMarksForMethod,
 } from "@/lib/methods/method-skill-badges";

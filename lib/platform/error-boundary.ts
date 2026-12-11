@@ -9,7 +9,6 @@ import {
   type ErrorCode,
   type HandledError,
 } from "@/lib/errors";
-import { routes } from "@/lib/routes";
 
 /** Where an error surface offers to send the reader instead of retrying. */
 export type RouteEscape = {

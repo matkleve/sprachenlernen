@@ -4,19 +4,14 @@
  */
 import type { DeliveryGate } from "@/lib/content/adaptation-delivery";
 import {
-  computeCoverage,
-  sourceText,
   type ComfortBand,
   type CoverageResult,
   type Source,
 } from "@/lib/content/coverage";
 import { learnerPrivateLicence } from "@/lib/content/content-ingestion";
 import { DEFAULT_EXTENSIVE_READING_SOURCE_ID, DEFAULT_PARTIAL_DICTATION_SOURCE_ID } from "@/lib/content/content-source-constants";
-import type { LearnerWorldId } from "@/lib/learner/learner-world";
-import { pickAppPickSource, pickTopicSource } from "@/lib/methods/material-source-pick";
 import type { MaterialTopic, MethodEntry } from "@/lib/methods/method-catalogue";
 import type { MaterialUnitId } from "@/lib/content/material-unit";
-import type { Lexicon } from "@/lib/lexicon/lexicon";
 import type { RecipeVariantId } from "@/lib/exercise/recipe/types";
 import { variantIdForMaterialSetup } from "@/lib/exercise/recipe/variant";
 
