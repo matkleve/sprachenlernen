@@ -42,7 +42,7 @@ remains the default when `budgetMinutes` is omitted.
 | 3 | More than 15 due | Returns **15** — overdue tasks weighted up by days past `due` and by `frequencyRank` (T-W12, [`session-sampling.supplement.md`](session-sampling.supplement.md)); never a backlog |
 | 4 | Fewer than 15 due + new available | Fills with new tasks in frequency order until 15 or pool exhausted |
 | 5 | Pool smaller than session length | Returns every card in the pool — never invents cards |
-| 6 | Two Tasks of one Word both due | Includes the more overdue one; the other stays due for the next session |
+| 6 | Two Tasks of one Word both due | Includes the one with the higher sampling weight; the other stays due for the next session |
 | 7 | `deck=form` | Pool is restricted to `form-recall` Tasks before due/new selection; sibling rule applies within that subset |
 | 8 | `deck=meaning` | Pool restricted to `meaning-recall` Tasks only |
 | 9 | `deck=mixed` or omitted | Current behaviour — both task types compete; sibling rule applies |
@@ -54,8 +54,8 @@ slots to meaning-recall Tasks.
 
 **Sibling rule (2026-08-12):** FSRS sets each Task's `due` date independently.
 When building a session, if meaning-recall and form-recall for the same Word are
-both due, **only one enters this session** — whichever sorts first (earlier
-`due`, then lower `frequencyRank`). The sibling remains due and can appear in the
+both due, **only one enters this session** — the one with the higher sampling
+weight ([`session-sampling.md`](session-sampling.md)). The sibling remains due and can appear in the
 **next** session. This is not a fixed card count or fixed day gap; it prevents
 the same word twice in one 15-card run. Same-Task requeue after `again`/`hard`
 (UC-071) is separate and handled in the review session, not here.
@@ -101,8 +101,9 @@ calls the database.
       and each `taskId` is unique.
 - [ ] Given a task with reviews that make it due now, when `buildSession` runs,
       then that task appears before any task with no reviews.
-- [ ] Given 20 tasks all due now, when `buildSession` runs, then 15 return and
-      they are the 15 with the earliest `due` values.
+- [x] Given more tasks overdue than fit, when `buildSession` runs, then 15
+      return, drawn by weight — the frequent half of the overdue pile more often
+      (T-W12, `session-sampling.acceptance.test.ts` AC-15).
 - [ ] Given a pool of 10 cards, when `buildSession` runs, then 10 return and
       no error is thrown.
 - [ ] Given meaning-recall and form-recall for the same `wordId` both due,

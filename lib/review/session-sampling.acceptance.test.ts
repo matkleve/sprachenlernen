@@ -26,6 +26,7 @@ const SAMPLING_REASONS: SamplingReason[] = [
   "new-throttled",
   "form-staging",
   "frequency",
+  "overdue",
 ];
 
 function mulberry32(seed: number): () => number {
@@ -433,7 +434,7 @@ describe("break return acceptance (T-W12, UC-006)", () => {
     const frequent = taskWithDue(0.7, -20, now, "a");
     const rare = taskWithDue(0.7, -20, now, "b");
     const wins = firstPickCount({ rank: 10, task: frequent }, { rank: 2000, task: rare }, now, 2000, 11);
-    expect(wins).toBeGreaterThan(1030);
+    expect(wins).toBeGreaterThan(1500);
   });
 
   it("AC-13: being overdue never lowers a weight, whatever the rank", () => {
@@ -453,6 +454,23 @@ describe("break return acceptance (T-W12, UC-006)", () => {
     }
   });
 
+  it("AC-13b: with the pile's rank shares, being overdue still never lowers a weight", () => {
+    for (const share of [0, 0.5, 1]) {
+      const context = monteCarloContext(now, mulberry32(1), {
+        overdueRankShareByTaskId: new Map([["es:a:meaning-recall", share]]),
+      });
+      const overdue = weightCandidate(
+        { card: baseCard(900, "a"), task: taskWithDue(0.7, -0.001, now, "a"), isNew: false },
+        context,
+      );
+      const twin = weightCandidate(
+        { card: baseCard(900, "a"), task: taskWithDue(0.7, 3, now, "a"), isNew: false },
+        context,
+      );
+      expect(overdue.weight).toBeGreaterThanOrEqual(twin.weight);
+    }
+  });
+
   it("AC-14: the overdue boost is capped — a year away weighs like a month", () => {
     const context = monteCarloContext(now, mulberry32(1));
     const weigh = (days: number) =>
@@ -462,5 +480,52 @@ describe("break return acceptance (T-W12, UC-006)", () => {
       ).weight;
     expect(weigh(300)).toBeCloseTo(weigh(30), 10);
     expect(weigh(30)).toBeGreaterThan(weigh(5));
+  });
+
+  it("AC-15: after a break a session draws the frequent half of the overdue pile more often", () => {
+    const pool: StarterCard[] = [];
+    const tasks: Record<string, Task> = {};
+    for (let rank = 1; rank <= 200; rank += 1) {
+      const card = baseCard(rank);
+      pool.push(card);
+      tasks[card.taskId] = taskWithDue(0.7, -20, now, card.lemma);
+    }
+    let frequentHalf = 0;
+    let drawn = 0;
+    for (let trial = 0; trial < 200; trial += 1) {
+      const session = buildSession(pool, tasks, now, 15, {
+        sampling: monteCarloContext(now, mulberry32(500 + trial)),
+      });
+      expect(session).toHaveLength(15);
+      for (const entry of session) {
+        drawn += 1;
+        if (entry.frequencyRank <= 100) frequentHalf += 1;
+      }
+    }
+    // Expected ≈ 0.65 (weights fall linearly from 4× to 1× across the pile);
+    // 0.5 without the frequency term. 3000 draws put the noise near ±0.01.
+    expect(frequentHalf / drawn).toBeGreaterThan(0.6);
+    expect(frequentHalf / drawn).toBeLessThan(0.75);
+  });
+
+  it("AC-16: a card picked for being overdue says so", () => {
+    const [picked] = sampleSession({
+      candidates: [
+        { card: baseCard(5, "a"), task: taskWithDue(0.7, -20, now, "a"), isNew: false },
+        { card: baseCard(9, "b"), task: taskWithDue(0.7, -20, now, "b"), isNew: false },
+      ],
+      context: monteCarloContext(now, mulberry32(3)),
+      sessionLength: 1,
+    });
+    expect(picked?.reason).toBe("overdue");
+  });
+
+  it("AC-17: a task without a usable due date cannot poison the draw", () => {
+    const broken = { ...taskWithDue(0.5, -5, now, "x"), due: Number.NaN };
+    const weighted = weightCandidate(
+      { card: baseCard(3, "x"), task: broken, isNew: false },
+      monteCarloContext(now, mulberry32(1)),
+    );
+    expect(Number.isFinite(weighted.weight)).toBe(true);
   });
 });

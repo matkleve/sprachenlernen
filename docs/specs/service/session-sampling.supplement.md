@@ -26,24 +26,30 @@ uᵢ = max(ε, 1 − Rᵢ(now))
 
 `Rᵢ` from [`scheduler.md`](scheduler.md) `retrievability(task, now)` on the rebuilt task.
 
+Replaces binary `due ≤ now`: a card with `due` tomorrow but `R = 0.88` can still
+appear, with lower weight than `R = 0.55`.
+
 ### Break return `oᵢ` (T-W12, UC-006)
 
 For a reviewed task past its `due`, with `d = min(daysOverdue, D)`:
 
 ```
-oᵢ = (1 + α·d) × (1 + κ · min(1, d / G) / (1 + ln(frequencyRank)))
+oᵢ = (1 + α·d) × (1 + κ · min(1, d / G) · qᵢ)
 ```
 
-`oᵢ = 1` for new tasks and tasks not yet due. Defaults `α = 0.08`, `D = 30`,
-`κ = 1`, `G = 7` (the gap that counts as a break in UC-006).
+`qᵢ` is the share of the **other overdue candidates** that are rarer than `i`:
+1 for the most frequent overdue lemma, 0 for the rarest, 0 when fewer than two
+are overdue. `oᵢ = 1` for new tasks, tasks not yet due, and a missing `due`.
+Defaults `α = 0.08`, `D = 30`, `κ = 3`, `G = 7` (UC-006's break gap).
 
-**`oᵢ ≥ 1`, always.** The frequency term is a bounded boost that ramps in over
-`G` days — never `1 / rank`. A raw `1 / rank` factor (the first attempt, PR
-#204) cut a rank-500 overdue card to 0.2 % of its weight while cards not yet
-due kept theirs, so a returning learner saw overdue words *less*.
-
-Replaces binary `due ≤ now`: a card with `due` tomorrow but `R = 0.88` can still
-appear, with lower weight than `R = 0.55`.
+- **`oᵢ ≥ 1`, always.** A raw `1 / rank` factor (pull request 204) cut a
+  rank-500 overdue card to 0.2 % of its weight while cards not yet due kept
+  theirs — a returning learner saw overdue words *less*.
+- **Relative to the pile, not the language.** A fixed curve over rank barely
+  separates ranks 50 and 300, which is the whole pile of an early learner.
+- **Intended side effect:** overdue cards crowd out new ones until the pile is
+  absorbed (UC-006: "absorbed by the session"). An unsuspended task keeps its
+  old `due` and so returns with the boost — it should come back soon.
 
 ### Foundation bias `bᵢ`
 
@@ -121,7 +127,7 @@ world bias is invisible unless learner opens optional G1 disclosure.
 | `lambdaNewToday` | `0.2` | λ |
 | `alphaOverdue` | `0.08` | α — urgency per overdue day |
 | `overdueCapDays` | `30` | D — a year away weighs like a month |
-| `kappaOverdueFrequency` | `1` | κ — frequency boost among overdue cards |
+| `kappaOverdueFrequency` | `3` | κ — most frequent overdue lemma weighs 1 + κ times the rarest |
 | `breakGapDays` | `7` | G — ramp for the frequency boost |
 
 Ten product parameters. FSRS weights unchanged.
@@ -132,7 +138,7 @@ Ten product parameters. FSRS weights unchanged.
 2. Normalize `pᵢ = wᵢ / Σw`.
 3. Repeat L times: pick index `j` with probability `p`, remove `j`, renormalize.
 4. Attach `samplingReason` = dominant factor (largest contribution among
-   `u,b,n,f` — exclude `worldMatch` from default G1 copy).
+   `u,o,b,n,f` — exclude `worldMatch` from default G1 copy).
 
 ## Learner reactions by scenario
 

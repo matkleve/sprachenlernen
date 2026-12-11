@@ -66,7 +66,7 @@ non-world cards stay in the pool.
 Lemma may tag multiple worlds (e.g. *presupuesto* → `business`, `politics`).
 Match if **any** tag equals `activeWorld`.
 
-Integrated into sampling as `wᵢ = uᵢ × bᵢ × nᵢ × fᵢ × worldMatchᵢ` — see
+Integrated into sampling as `wᵢ = uᵢ × oᵢ × bᵢ × nᵢ × fᵢ × worldMatchᵢ` — see
 [`session-sampling.supplement.md`](session-sampling.supplement.md).
 
 ## Switching mid-course

@@ -38,7 +38,7 @@ Study: [`archive/ARCH-043-early-foundation-sessions.md`](../../study/archive/ARC
 | 5 | Many new cards already today | `nᵢ` down-weights remaining **new** candidates — never zero |
 | 6 | `again`/`hard` earlier today | `bᵢ` boosts that task — not guaranteed; higher weight |
 | 7 | Last grade today `good`/`easy` | No struggle boost on that task (owner 2026-08-20) |
-| 8 | Queue entry | May carry `samplingReason` for UI: `low-recall`, `struggled-today`, `new-throttled`, `form-staging`, `frequency` |
+| 8 | Queue entry | May carry `samplingReason` for UI: `low-recall`, `struggled-today`, `new-throttled`, `form-staging`, `frequency`, `overdue` |
 
 **Deck filter (UC-078):** applied before candidates, unchanged from session-builder.
 
@@ -59,7 +59,7 @@ Pure function — no UI machine.
 | `newFirstReviewCountToday` | review log / caller | Drives `nᵢ` for new tasks |
 | `gradesTodayByTaskId` | review log / caller | Last grade per task, local calendar day |
 | `activeWorld` | [`learner-world.md`](learner-world.md) | Drives `worldMatch`; `general` → factor 1 |
-| `config` | `DEFAULT_SAMPLING_CONFIG` | Six tunables — supplement |
+| `config` | `DEFAULT_SAMPLING_CONFIG` | Ten tunables — supplement |
 
 ## Acceptance criteria
 
