@@ -40,3 +40,5 @@ ADR stays — the fact that it was once the right answer is the most useful part
 | [0011](0011-the-review-log-shipped-server-only.md) | The review log shipped server-only, and offline is unbuilt | **Proposed** — needs a decision |
 | [0012](0012-ux-decisions-requeue-i18n-leech-nav.md) | Session requeue, localization storage, leech detection, and nav | Accepted |
 | [0013](0013-security-response-headers.md) | Security response headers, and the two we did not set | Accepted |
+| [0014](0014-github-issues-are-the-queue.md) | GitHub Issues are the queue | Accepted |
+| [0015](0015-lib-domains-and-the-labs-zone.md) | `lib/` is grouped by domain, and experiments live in a labs zone | Accepted |

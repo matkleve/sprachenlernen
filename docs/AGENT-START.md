@@ -3,6 +3,12 @@
 Read [`../AGENTS.md`](../AGENTS.md) first. Use this page when you need a
 checklist, not the full trap/pitfall corpus.
 
+## 0. Pick the work
+
+[`ROADMAP.md`](ROADMAP.md) → the earliest open milestone → the lowest-numbered
+issue labelled `agent-ready`. An issue labelled `decision-needed` is the
+owner's: comment with the options and stop.
+
 ## 1. Declare change class
 
 | Class | When |
@@ -17,6 +23,7 @@ checklist, not the full trap/pitfall corpus.
 | --- | --- |
 | What to build | `docs/specs/` — [`specs/README.md`](specs/README.md) |
 | Where code lives | [`features/README.md`](../features/README.md), [`lib/README.md`](../lib/README.md) |
+| Is it an experiment? | [`features/labs/README.md`](../features/labs/README.md) — not product, own rules |
 | Resuming an area | Latest [`diary/`](diary/) entry |
 | States / two surfaces | [`STATE.md`](STATE.md) |
 | Second attempt failing | [`TRAPS.md`](TRAPS.md) |
@@ -47,5 +54,4 @@ LIVE CHECK (you)
    → expect …
 ```
 
-Deep reference (read when stuck, not up front): [`AGENT-PITFALLS.md`](AGENT-PITFALLS.md),
-[`IMPLEMENTATION-PLAN.md`](IMPLEMENTATION-PLAN.md), [`TRAPS.md`](TRAPS.md).
+Deep reference (read when stuck, not up front): [`AGENT-PITFALLS.md`](AGENT-PITFALLS.md), [`TRAPS.md`](TRAPS.md).

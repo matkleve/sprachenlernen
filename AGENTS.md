@@ -94,9 +94,10 @@ Full pipeline, Definition of Ready and Definition of Done:
 ```
 app/                routes only — page/layout/loading/error. Thin.
 app/globals.css     design tokens (@theme) + base styles. Single source of truth.
-features/<name>/    one folder per feature: components, hooks, content, tests.
+features/<name>/    one folder per feature — index: features/README.md
+features/labs/      experiments. Product code never imports labs (check:boundaries).
 components/ui/      primitives used by ≥2 features (Button, Field, …).
-lib/                framework-free helpers. No React, no fetch.
+lib/<domain>/       framework-free helpers by domain — map: lib/README.md
 data/               content as data — language profiles, frequency lists, lemma
                     tables, the method catalogue. Never code.
 docs/specs/         implementation contracts ← source of truth
@@ -105,8 +106,7 @@ docs/use-cases/     what the user is trying to do, in their words
 scripts/            verify gates and build tooling — see scripts/README.md
 ```
 
-A file moves from `features/x/` to `components/ui/` the moment a **second**
-feature needs it — not in anticipation of one.
+A file moves to `components/ui/` when a **second** feature needs it — not before.
 
 ---
 
@@ -114,6 +114,7 @@ feature needs it — not in anticipation of one.
 
 | When | Read |
 | --- | --- |
+| **Picking what to work on** | [`docs/ROADMAP.md`](docs/ROADMAP.md) → GitHub Issues, earliest milestone, `agent-ready` |
 | Starting any feature | [`docs/WORKFLOW.md`](docs/WORKFLOW.md) |
 | **Before multi-file work** | [`docs/AGENT-PITFALLS.md`](docs/AGENT-PITFALLS.md) |
 | **Resuming work in an area** | [`docs/diary/`](docs/diary/) — the latest entry touching it |
@@ -126,8 +127,7 @@ feature needs it — not in anticipation of one.
 | Adding a database, or another learning language | [`docs/BACKEND.md`](docs/BACKEND.md), [`docs/I18N.md`](docs/I18N.md) |
 | Making a call you'll have to defend later | [`docs/adr/`](docs/adr/) |
 | Product rules you may not break | [`docs/CONSTITUTION.md`](docs/CONSTITUTION.md) |
-| **Progression materials / wood / stages** | Board spec + live CSS/canvas — studies are hints only |
-| **Why (not what to build)** | [`docs/study/`](docs/study/) — hypotheses; may be false — spec wins |
+| **Progression materials / wood / stages** | [`features/labs/README.md`](features/labs/README.md) — studies are hints only |
 | **Agent pitfalls (model, subagents, ship)** | [`docs/AGENT-PITFALLS.md`](docs/AGENT-PITFALLS.md) §19–§21; version: [`docs/VERSIONING.md`](docs/VERSIONING.md) |
 
 ---

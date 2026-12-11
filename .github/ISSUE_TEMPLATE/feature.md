@@ -1,7 +1,6 @@
 ---
 name: Feature
 about: Something to build. Fills in the Definition of Ready.
-labels: feature
 ---
 
 <!-- Definition of Ready — docs/WORKFLOW.md. An item that cannot pass this is

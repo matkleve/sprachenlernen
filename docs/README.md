@@ -11,7 +11,8 @@ Start at [`../AGENTS.md`](../AGENTS.md). Everything here is what it links to.
 | …understand what this product is and why | [`study/`](study/) · [`STUDY-FORMAT.md`](STUDY-FORMAT.md) |
 | …see UX designer or owner review input | [`reviews/design/`](reviews/design/) |
 | …see a brainstorm that is not binding yet | [`explorations/`](explorations/) |
-| …know what to build next, and who may build it | [`IMPLEMENTATION-PLAN.md`](IMPLEMENTATION-PLAN.md) |
+| …know where the project stands and what to build next | [`ROADMAP.md`](ROADMAP.md) → GitHub Issues |
+| …read how stage 1 was sequenced (frozen) | [`IMPLEMENTATION-PLAN.md`](IMPLEMENTATION-PLAN.md) |
 | …park a mechanism someone noticed elsewhere, before it's a use case | [`IDEAS.md`](IDEAS.md) |
 | …understand how work flows here | [`WORKFLOW.md`](WORKFLOW.md) |
 | …avoid the mistakes we keep making | [`AGENT-PITFALLS.md`](AGENT-PITFALLS.md) |
@@ -39,7 +40,8 @@ docs/
   qa/               test and browser reports (QA-NNN)
   backlog/          historical feature catalogue and roadmap (BL-NNN)
   CONSTITUTION.md    non-negotiables — outranks everything
-  IMPLEMENTATION-PLAN.md  the code queue — what is next and who may do it
+  ROADMAP.md         status, assessment, phases — the queue itself is GitHub Issues
+  IMPLEMENTATION-PLAN.md  frozen record of stage 1 (ADR-0014)
   IDEAS.md           raw mechanisms, not yet a use case — status: unevaluated/graduated/rejected
   WORKFLOW.md        pipeline, change classes, DoR/DoD, acceptance criteria
   SPEC-FORMAT.md     how to write a spec
@@ -73,7 +75,7 @@ them means each gets read at the wrong time or not at all.
 | **diary/** | what happened and what was decided | before resuming an area |
 | **TRAPS / PITFALLS** | how this misleads people | before your second attempt |
 | **IDEAS.md** | what someone noticed, not yet checked against a goal | when triaging the backlog, before writing a use case |
-| **IMPLEMENTATION-PLAN.md** | what's queued project-wide, and what's blocking it — the one backlog file, not a kanban board | before picking what to work on next |
+| **ROADMAP.md + GitHub Issues** | what's queued project-wide, in which phase, and what's blocking it | before picking what to work on next |
 
 A lesson is *noticed* in the diary and *promoted* to a trap, a pitfall, or a
 spec — somewhere a reader is required to look. A rule that lives only in a diary

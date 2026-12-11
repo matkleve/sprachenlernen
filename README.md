@@ -48,28 +48,18 @@ drills — generated from your own weak spots, and fed back in when you are done
 
 ## Status
 
-**Stage 1 core shipped (2026-08-11).** A signed-in learner can sign up, choose
-Spanish or Italian, open the method menu, run a 15-card SRS review session, see
-pool-local standing on Methods and Progress, and export or delete their account.
+**Stage 1 core shipped in August 2026; the project then paused until
+2026-12-11.** A signed-in learner can sign up, choose Spanish or Italian, pick
+from 53 methods, run a 15-card SRS review or one of seven in-app exercises, read
+level-adapted news, and export or delete their account.
 
-| Shipped | Where |
-| --- | --- |
-| Accounts & auth | Supabase — `/signup`, `/login` |
-| Three destinations | `/methods`, `/words`, `/progress` |
-| SRS review | `/words/review` — FSRS, flip-then-grade |
-| Method catalogue | 53 methods, context filter, standing |
-| Languages | Spanish + Italian — 2000-lemma pools, form-recall staging |
-| Public surfaces | `/` landing, `/languages` quality tiers |
+**Not there yet:** the measured level (`/progress` shows pool-local counts
+only), most hosted methods, offline practice. And the backend is currently
+paused — see the roadmap.
 
-| Next | Where |
-| --- | --- |
-| CEFR skill levels (F18–F22) | [`docs/IMPLEMENTATION-PLAN.md`](docs/IMPLEMENTATION-PLAN.md) — T-B3 remainder |
-| Offline / PWA practice | T-B9 |
-| Method menu learner half | T-B10b — demonstration sentence, readiness |
-| Vocabulary map (stage 2) | [`docs/plans/words.md`](docs/plans/words.md) |
-
-Full queue: [`docs/IMPLEMENTATION-PLAN.md`](docs/IMPLEMENTATION-PLAN.md).
-72 specs, 74 use cases — index in [`docs/specs/README.md`](docs/specs/README.md).
+**Where it stands, what comes next and why: [`docs/ROADMAP.md`](docs/ROADMAP.md).**
+The queue is [GitHub Issues](https://github.com/matkleve/sprachenlernen/issues),
+grouped into six phase milestones.
 
 ---
 
@@ -78,12 +68,13 @@ Full queue: [`docs/IMPLEMENTATION-PLAN.md`](docs/IMPLEMENTATION-PLAN.md).
 ```
 app/                routes only — page, layout, loading, error. Thin.
 app/globals.css     design tokens. The single source of truth for values.
-features/<name>/    one folder per feature: components, hooks, content, tests.
+features/<name>/    one folder per product feature — index in features/README.md
+features/labs/      experiments and dev explorers — not product, own rules
 components/ui/      primitives used by ≥2 features.
-lib/                framework-free helpers.
-docs/study/        the research this product is derived from  ← read this first
-docs/               the process — start at docs/README.md
-features/           one folder per feature — index in features/README.md
+lib/<domain>/       framework-free helpers by domain — map in lib/README.md
+data/               content as data: lemma tables, frequency lists, methods
+docs/               start at docs/README.md; docs/ROADMAP.md for status
+docs/study/         the research this product is derived from
 scripts/            verify gates and build tooling — scripts/README.md
 .claude/            skills and the reviewer agent
 ```

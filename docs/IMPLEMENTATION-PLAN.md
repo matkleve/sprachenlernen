@@ -1,5 +1,12 @@
 # Implementation plan
 
+> **Frozen 2026-12-11.** The queue moved to GitHub Issues
+> ([ADR-0014](adr/0014-github-issues-are-the-queue.md)); the summary and the
+> phases are in [`ROADMAP.md`](ROADMAP.md). This file stays as the record of
+> stage 1 — what shipped, in what order, and why — and for its brief template
+> ("How to hand a task to a low-reasoning agent"). **Add no new tasks here.**
+> Where it says there is deliberately no issue tracker, ADR-0014 supersedes it.
+
 **Written 2026-08-08. "Where the code actually is" and the decision list last
 synced 2026-08-20 (content ingestion/adaptation queue, T-MV7 filter-only,
 owner duration decisions).** What to build
