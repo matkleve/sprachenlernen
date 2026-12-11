@@ -32,7 +32,7 @@ projections testable and the recomputation in AC-9 possible.
 | 2 | A review with a grade | new memory state, a new due date, appended to the log |
 | 3 | A task and `now` | retrievability as a probability in [0, 1] |
 | 4 | A task and `now` | the interval each of the four grades would produce |
-| 5 | A task whose consecutive **cross-session** lapses reach the threshold | state `suspended`; its last due date is **retained but ignored**. Only the first answer to a task in a sitting moves the count — a review within `sessionGapMinutes` (default 30) of the previous one is a same-session repeat and neither adds to nor resets it ([ADR-0012](../../adr/0012-ux-decisions-requeue-i18n-leech-nav.md) decision 12) |
+| 5 | A task whose consecutive **cross-session** lapses reach the threshold | state `suspended`; its last due date is **retained but ignored**. Only the **first answer to a task on a (UTC) day** moves the count — later answers that day, and a review dated before the previous one, neither add to nor reset it ([ADR-0012](../../adr/0012-ux-decisions-requeue-i18n-leech-nav.md) decision 12) |
 | 6 | A full review log | the same state as replaying the reviews one at a time |
 | 7 | Two tasks of one word, both due for the same session | session builder includes **at most one** — see [`session-builder.md`](session-builder.md) |
 
@@ -50,7 +50,7 @@ One enum. Never a set of booleans — see [`../../STATE.md`](../../STATE.md) §2
 | `learning` | first review answered — **always**, even when initial stability already exceeds the graduation threshold | short intervals, minutes to days | no |
 | `review` | stability passes the graduation threshold | intervals in days, growing | no |
 | `relearning` | lapse from `review` | short intervals again; retains difficulty | no |
-| `suspended` | consecutive lapses reach the threshold, **or** the learner suspends it | never scheduled; state frozen; due date retained | no — reversible only via `unsuspend`, which returns it as `learning` (UC-013) |
+| `suspended` | consecutive failed days reach the threshold (row 5), **or** the learner suspends it | never scheduled; state frozen; due date retained | no — reversible only via `unsuspend`, which returns it as `learning` (UC-013) |
 | `retired` | the word is removed from the learner's set | never scheduled; log kept for export | **yes** |
 
 Transition map, and everything absent from it is illegal:
@@ -149,8 +149,13 @@ exists because a real defect got past a green test suite.
   repeats the **same** Task after `again`/`hard` — that is short-term rehearsal,
   not sibling spacing. Full form-practice mixing rules live in
   [`form-practice.md`](form-practice.md).
-- **⚠ SPEC GAP: the lapse threshold for `suspended` is undecided** — see
-  UC-013, which owns the repair behavior but not the number.
+- **⚠ SPEC GAP: the lapse threshold for `suspended` is undecided** — the code
+  default is 4 failed days running; UC-013 owns the repair behavior but not the
+  number.
+- **Late sync and lapses.** A review dated before the task's previous one does
+  not move the lapse count on the persisted path, while a sorted replay may
+  count it. The count can differ by one until the next backfill; it can no
+  longer suspend a task by arrival order alone.
 - Whether per-user weight optimisation happens here or in a separate module.
   Deferred: the default weights are more accurate than SM-2 without it
   ([`../../study/STUDY-004-flashcards-srs.md`](../../study/STUDY-004-flashcards-srs.md)).

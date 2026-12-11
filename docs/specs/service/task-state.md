@@ -60,6 +60,11 @@ only; no `delete` (retire = `state = retired`, log kept).
 `rebuild(task_id, reviews_from_log)` at the same `weights_version`. Violation =
 data bug, not a UI bug.
 
+**Re-backfill required after 2026-12-11:** the lapse rule changed (scheduler
+row 5) without a `weights_version` bump. Rows written before then hold counts
+under "every `again` counts, any success resets". Run
+`scripts/build/backfill-task-state.mts` once against production.
+
 ## Acceptance criteria
 
 - [x] Given a signed-in learner with no prior reviews, when they grade a card,

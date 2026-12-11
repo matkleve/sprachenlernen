@@ -458,38 +458,55 @@ describe("scheduler · R8/R9 suspension is reversible and excluded by state", ()
   });
 });
 
-describe("scheduler · AC-18–20 only the first answer of a sitting moves the lapse count", () => {
+describe("scheduler · AC-18–21 only the first answer of a day moves the lapse count", () => {
   const MINUTE = 60_000;
-  /** Sittings a day apart; inside one, answers two minutes apart. */
-  const sittings = (days: Grade[][]): Task => {
+  /** One inner list per day; answers inside a day sit `gapMinutes` apart. */
+  const days = (grades: Grade[][], gapMinutes = 2): Task => {
     let task = newTask("t1", "word-1");
-    days.forEach((grades, day) => {
-      grades.forEach((grade, index) => {
-        task = applyReview(task, grade, T0 + day * DAY + index * 2 * MINUTE, DEFAULT_CONFIG).task;
+    grades.forEach((answers, day) => {
+      answers.forEach((grade, index) => {
+        const at = T0 + day * DAY + index * gapMinutes * MINUTE;
+        task = applyReview(task, grade, at, DEFAULT_CONFIG).task;
       });
     });
     return task;
   };
+  const failedFirst = (count: number): Grade[][] =>
+    Array.from({ length: count }, (): Grade[] => ["again", "good"]);
 
-  it("AC-18: a failed same-session repeat does not count twice", () => {
-    expect(sittings([["good"], ["again", "again"]]).lapses).toBe(1);
-    const twoBadSittings = sittings([["good"], ["again", "again"], ["again", "again"]]);
-    expect(twoBadSittings.lapses).toBe(2);
-    expect(twoBadSittings.state).not.toBe("suspended");
+  it("AC-18: a failed repeat does not count twice", () => {
+    expect(days([["good"], ["again", "again"]]).lapses).toBe(1);
+    expect(days([["again", "again"]]).lapses).toBe(1);
+    const twoBadDays = days([["good"], ["again", "again"], ["again", "again"]]);
+    expect(twoBadDays.lapses).toBe(2);
+    expect(twoBadDays.state).not.toBe("suspended");
   });
 
-  it("AC-19: recovering on the repeat does not hide a card that fails first every sitting", () => {
-    const rescued = sittings([["good"], ["again", "good"]]);
-    expect(rescued.lapses).toBe(1);
-    const failing: Grade[][] = Array.from({ length: DEFAULT_CONFIG.lapseThreshold }, () => [
-      "again",
-      "good",
-    ]);
-    expect(sittings([["good"], ...failing]).state).toBe("suspended");
+  it("AC-18: one bad day never suspends, however many sessions it holds", () => {
+    // Four sessions 35 minutes apart, each failing the card first.
+    const oneDay = days([["good"], ["again", "good", "again", "good", "again", "good", "again"]], 35);
+    expect(oneDay.lapses).toBe(1);
+    expect(oneDay.state).not.toBe("suspended");
   });
 
-  it("AC-20: a first-answer success in a later sitting resets the count", () => {
-    expect(sittings([["good"], ["again", "good"], ["again"], ["good"]]).lapses).toBe(0);
+  it("AC-19: recovering on the repeat does not hide a card that fails first every day", () => {
+    expect(days([["good"], ["again", "good"]]).lapses).toBe(1);
+    const threshold = DEFAULT_CONFIG.lapseThreshold;
+    expect(days([["good"], ...failedFirst(threshold - 1)]).state).not.toBe("suspended");
+    expect(days([["good"], ...failedFirst(threshold)]).state).toBe("suspended");
+  });
+
+  it("AC-20: a first-answer success on a later day resets the count", () => {
+    expect(days([["good"], ["again", "good"], ["again"], ["good"]]).lapses).toBe(0);
+  });
+
+  it("AC-21: a review dated before the previous one never moves the count", () => {
+    const base = days([["good"], ["again", "good"], ["again", "good"]]);
+    expect(base.lapses).toBe(2);
+    const late = applyReview(base, "again", T0 + DAY, DEFAULT_CONFIG).task;
+    expect(late.lapses).toBe(2);
+    expect(late.state).not.toBe("suspended");
+    const lateGood = applyReview(base, "good", T0 + DAY, DEFAULT_CONFIG).task;
+    expect(lateGood.lapses).toBe(2);
   });
 });
-

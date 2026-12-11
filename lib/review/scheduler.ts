@@ -55,8 +55,8 @@ export type Task = {
   /** When the last review happened. Undefined until first review. */
   lastReviewAt?: number;
   /**
-   * Consecutive sittings whose first answer was `again`. Reset by a first-answer
-   * success. Same-session repeats leave it alone. Drives suspension.
+   * Consecutive days whose first answer was `again`. Reset by a first-answer
+   * success. Later answers on the same day leave it alone. Drives suspension.
    */
   lapses: number;
   /** Append-only. The source of truth — everything above is derived from it. */
@@ -67,12 +67,6 @@ export type Config = {
   targetRetention: number;
   /** Consecutive lapses at which a task suspends itself (UC-013). */
   lapseThreshold: number;
-  /**
-   * A review this soon after the previous one of the same task is a
-   * same-session repeat (UC-071) and does not move the lapse count —
-   * ADR-0012 decision 12.
-   */
-  sessionGapMinutes: number;
   /** Stability in days at which a learning task graduates to review. */
   graduationStability: number;
   /**
@@ -114,7 +108,6 @@ export const FSRS_45_WEIGHTS: Weights = [
 export const DEFAULT_CONFIG: Config = {
   targetRetention: 0.9,
   lapseThreshold: 4,
-  sessionGapMinutes: 30,
   graduationStability: 1,
   heldStabilityThreshold: 7,
   matureStabilityThreshold: 21,
@@ -238,6 +231,13 @@ type Step = { stability: number; difficulty: number; state: TaskState; lapses: n
  * `project` both go through here, which is what makes AC-8 exact by
  * construction rather than by matching two similar code paths.
  */
+/**
+ * Day index in UTC — the same day boundary the rest of the app uses for
+ * "today". A learner far from UTC who studies across that boundary gets two
+ * first answers in one sitting; accepted, the threshold is four days.
+ */
+const utcDay = (at: number): number => Math.floor(at / 86_400_000);
+
 const step = (task: Task, grade: Grade, now: number, config: Config): Step => {
   const w = config.weights;
   const first = task.stability === undefined;
@@ -263,13 +263,13 @@ const step = (task: Task, grade: Grade, now: number, config: Config): Step => {
   const r = retrievability(task, now);
   const difficulty = nextDifficulty(task.difficulty, grade, w);
 
-  // Only the first answer to a task in a sitting says anything about the card.
-  // Counting the requeued repeat too would suspend a card after two bad
-  // afternoons; letting a rescued repeat reset the count would hide a card that
-  // fails first every single time (ADR-0012 decision 12).
-  const sinceLast = task.lastReviewAt === undefined ? undefined : now - task.lastReviewAt;
+  // Only the first answer to a task on a day says anything about the card.
+  // Counting later answers too would let one bad day suspend a card the learner
+  // is still correcting; letting a rescued repeat reset the count would hide a
+  // card that fails first every single day (ADR-0012 decision 12). A review
+  // dated before the previous one (late sync) is never a first answer.
   const sameSessionRepeat =
-    sinceLast !== undefined && sinceLast >= 0 && sinceLast < config.sessionGapMinutes * 60_000;
+    task.lastReviewAt !== undefined && utcDay(now) <= utcDay(task.lastReviewAt);
 
   if (grade === "again") {
     const lapses = sameSessionRepeat ? task.lapses : task.lapses + 1;
@@ -285,7 +285,7 @@ const step = (task: Task, grade: Grade, now: number, config: Config): Step => {
       // transition map forbids, and the resulting illegal move discarded the
       // learner's answer entirely.
       state:
-        !sameSessionRepeat && lapses >= config.lapseThreshold
+        lapses >= config.lapseThreshold
           ? "suspended"
           : task.state === "review"
             ? "relearning"
