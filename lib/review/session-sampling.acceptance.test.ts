@@ -9,6 +9,7 @@ import { applyReview, newTask, retrievability, type Task } from "@/lib/review/sc
 import type { StarterCard } from "@/lib/lexicon/starter-deck";
 import {
   DEFAULT_SAMPLING_CONFIG,
+  overdueRankShares,
   sampleSession,
   weightCandidate,
   type SamplingContext,
@@ -508,24 +509,86 @@ describe("break return acceptance (T-W12, UC-006)", () => {
     expect(frequentHalf / drawn).toBeLessThan(0.75);
   });
 
-  it("AC-16: a card picked for being overdue says so", () => {
-    const [picked] = sampleSession({
-      candidates: [
-        { card: baseCard(5, "a"), task: taskWithDue(0.7, -20, now, "a"), isNew: false },
-        { card: baseCard(9, "b"), task: taskWithDue(0.7, -20, now, "b"), isNew: false },
-      ],
-      context: monteCarloContext(now, mulberry32(3)),
-      sessionLength: 1,
-    });
-    expect(picked?.reason).toBe("overdue");
+  it("AC-16: a card whose largest factor is the overdue boost says so", () => {
+    // Held count high: the foundation bias is switched off, so the fragile
+    // bucket of the helper task cannot outvote the overdue factor.
+    const weighted = weightCandidate(
+      { card: baseCard(9, "a"), task: taskWithDue(0.7, -20, now, "a"), isNew: false },
+      monteCarloContext(now, mulberry32(1), { heldMeaningRecall: 200 }),
+    );
+    expect(weighted.reason).toBe("overdue");
   });
 
   it("AC-17: a task without a usable due date cannot poison the draw", () => {
     const broken = { ...taskWithDue(0.5, -5, now, "x"), due: Number.NaN };
-    const weighted = weightCandidate(
+    const candidates = [
       { card: baseCard(3, "x"), task: broken, isNew: false },
-      monteCarloContext(now, mulberry32(1)),
+      ...Array.from({ length: 30 }, (_, index) => ({
+        card: baseCard(10 + index, `g${index}`),
+        task: taskWithDue(0.5, -5, now, `g${index}`),
+        isNew: false,
+      })),
+    ];
+    expect(overdueRankShares(candidates, now).has("es:x:meaning-recall")).toBe(false);
+    const sessions = new Set<string>();
+    for (let seed = 0; seed < 30; seed += 1) {
+      const picked = sampleSession({
+        candidates,
+        context: monteCarloContext(now, mulberry32(seed)),
+        sessionLength: 5,
+      });
+      for (const entry of picked) expect(Number.isFinite(entry.weight)).toBe(true);
+      sessions.add(picked.map((entry) => entry.card.lemma).join(","));
+    }
+    expect(sessions.size).toBeGreaterThan(20);
+  });
+
+  it("AC-18: rank shares are per word, tie-safe, and do not jump when a card turns overdue", () => {
+    const entry = (rank: number, lemma: string, days: number, kind = "meaning-recall") => ({
+      card: { ...baseCard(rank, lemma), taskId: `es:${lemma}:${kind}` },
+      task: taskWithDue(0.7, -days, now, lemma),
+      isNew: false,
+    });
+    expect(overdueRankShares([entry(1, "solo", 20)], now).size).toBe(0);
+
+    const ties = overdueRankShares([entry(5, "a", 20), entry(5, "b", 20)], now);
+    expect(ties.get("es:a:meaning-recall")).toBe(0);
+
+    // Two overdue siblings of the most frequent word still rank it first.
+    const siblings = overdueRankShares(
+      [entry(1, "top", 20), entry(1, "top", 20, "form-recall"), entry(9, "rare", 20)],
+      now,
     );
-    expect(Number.isFinite(weighted.weight)).toBe(true);
+    expect(siblings.get("es:top:meaning-recall")).toBe(1);
+    expect(siblings.get("es:top:form-recall")).toBe(1);
+    expect(siblings.get("es:rare:meaning-recall")).toBe(0);
+
+    // A rarer card one second overdue barely moves the incumbent.
+    const fresh = overdueRankShares([entry(1, "top", 20), entry(9, "rare", 1 / 86_400)], now);
+    expect(fresh.get("es:top:meaning-recall") ?? 0).toBeLessThan(0.001);
+  });
+
+  it("AC-19: a priority lemma with two overdue siblings appears once", () => {
+    const pool: StarterCard[] = [];
+    const tasks: Record<string, Task> = {};
+    const meaning = baseCard(5, "w");
+    const form: StarterCard = { ...baseCard(5, "w"), taskId: "es:w:form-recall" };
+    pool.push(meaning, form);
+    tasks[meaning.taskId] = taskWithDue(0.4, -1, now, "w");
+    tasks[form.taskId] = { ...taskWithDue(0.7, -10, now, "w"), id: form.taskId };
+    for (let rank = 100; rank < 120; rank += 1) {
+      const card = baseCard(rank);
+      pool.push(card);
+      tasks[card.taskId] = taskWithDue(0.7, -20, now, card.lemma);
+    }
+    for (let seed = 0; seed < 200; seed += 1) {
+      const session = buildSession(pool, tasks, now, 15, {
+        sampling: monteCarloContext(now, mulberry32(seed), {
+          meaningSuccessCountByWordId: new Map([["es:w", 5]]),
+        }),
+        priorityLemmas: new Set(["w"]),
+      });
+      expect(session.filter((card) => card.wordId === "es:w")).toHaveLength(1);
+    }
   });
 });

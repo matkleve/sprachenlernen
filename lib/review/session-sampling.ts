@@ -108,31 +108,60 @@ function overdueDays(task: Task, isNew: boolean, now: number, config: SamplingCo
 }
 
 /**
- * Share of the other overdue candidates that are rarer than this one: 1 for
- * the most frequent overdue lemma, 0 for the rarest. Relative to the pile, not
+ * Per overdue task, how much of the rest of the overdue pile is rarer: 1 for
+ * the most frequent overdue word, 0 for the rarest. Relative to the pile, not
  * to the language — a learner 300 words in and one 3000 words in both get
  * their own most useful words back first.
+ *
+ * Counted per word, so two overdue siblings of one word do not dilute it. Each
+ * other word counts by its own ramp (`min(1, days / breakGapDays)`), and the
+ * total is floored at 1: a second card slipping one second past `due` must not
+ * quadruple the first one's weight.
  */
 export function overdueRankShares(
   candidates: readonly { card: StarterCard; task: Task; isNew: boolean }[],
   now: number,
   config: SamplingConfig = DEFAULT_SAMPLING_CONFIG,
 ): ReadonlyMap<string, number> {
-  const overdue = candidates.filter((entry) => overdueDays(entry.task, entry.isNew, now, config) > 0);
-  const ranks = overdue.map((entry) => entry.card.frequencyRank).sort((a, b) => a - b);
-  const shares = new Map<string, number>();
-  if (ranks.length < 2) return shares;
-  for (const entry of overdue) {
-    // First index holding a rank greater than this one — ties share a value.
-    let low = 0;
-    let high = ranks.length;
-    while (low < high) {
-      const mid = (low + high) >> 1;
-      if ((ranks[mid] ?? 0) > entry.card.frequencyRank) high = mid;
-      else low = mid + 1;
+  // One entry per word: its most overdue task decides how much the word counts.
+  const rampByWord = new Map<string, { rank: number; ramp: number }>();
+  const overdue: { taskId: string; wordId: string }[] = [];
+  for (const entry of candidates) {
+    const days = overdueDays(entry.task, entry.isNew, now, config);
+    if (days <= 0) continue;
+    overdue.push({ taskId: entry.card.taskId, wordId: entry.card.wordId });
+    const ramp = Math.min(1, days / config.breakGapDays);
+    const known = rampByWord.get(entry.card.wordId);
+    if (!known || ramp > known.ramp) {
+      rampByWord.set(entry.card.wordId, { rank: entry.card.frequencyRank, ramp });
     }
-    shares.set(entry.card.taskId, (ranks.length - low) / (ranks.length - 1));
   }
+
+  const shares = new Map<string, number>();
+  if (rampByWord.size < 2) return shares;
+
+  const words = [...rampByWord.entries()].sort((a, b) => a[1].rank - b[1].rank);
+  const totalRamp = words.reduce((sum, [, word]) => sum + word.ramp, 0);
+  // Walk from the rarest word up, carrying the ramp of strictly rarer words.
+  const shareByWord = new Map<string, number>();
+  let rarerRamp = 0;
+  let index = words.length - 1;
+  while (index >= 0) {
+    const rank = words[index]?.[1].rank ?? 0;
+    let tiedRamp = 0;
+    let start = index;
+    while (start >= 0 && words[start]?.[1].rank === rank) {
+      tiedRamp += words[start]?.[1].ramp ?? 0;
+      start -= 1;
+    }
+    for (let tied = index; tied > start; tied -= 1) {
+      const [wordId, word] = words[tied] ?? ["", { rank: 0, ramp: 0 }];
+      shareByWord.set(wordId, rarerRamp / Math.max(1, totalRamp - word.ramp));
+    }
+    rarerRamp += tiedRamp;
+    index = start;
+  }
+  for (const { taskId, wordId } of overdue) shares.set(taskId, shareByWord.get(wordId) ?? 0);
   return shares;
 }
 

@@ -41,5 +41,10 @@
       then the frequent half of the pile supplies more than 60 % of the cards.
 - [x] AC-16 · Given a card whose largest factor is `o`, then its
       `samplingReason` is `overdue`.
-- [x] AC-17 · Given a task whose `due` is not a number, then its weight is
-      finite and the draw is unaffected.
+- [x] AC-17 · Given a task whose `due` is not a number, then it gets no rank
+      share, every weight stays finite, and draws still vary by seed.
+- [x] AC-18 · Rank shares: none for a single overdue word, 0 for ties, 1 for
+      both overdue siblings of the most frequent word, and under 0.001 for an
+      incumbent when a rarer card turned overdue one second ago.
+- [x] AC-19 · Given a priority lemma whose two siblings are both overdue, when
+      `buildSession` runs, then that word appears exactly once.

@@ -7,6 +7,7 @@ import { cardCountForBudgetMinutes } from "@/lib/exercise/recipe/budget";
 import type { ReviewDeck } from "@/lib/review/review-deck";
 import {
   isSamplingCandidate,
+  overdueRankShares,
   sampleSession,
   type SamplingContext,
   type SamplingReason,
@@ -76,6 +77,10 @@ export function buildSession(
     ...options.sampling,
     now,
     rng: options.sampling.rng,
+    // Once, for the whole pile: the priority draw below must weigh every task
+    // exactly as the main draw does, or sibling collapse can keep a different
+    // task of the same word in each and the word shows up twice.
+    overdueRankShareByTaskId: overdueRankShares(candidates, now, options.sampling.config),
   };
 
   let picked = sampleSession({
@@ -93,10 +98,11 @@ export function buildSession(
         context: samplingContext,
         sessionLength: Math.min(sessionLength, priorityCandidates.length),
       });
-      const forcedIds = new Set(forced.map((entry) => entry.card.taskId));
+      // By word, not by task: at most one task per word in a session.
+      const forcedWords = new Set(forced.map((entry) => entry.card.wordId));
       picked = [
         ...forced,
-        ...picked.filter((entry) => !forcedIds.has(entry.card.taskId)),
+        ...picked.filter((entry) => !forcedWords.has(entry.card.wordId)),
       ].slice(0, sessionLength);
     }
   }

@@ -37,9 +37,12 @@ For a reviewed task past its `due`, with `d = min(daysOverdue, D)`:
 oᵢ = (1 + α·d) × (1 + κ · min(1, d / G) · qᵢ)
 ```
 
-`qᵢ` is the share of the **other overdue candidates** that are rarer than `i`:
-1 for the most frequent overdue lemma, 0 for the rarest, 0 when fewer than two
-are overdue. `oᵢ = 1` for new tasks, tasks not yet due, and a missing `due`.
+`qᵢ` is how much of the **rest of the overdue pile** is rarer than `i`'s word:
+1 for the most frequent overdue word, 0 for the rarest, 0 when fewer than two
+words are overdue. Counted per word (siblings share a value); each other word
+counts by its own ramp `min(1, d / G)` and the total is floored at 1, so a card
+turning overdue this second does not move the others. `buildSession` computes
+`q` once for the whole pile and reuses it for the priority-lemma draw. `oᵢ = 1` for new tasks, tasks not yet due, and a missing `due`.
 Defaults `α = 0.08`, `D = 30`, `κ = 3`, `G = 7` (UC-006's break gap).
 
 - **`oᵢ ≥ 1`, always.** A raw `1 / rank` factor (pull request 204) cut a
