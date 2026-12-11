@@ -61,6 +61,13 @@ export type Task = {
   lapses: number;
   /** Append-only. The source of truth — everything above is derived from it. */
   reviews: Review[];
+  /**
+   * Set only on a task read from a stored `task_state` row: how many answers
+   * the row stands for. `reviews` then starts with a single stand-in for the
+   * last of them, not the history, so nothing may count its entries as the
+   * learner's answers — use this instead (`task-state.md`).
+   */
+  storedAnswerCount?: number;
 };
 
 export type Config = {

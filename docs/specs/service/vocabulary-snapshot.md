@@ -52,6 +52,18 @@ A task is **held** when all of the following hold:
 3. At least **two** successful grades (`hard`, `good`, or `easy`) in the log.
 4. The latest grade is not `again`.
 
+**From a stored row.** Every page reads tasks from `task_state`
+([`task-state.md`](task-state.md)), which stores a review count and the last
+grade but not how many answers succeeded. There rule 3 reads **at least two
+answers**. Given rules 1, 2 and 4 this differs from the log rule in one case
+only: a single success that followed nothing but `again` can read as held.
+Until 2026-12-11 rule 3 counted the entries of a one-element stand-in history,
+so **no stored task was ever held** and every held figure for a real learner
+was zero.
+
+**⚠ SPEC GAP: exact rule 3 needs a `success_count` column on `task_state`**
+(migration, RPC and backfill) — #239.
+
 `graduationStability` (default 1 day) is **not** used here — one lucky answer
 in the learning phase must not count as known.
 

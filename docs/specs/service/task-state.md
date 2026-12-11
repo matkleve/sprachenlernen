@@ -60,6 +60,10 @@ only; no `delete` (retire = `state = retired`, log kept).
 `rebuild(task_id, reviews_from_log)` at the same `weights_version`. Violation =
 data bug, not a UI bug.
 
+A task mapped from a row carries `storedAnswerCount` (= `review_count`); its
+`reviews` array is a stand-in for the last answer, never the history, and must
+not be counted.
+
 **Re-backfill required after 2026-12-11:** the lapse rule changed (scheduler
 row 5) without a `weights_version` bump. Rows written before then hold counts
 under "every `again` counts, any success resets". Run

@@ -755,3 +755,14 @@ Lengthening the prefix test does not fix it; there is always another spelling.
 Parse the candidate against a base you control and compare origins —
 `lib/platform/safe-redirect.ts`. The same applies to any value that ends up in
 `new URL(value, origin)`, not just `next`.
+
+## A task read from `task_state` has no history in `reviews`
+
+`taskFromStateRow` gives a task one stand-in review for its last answer.
+Counting `task.reviews` there — successes, answers, first review — counts to
+one. `isTaskHeld` did exactly that until 2026-12-11, so no stored task was ever
+held and every held figure a real learner saw was zero, while every test passed
+because tests build tasks with `applyReview`.
+
+Use `answerCount(task)` (`lib/progress/vocabulary-snapshot.ts`), and test any
+rule over tasks through a row round trip — `lib/review/task-from-state.test.ts`.

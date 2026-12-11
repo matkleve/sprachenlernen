@@ -63,10 +63,26 @@ export function isTaskHeld(task: Task, config: Config = DEFAULT_CONFIG): boolean
   const last = task.reviews[task.reviews.length - 1];
   if (!last || last.grade === "again") return false;
 
-  const successes = task.reviews.filter((review) => SUCCESS_GRADES.has(review.grade)).length;
-  if (successes < 2) return false;
+  if (task.storedAnswerCount !== undefined) {
+    // Read from a stored row: `reviews` is one stand-in plus anything applied
+    // since, so successes cannot be counted; two answers stand in for two
+    // successes. With the last answer a success, `review` state and stability
+    // at the held threshold, that differs from the full-history rule only
+    // after one success that followed nothing but failures
+    // (`task-from-state.test.ts` walks every sequence). Exact once the row
+    // stores a success count — see vocabulary-snapshot.md, Open questions.
+    return answerCount(task) >= 2;
+  }
 
-  return true;
+  const successes = task.reviews.filter((review) => SUCCESS_GRADES.has(review.grade)).length;
+  return successes >= 2;
+}
+
+/** How many answers a task has had, whether rebuilt from the log or read from a row. */
+export function answerCount(task: Task): number {
+  if (task.storedAnswerCount === undefined) return task.reviews.length;
+  // The stand-in review is already counted in the stored figure.
+  return task.storedAnswerCount + Math.max(0, task.reviews.length - 1);
 }
 
 export function isTaskMature(task: Task, config: Config = DEFAULT_CONFIG): boolean {
@@ -110,7 +126,7 @@ export function buildVocabularySnapshot(
       taskState: task.state,
       due: task.due,
       lastGrade: task.reviews[task.reviews.length - 1]?.grade ?? null,
-      reviewCount: task.reviews.length,
+      reviewCount: answerCount(task),
     });
 
     if (task.reviews.length > 0) {

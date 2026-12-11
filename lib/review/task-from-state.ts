@@ -63,6 +63,7 @@ export function taskFromStateRow(row: TaskStateRow): Task {
     lastReviewAt: lastReviewAtMs,
     lapses: row.lapses,
     reviews,
+    storedAnswerCount: row.reviewCount,
   };
 }
 
