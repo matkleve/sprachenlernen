@@ -97,7 +97,7 @@ start while an earlier one has open `bug` or `infra` issues.
 | Phase | Outcome | Issues |
 | --- | --- | --- |
 | **0 · Green and live** | `main` builds and passes every gate; backend up; stale work triaged; CI blocks red merges | #211 #212 #213 #216 #217 #235 (done: #210 #214 #215) |
-| **1 · Finish the core loop** | The loop a learner already has survives a break and a bad card; content pipeline is legally cleared | #218 #219 #220 #221 |
+| **1 · Finish the core loop** | The loop a learner already has survives a break and a bad card; content pipeline is legally cleared | ~~#218~~ (v0.55.0) · #219 (count fixed v0.56.0; diagnosis needs owner) · #220 (questions translated; sentence translation needs owner) · #221 (owner) · #237 |
 | **2 · A level you can believe** | Vocabulary estimate and CEFR skill levels with openable derivations; hours practised; method readiness | #222 #223 #224 |
 | **3 · Method breadth** | Audio step and listening methods; form practice; from 7 towards 34 hosted methods | #225 #226 #227 #228 |
 | **4 · Offline and PWA** | A session completes without a connection and syncs exactly once | #229 |
