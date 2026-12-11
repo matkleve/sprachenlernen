@@ -13,7 +13,7 @@ Contracts: [`method-card.md`](../specs/component/method-card.md),
 1. **Start** / **Info** marker top-right on card header.
 2. `summary` → `text-ink` on catalogue cards.
 3. Hosted/off-app chip removed from cards.
-4. `isRunnableFromMenu`, `cardDestinationMarker` in `lib/method-session.ts`.
+4. `isRunnableFromMenu`, `cardDestinationMarker` in `lib/methods/method-session.ts`.
 
 ## Routing correction (2026-08-19)
 

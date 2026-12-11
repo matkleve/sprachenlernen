@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
 import { OptionButton } from "@/components/ui/OptionButton";
 import { saveLearnerWorldAction } from "@/features/learner-world/actions";
-import { LEARNER_WORLD_IDS, type LearnerWorldId } from "@/lib/learner-world";
+import { LEARNER_WORLD_IDS, type LearnerWorldId } from "@/lib/learner/learner-world";
 
 /**
  * Onboarding Lernwelt picker. Contract: docs/specs/feature/learner-world-setup.md

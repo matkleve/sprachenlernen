@@ -5,8 +5,8 @@ import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/Button";
 import { useAppUpdateAvailable } from "@/features/app-shell/useAppUpdateAvailable";
-import { APP_BUILT_AT_MS } from "@/lib/app-build";
-import { APP_VERSION_LABEL } from "@/lib/pride-version";
+import { APP_BUILT_AT_MS } from "@/lib/platform/app-build";
+import { APP_VERSION_LABEL } from "@/lib/platform/pride-version";
 
 function formatVersionTimestamp(timestamp: number): string {
   return new Intl.DateTimeFormat(undefined, {

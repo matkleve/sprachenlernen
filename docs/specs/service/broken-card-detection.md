@@ -14,7 +14,7 @@ Parent: [`IDEAS.md`](../../IDEAS.md) three-tier model,
 
 ## Scope
 
-- **In:** `lib/neighbor-candidates.ts`, `scripts/build-neighbor-candidates.mjs`,
+- **In:** `lib/lexicon/neighbor-candidates.ts`, `scripts/build-neighbor-candidates.mjs`,
   `scripts/check-neighbor-candidates.mjs`, sidecar files
   `data/starter/<lang>-neighbor-candidates.json` for each shipped meaning-recall
   pool.

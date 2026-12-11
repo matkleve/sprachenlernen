@@ -1,6 +1,6 @@
-import { readVocabularySize } from "@/lib/level-model";
-import { newTask, type Task } from "@/lib/scheduler";
-import { tasksByTaskIdForCards } from "@/lib/task-from-state";
+import { readVocabularySize } from "@/lib/progress/level-model";
+import { newTask, type Task } from "@/lib/review/scheduler";
+import { tasksByTaskIdForCards } from "@/lib/review/task-from-state";
 
 import { readActiveMeaningRecall } from "./readActiveMeaningRecall";
 import { standingFromVocabulary, type StandingOutcome } from "./standing";

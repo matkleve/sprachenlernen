@@ -8,7 +8,7 @@ import {
   buildSessionAction,
   reportCardAction,
 } from "@/features/review-session/actions";
-import type { SessionGrade } from "@/lib/session-loop-payoff";
+import type { SessionGrade } from "@/lib/content/session-loop-payoff";
 import { routes } from "@/lib/routes";
 import { getReviewQueue } from "@/features/review-session/review-queue";
 import {
@@ -18,18 +18,18 @@ import {
   type SessionPhase,
 } from "@/features/review-session/session-machine";
 import { removeReportedCardFromQueue } from "@/features/review-session/remove-reported-card";
-import { getInstallationId } from "@/lib/installation-id";
+import { getInstallationId } from "@/lib/platform/installation-id";
 import {
   displayRunSegments,
   gradeRunSegment,
   initRunSegments,
   type RunSegment,
-} from "@/lib/review-session-run-status";
-import { requeueInsertIndex } from "@/lib/review-session-requeue";
-import type { ReportCardInput } from "@/lib/card-report";
-import type { ReviewDeck } from "@/lib/review-deck";
-import type { SessionCard } from "@/lib/session-builder";
-import type { Grade } from "@/lib/scheduler";
+} from "@/lib/review/review-session-run-status";
+import { requeueInsertIndex } from "@/lib/review/review-session-requeue";
+import type { ReportCardInput } from "@/lib/review/card-report";
+import type { ReviewDeck } from "@/lib/review/review-deck";
+import type { SessionCard } from "@/lib/review/session-builder";
+import type { Grade } from "@/lib/review/scheduler";
 
 export type ReviewSessionStatus = "loading" | "ready" | "error";
 

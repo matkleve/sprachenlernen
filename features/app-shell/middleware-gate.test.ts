@@ -9,7 +9,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { collectAppRoutes } from "@/lib/collect-app-routes";
+import { collectAppRoutes } from "@/lib/platform/collect-app-routes";
 import { protectedRoutes, publicRoutes, requiresAccount, routes } from "@/lib/routes";
 
 import { middleware } from "@/middleware";

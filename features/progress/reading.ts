@@ -1,14 +1,14 @@
 import { listTaskStatesForTaskIds } from "@/lib/db/task-state";
 import { internalUnexpected, logHandledError, type HandledError } from "@/lib/errors";
-import { loadLemmaTable } from "@/lib/lexicon";
-import type { FormRecallCard } from "@/lib/form-recall-pool";
-import { isFormRecallTaskId } from "@/lib/form-recall-pool";
-import { readFormMasteryGroups, type FormMasteryGroupRow } from "@/lib/form-mastery-groups";
-import { readLevel, type LevelReading } from "@/lib/level-model";
-import { createParadigmCompletenessChecker } from "@/lib/paradigm-completeness";
-import { newTask, type Task } from "@/lib/scheduler";
+import { loadLemmaTable } from "@/lib/lexicon/lexicon";
+import type { FormRecallCard } from "@/lib/forms/form-recall-pool";
+import { isFormRecallTaskId } from "@/lib/forms/form-recall-pool";
+import { readFormMasteryGroups, type FormMasteryGroupRow } from "@/lib/forms/form-mastery-groups";
+import { readLevel, type LevelReading } from "@/lib/progress/level-model";
+import { createParadigmCompletenessChecker } from "@/lib/forms/paradigm-completeness";
+import { newTask, type Task } from "@/lib/review/scheduler";
 import { poolForActiveLanguage } from "@/lib/db/learner-pools";
-import { tasksByTaskIdForCards } from "@/lib/task-from-state";
+import { tasksByTaskIdForCards } from "@/lib/review/task-from-state";
 
 import esLemmaRaw from "@/data/lemma/es.json";
 import itLemmaRaw from "@/data/lemma/it.json";

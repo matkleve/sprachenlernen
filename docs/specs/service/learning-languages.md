@@ -134,7 +134,7 @@ by never asking for more than the active language in the first place.
       are returned and the write is refused (§8 access-control test).
 - [ ] Given the read fails, then the outcome is `error`, never an empty list.
 - [ ] **Negative:** no export from this module is imported by
-      `lib/session-builder.ts` — checked by grep in the test, because the damage
+      `lib/review/session-builder.ts` — checked by grep in the test, because the damage
       is silent and the reviewer would have to notice an absence.
 - [ ] Given an account learning two languages with only one in focus, when
       `poolForActiveLanguage` runs, then the pool contains **only** the

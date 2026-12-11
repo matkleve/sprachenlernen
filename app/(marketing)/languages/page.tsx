@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { LanguageStatus } from "@/features/language-status/LanguageStatus";
 import { loadLanguages } from "@/features/language-status/profiles";
-import { absoluteUrl, indexablePageMetadata } from "@/lib/site-metadata";
+import { absoluteUrl, indexablePageMetadata } from "@/lib/platform/site-metadata";
 import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = indexablePageMetadata({

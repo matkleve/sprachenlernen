@@ -4,8 +4,8 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 import { FilterPill } from "@/components/ui/FilterPill";
-import { catalogueVariantMinutes } from "@/lib/method-session-budget";
-import { menuQueryString, type SearchParams } from "@/lib/method-menu-filter";
+import { catalogueVariantMinutes } from "@/lib/methods/method-session-budget";
+import { menuQueryString, type SearchParams } from "@/lib/methods/method-menu-filter";
 import { cn } from "@/lib/utils";
 
 export type MethodDurationPickerProps = {

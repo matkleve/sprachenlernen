@@ -72,7 +72,7 @@ no caller can show the failure inline and the route boundary should recover.
 
 ## Route context
 
-`lib/error-boundary.ts` maps `pathname` → operation phrase for
+`lib/platform/error-boundary.ts` maps `pathname` → operation phrase for
 `internal/unexpected` copy:
 
 | Path prefix | Operation phrase |

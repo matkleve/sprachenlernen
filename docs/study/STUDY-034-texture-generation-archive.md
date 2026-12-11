@@ -17,7 +17,7 @@ an explicit new GO. This chapter is the record so agents do not reopen dead path
 
 ## Evidence
 
-### 1 · CSS `feTurbulence` skins (`app/progression-skins.css`)
+### 1 · CSS `feTurbulence` skins (`features/labs/styles/progression-skins.css`)
 
 **[D]** Nine chapter stage skins via stacked SVG filters and blend modes
 ([STUDY-029](STUDY-029-progressive-textures.md)). Fixed chromatic noise
@@ -29,7 +29,7 @@ wrong. Hand-fitted four-layer measured recipe in
 [`progression-theme-system.md`](../plans/progression-theme-system.md) § *Measured
 wood recipe* — **superseded 2026-08-22** by FFT resynthesis.
 
-### 2 · Growth-ring canvas (`lib/procedural-wood.ts`)
+### 2 · Growth-ring canvas (`lib/labs/procedural-wood.ts`)
 
 **[D]** Domain-warped `sin` rings + fibres (Texturize-style). Still referenced
 from material-explorer copy; **not** the `/dev/wood-textures` contract.
@@ -38,7 +38,7 @@ from material-explorer copy; **not** the `/dev/wood-textures` contract.
 ([STUDY-030](STUDY-030-procedural-wood-grain.md), [`TRAPS.md`](../TRAPS.md) §
 Wood grain studies). Do not wire into progression.
 
-### 3 · Layered horizontal canvas (`lib/wood-grain-ridges.ts`)
+### 3 · Layered horizontal canvas (`lib/labs/wood-grain-ridges.ts`)
 
 **[D]** Live resize-safe renderer for `/dev/wood-textures` ([`wood-texture-lab.md`](../specs/page/wood-texture-lab.md)).
 
@@ -50,7 +50,7 @@ Wood grain studies). Do not wire into progression.
 | v4 | Y-axis fine fibre + morphological groove proxy + 10 tuned presets | Closer direction; owner stopped — not good enough vs `wood-01` patch |
 
 **Shipped in code (dev only):** `WOOD_TUNED_VARIANT_COUNT = 10` presets in
-`lib/wood-grain-tuned-variants.ts`; morphological blur-difference grooves;
+`lib/labs/wood-grain-tuned-variants.ts`; morphological blur-difference grooves;
 `stableWarpAmount()`; tests for Y-dominant field and no vertical columns.
 
 ### 4 · Photo 2D FFT (`scripts/wood-grain-fourier-synthesis.py`)
@@ -137,6 +137,6 @@ spindle fragments from synth grain creases, not photo checking lines (~1500 comp
 | --- | --- |
 | [`design/progression/`](../../design/progression/) | Patches, synthesized tiles, comparisons |
 | [`design/wood-grain-fourier/`](../../design/wood-grain-fourier/) | Earlier FFT iteration trail |
-| `lib/wood-grain-ridges.ts` | Live canvas (dev lab) |
-| `lib/wood-grain-tuned-variants.ts` | Ten tuned algorithmic presets |
+| `lib/labs/wood-grain-ridges.ts` | Live canvas (dev lab) |
+| `lib/labs/wood-grain-tuned-variants.ts` | Ten tuned algorithmic presets |
 | [`docs/diary/2026-08-22.md`](../diary/2026-08-22.md) | Session log + pause |

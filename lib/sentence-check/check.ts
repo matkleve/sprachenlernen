@@ -1,5 +1,5 @@
 /** Contract: docs/specs/service/sentence-check.md */
-import type { LemmaTable } from "@/lib/lemma-table";
+import type { LemmaTable } from "@/lib/lexicon/lemma-table";
 
 import { languageRules } from "./languages";
 import {

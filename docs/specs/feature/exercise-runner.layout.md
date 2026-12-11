@@ -56,7 +56,7 @@ Recipe authors pick a profile per step component — not per Method.
 | **scroll** | long `material-preview` | `overflow-y-auto`; footer scrim |
 | **paginated** | extensive-reading `text-display` (future) | scroll until turns ship; chrome anchored |
 
-Resolver: `lib/exercise-runner/content-profile.ts`.
+Resolver: `lib/exercise/runner/content-profile.ts`.
 
 **Rule:** long reading text does **not** grow the page and push the footer down.
 Use **scroll** (v1) or **paginated** (v2) inside the body zone.
@@ -72,7 +72,7 @@ When layout mode is `one-screen-exercise`, the runner root carries
 | Mobile fit | `< md` | 2.75rem strip (step + stop) — **no hero image** | Thin bar in footer | ◀ ▶ + primary one row |
 | Desktop | `md+` | 5rem hero belt + metadata | Under hero + label | ◀ ▶ above primary |
 
-Frame math: `lib/exercise-runner/frame-budget.ts`. Research:
+Frame math: `lib/exercise/runner/frame-budget.ts`. Research:
 [`study/42`](../../reviews/design/DR-043-exercise-mobile-fit-frame.md).
 
 ## Footer scrim

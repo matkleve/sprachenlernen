@@ -8,7 +8,7 @@ import {
   PROFILE_SECTIONS,
   profilePanelId,
   type ProfileSection,
-} from "@/lib/profile-section";
+} from "@/lib/platform/profile-section";
 
 function sectionUrl(section: ProfileSection) {
   const url = new URL(window.location.href);

@@ -57,8 +57,8 @@ For each component id in the recipe mix:
 
 1. If **shipped** — reuse; skip to §3.
 2. If **planned** — implement `features/exercise-runner/steps/<Name>Step.tsx`.
-3. Register in `lib/exercise-step-components/types.ts` (`SHIPPED_STEP_COMPONENT_IDS`).
-4. Register allowed step types in `lib/exercise-step-components/registry.ts`.
+3. Register in `lib/exercise/step-components/types.ts` (`SHIPPED_STEP_COMPONENT_IDS`).
+4. Register allowed step types in `lib/exercise/step-components/registry.ts`.
 5. Wire in `features/exercise-runner/step-registry.tsx`.
 6. Add copy in `messages/en.json` + `messages/de.json` under `exerciseRunner`.
 7. Mark **shipped** in `exercise-step-components.md`.
@@ -73,19 +73,19 @@ For each component id in the recipe mix:
 
 | Built reference | Good for |
 | --- | --- |
-| `lib/exercise-recipe/extensive-reading.ts` | text input, material preview |
-| `lib/exercise-recipe/partial-dictation.ts` | audio loops, capture, self-mark |
-| `lib/exercise-recipe/full-dictation.ts` | sheet download + paper protocol |
+| `lib/exercise/recipe/extensive-reading.ts` | text input, material preview |
+| `lib/exercise/recipe/partial-dictation.ts` | audio loops, capture, self-mark |
+| `lib/exercise/recipe/full-dictation.ts` | sheet download + paper protocol |
 
 Steps:
 
-1. Create `lib/exercise-recipe/<method-id>.ts` — `compose…Recipe(source, ctx)` +
+1. Create `lib/exercise/recipe/<method-id>.ts` — `compose…Recipe(source, ctx)` +
    `resolve…Recipe(ctx)`.
-2. Register in `lib/exercise-recipe/composer.ts` `COMPOSERS` map.
-3. Add method id to `lib/exercise-recipe-built.ts` `BUILT_EXERCISE_METHOD_IDS`.
+2. Register in `lib/exercise/recipe/composer.ts` `COMPOSERS` map.
+3. Add method id to `lib/exercise/exercise-recipe-built.ts` `BUILT_EXERCISE_METHOD_IDS`.
 4. If material setup: extend `fallbackSourceIdForMethod` in
-   `lib/method-material-setup.ts` (default `sourceId` when none passed).
-5. Test: `lib/exercise-recipe/<method-id>.test.ts` — step component sequence
+   `lib/methods/method-material-setup.ts` (default `sourceId` when none passed).
+5. Test: `lib/exercise/recipe/<method-id>.test.ts` — step component sequence
    matches `exercise-recipe-composer.methods.md`.
 
 **Verify:** `npm test -- exercise-recipe`.
@@ -94,7 +94,7 @@ Steps:
 
 ## 4 · Routing (automatic once §3 is done)
 
-`lib/method-session.ts` reads `hasExerciseRecipe` — no hand-built query strings.
+`lib/methods/method-session.ts` reads `hasExerciseRecipe` — no hand-built query strings.
 
 | Surface | Behaviour after wire |
 | --- | --- |
@@ -139,7 +139,7 @@ npm run verify:scope -- changed   # or method-menu + exercise-runner scopes
 | Catalogue | `data/methods/reading.json` — already present; added `materialTopics` |
 | Recipe | `P:checklist → D:text-display → D:speak-prompt → C:summary` |
 | Components | shipped `speak-prompt`, `summary` |
-| Code | `lib/exercise-recipe/reading-aloud.ts` + built registry |
+| Code | `lib/exercise/recipe/reading-aloud.ts` + built registry |
 | Default source | `wikinews-es-3516` (lane B Wikinews; same family as extensive reading) |
 
 ---

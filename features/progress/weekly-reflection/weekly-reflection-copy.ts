@@ -1,6 +1,6 @@
 import type { useTranslations } from "next-intl";
 
-import type { WeeklyReflectionCopy } from "@/lib/weekly-reflection";
+import type { WeeklyReflectionCopy } from "@/lib/progress/weekly-reflection";
 
 type WeeklyReflectionTranslator = ReturnType<typeof useTranslations<"progress.weeklyReflection">>;
 

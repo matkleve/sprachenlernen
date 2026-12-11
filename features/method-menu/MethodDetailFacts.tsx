@@ -3,7 +3,7 @@
 import { useMethodMenuCopy } from "./use-method-menu-copy";
 import { Chip } from "@/components/ui/Chip";
 import { Disclosure, DisclosurePanel, DisclosureSummary } from "@/components/ui/Disclosure";
-import type { MethodEntry } from "@/lib/method-catalogue";
+import type { MethodEntry } from "@/lib/methods/method-catalogue";
 import { cn } from "@/lib/utils";
 
 import { useRequirementHelpers } from "./use-requirement-helpers";

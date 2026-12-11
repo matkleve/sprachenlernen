@@ -22,7 +22,7 @@ Progress (ADR-0009). **No due-count badges** (UC-063).
   `/profile`; floating top-left **either** a back chip on drill-in routes **or**
   the emoji language chip on destination roots — never both; safe-area insets on
   shell `main`; token surfaces only; desktop `≥ md` unchanged. The language chip
-  (decorative glyph from `lib/languages.ts`, not the identifier) that opens a
+  (decorative glyph from `lib/lexicon/languages.ts`, not the identifier) that opens a
   popover of [`language-list-row.md`](../component/language-list-row.md) cards.
 - **Out:** hamburger and drawer; full-width mobile header bar; hiding the pill on
   review; profile destination; notification badges; marketing shell; **per-route

@@ -6,7 +6,7 @@
  * bug once this module exists.
  */
 
-import { reportHandledError } from "@/lib/error-telemetry";
+import { reportHandledError } from "@/lib/platform/error-telemetry";
 
 export const ERROR_CODES = [
   "auth/invalid-credentials",

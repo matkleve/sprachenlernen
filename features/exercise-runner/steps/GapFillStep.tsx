@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 
 import { ExerciseAudioButton } from "@/features/exercise-runner/ExerciseAudioButton";
 import { Input } from "@/components/ui/Input";
-import { parseGapFillConfig } from "@/lib/gap-selection";
+import { parseGapFillConfig } from "@/lib/content/gap-selection";
 import { cn } from "@/lib/utils";
 
 type GapFillStepProps = {

@@ -5,16 +5,16 @@ import { ShellPageContent } from "@/features/app-shell/ShellPageContent";
 import { ExerciseRunner } from "@/features/exercise-runner/ExerciseRunner";
 import { loadMethodCatalogue } from "@/features/method-menu/catalogue";
 import { findMethod } from "@/features/method-menu/MethodDetail";
-import { resolveExerciseRecipe } from "@/lib/exercise-recipe";
-import type { RecipeVariantId } from "@/lib/exercise-recipe/types";
-import { variantIdForMaterialSetup } from "@/lib/exercise-recipe/variant";
-import { CARD_ENGINE_METHOD_ID } from "@/lib/method-session";
-import { resolveVariantMinutes } from "@/lib/method-session-budget";
-import type { MaterialUnitId } from "@/lib/material-unit";
-import { localizeMethodEntry } from "@/lib/localize-method-entry";
-import { loadPracticeHeldLemmas } from "@/lib/practice-session";
+import { resolveExerciseRecipe } from "@/lib/exercise/exercise-recipe";
+import type { RecipeVariantId } from "@/lib/exercise/recipe/types";
+import { variantIdForMaterialSetup } from "@/lib/exercise/recipe/variant";
+import { CARD_ENGINE_METHOD_ID } from "@/lib/methods/method-session";
+import { resolveVariantMinutes } from "@/lib/methods/method-session-budget";
+import type { MaterialUnitId } from "@/lib/content/material-unit";
+import { localizeMethodEntry } from "@/lib/methods/localize-method-entry";
+import { loadPracticeHeldLemmas } from "@/lib/exercise/practice-session";
 import { routes } from "@/lib/routes";
-import { shellPageLayout } from "@/lib/shell-page-layout";
+import { shellPageLayout } from "@/lib/platform/shell-page-layout";
 
 /**
  * Thin route at `/practice`. Contract: docs/specs/page/practice.md

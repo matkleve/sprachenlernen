@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 
-import type { SessionContract } from "@/lib/method-session-contract";
+import type { SessionContract } from "@/lib/methods/method-session-contract";
 import { cn } from "@/lib/utils";
 
 import { formatSessionContractLine } from "./formatSessionContractLine";

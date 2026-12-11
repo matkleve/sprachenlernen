@@ -5,7 +5,7 @@ source material (design/progression/, design/skill-tier-badges/-style assets).
 
 Reasoning and evidence: docs/study/STUDY-032-photographic-wood-grain-synthesis.md
 Does NOT replace the live-redrawing procedural canvas at /dev/wood-textures
-(lib/wood-grain-ridges.ts) — that stays the resize-safe renderer per
+(lib/labs/wood-grain-ridges.ts) — that stays the resize-safe renderer per
 docs/specs/page/wood-texture-lab.md. This script produces baked reference
 tiles: source material an artist/agent can crop into design/progression/ or
 use as a CSS background-image ("tile" is an explicitly permitted

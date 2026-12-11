@@ -3,7 +3,7 @@
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
 
-import { REFLECTION_SEEN_COOKIE, reflectionSeenValue } from "@/lib/reflection-seen";
+import { REFLECTION_SEEN_COOKIE, reflectionSeenValue } from "@/lib/progress/reflection-seen";
 import { routes } from "@/lib/routes";
 
 /**

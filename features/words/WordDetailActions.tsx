@@ -6,7 +6,7 @@ import { useState, useTransition } from "react";
 
 import { Button } from "@/components/ui/Button";
 import { setWordLifecycleAction } from "@/features/words/actions";
-import type { OrbitWordSegment } from "@/lib/vocabulary-orbit";
+import type { OrbitWordSegment } from "@/lib/progress/vocabulary-orbit";
 
 type WordDetailActionsProps = {
   segment: OrbitWordSegment;

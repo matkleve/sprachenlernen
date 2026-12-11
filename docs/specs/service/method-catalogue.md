@@ -109,7 +109,7 @@ plus `time` on a context but never on an entry. Seven presets ship; a preset is
 a full context under a name, because asking four questions before someone may
 learn rebuilds the barrier to entry from
 [01](../../study/STUDY-001-duolingo.md) S1. The context model lives in
-`lib/learning-context.ts` — a context describes a person and a moment, an entry
+`lib/methods/learning-context.ts` — a context describes a person and a moment, an entry
 describes a way of practising, and keeping them in one module is how the
 "cannot perform" quantity and the "may not perform" one start to look alike.
 

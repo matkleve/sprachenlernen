@@ -7,7 +7,7 @@
  * Owner 2026-08-18: headline study/38 I — choice + checkable progress, not thesis-1 negation.
  */
 
-import { hoursPerYear } from "@/lib/dose-band";
+import { hoursPerYear } from "@/lib/methods/dose-band";
 
 const HABIT_MINUTES_PER_DAY = 15;
 

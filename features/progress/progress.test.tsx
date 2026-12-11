@@ -4,10 +4,10 @@ import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { ProgressReport } from "@/features/progress/ProgressReport";
-import { DOSE_BAND_SOURCE, hoursPerYear, yearsToReach } from "@/lib/dose-band";
-import { readLevel } from "@/lib/level-model";
-import { rebuild, type Review } from "@/lib/scheduler";
-import type { WeeklyReflectionModel } from "@/lib/weekly-reflection";
+import { DOSE_BAND_SOURCE, hoursPerYear, yearsToReach } from "@/lib/methods/dose-band";
+import { readLevel } from "@/lib/progress/level-model";
+import { rebuild, type Review } from "@/lib/review/scheduler";
+import type { WeeklyReflectionModel } from "@/lib/progress/weekly-reflection";
 
 /**
  * Contract: docs/specs/page/progress.md

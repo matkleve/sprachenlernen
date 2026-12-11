@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 
 import { TextLink } from "@/components/ui/TextLink";
-import type { WordTraceView } from "@/lib/content-traceability";
+import type { WordTraceView } from "@/lib/content/content-traceability";
 import { routes } from "@/lib/routes";
 
 export function WordTraceBlock({ trace }: { trace: WordTraceView }) {

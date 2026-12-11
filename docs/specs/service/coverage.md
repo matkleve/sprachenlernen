@@ -16,7 +16,7 @@ Gap list UI: [`content-gap.md`](../feature/content-gap.md).
 
 ## Scope
 
-- **In:** `lib/coverage.ts` (name TBD) — tokenise, resolve, count known lemmas;
+- **In:** `lib/content/coverage.ts` (name TBD) — tokenise, resolve, count known lemmas;
   item-level and window-level coverage; comfort-band classification; reverse
   index lemma→source ids; fixture source loading; snapshot rows for K2 history.
 - **Out:** scheduling gap sets (content-gap feature); reading/listening UI;

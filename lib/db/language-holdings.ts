@@ -1,8 +1,8 @@
 import { listTaskStatesForTaskIds } from "@/lib/db/task-state";
-import { readVocabularySize } from "@/lib/level-model";
-import { newTask } from "@/lib/scheduler";
-import { loadMeaningRecallDeck } from "@/lib/starter-deck";
-import { tasksByTaskIdForCards } from "@/lib/task-from-state";
+import { readVocabularySize } from "@/lib/progress/level-model";
+import { newTask } from "@/lib/review/scheduler";
+import { loadMeaningRecallDeck } from "@/lib/lexicon/starter-deck";
+import { tasksByTaskIdForCards } from "@/lib/review/task-from-state";
 
 /**
  * Pool-local meaning-recall holdings per language. Contract:

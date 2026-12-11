@@ -14,7 +14,7 @@ language map and marginal coverage payoff wait for the coverage calculator
 
 ## Scope
 
-- **In:** `lib/frequency-blocks.ts` — pure functions over starter cards and
+- **In:** `lib/lexicon/frequency-blocks.ts` — pure functions over starter cards and
   review history; displayed on `/words` via [`words-home.md`](../feature/words-home.md).
   Default bands for the 2000-lemma pool: ranks **1–1000** and **1001–2000**.
 - **Out:** corpus-calibrated payoff lines ("+8 % coverage"); language-wide

@@ -9,7 +9,7 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { loadLemmaTable } from "@/lib/lemma-table";
+import { loadLemmaTable } from "@/lib/lexicon/lemma-table";
 import { checkSentence } from "@/lib/sentence-check";
 import type { FindingCategory, SentenceCheckResult } from "@/lib/sentence-check";
 

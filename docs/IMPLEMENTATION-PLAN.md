@@ -37,19 +37,19 @@ wins and this file is stale. Nothing normative may live only here.
 
 | Layer | State |
 | --- | --- |
-| `lib/scheduler.ts` | FSRS-4.5, complete, adversarially reviewed, 48 tests. Spec **active** |
-| `lib/lexicon.ts` + `lib/lemma-table.ts` | Profiles, tokenising, resolution with paradigm cells, tier derivation. 69 tests. Spec **active** |
+| `lib/review/scheduler.ts` | FSRS-4.5, complete, adversarially reviewed, 48 tests. Spec **active** |
+| `lib/lexicon/lexicon.ts` + `lib/lexicon/lemma-table.ts` | Profiles, tokenising, resolution with paradigm cells, tier derivation. 69 tests. Spec **active** |
 | `data/` | Spanish and Italian: frequency lists **and** lemma tables. Both at **quality tier B** |
-| `lib/method-catalogue.ts` + `data/methods/` | 53 methods, 6 commitments, 7 context presets. Schema, validation, context filter. 34 tests. Spec **active** |
+| `lib/methods/method-catalogue.ts` + `data/methods/` | 53 methods, 6 commitments, 7 context presets. Schema, validation, context filter. 34 tests. Spec **active** |
 | `components/ui/` | Button, Field, Input, Select, Dialog, Table — inherited from Grundriss, specced, tested |
 | `features/` | `item-picker` and `primitives` — **both are the starter's worked examples**. `language-status` is the first that is not; `auth` (T-B8) adds `/signup` and `/login`, built only from `Field` and `Button`; `app-shell` and `method-menu` (T-B10) add the three destinations and the front door |
 | `lib/db/` | **Shipped 2026-08-09** (T-B8), **grown since** as multi-language landed. Supabase client factory, `signUp`/`signIn`/`signOut`/`getAccount`, `middleware.ts` session refresh, the `review_log` RLS migration — applied to the live project; plus `learning-languages.ts`, `learner-pools.ts` (`poolForActiveLanguage`, T-B12), `language-holdings.ts`, `review-write-queue.ts`. Spec **active**. 7 files, 63 tests total — the §8 access-control suite alone is now 9 tests, not 5, since `learner_language` RLS joined it |
 | `app/(marketing)/` | The public half, no app shell: `/` (T-04's holding page), `/languages` (T-03), `/login`, `/signup`, `/primitives`. Split out 2026-08-09 to implement [ADR-0010](adr/0010-the-route-model.md) |
 | `app/(app)/` | The signed-in half, under the shell's three destinations: `/methods` (T-B10), `/words` + `/words/review` (T-B1), `/progress` (T-B3) |
-| `lib/db/review-log.ts` + `lib/installation-id.ts` | **Shipped 2026-08-09** (T-B2). Append-only adapter, owner taken from the session, payload migration applied live. Spec **active** |
-| `lib/starter-deck.ts` + `lib/session-builder.ts` | **Shipped 2026-08-09** (T-B1). Spanish **expanded 2026-08-12** to 2000 lemmas; **Italian shipped 2026-08-12** at the same tier (2000 lemmas) — see [`starter-deck.second-language.md`](specs/service/starter-deck.second-language.md). 15-card queue, due-before-new, one language per session (T-B12). Specs **active** |
+| `lib/db/review-log.ts` + `lib/platform/installation-id.ts` | **Shipped 2026-08-09** (T-B2). Append-only adapter, owner taken from the session, payload migration applied live. Spec **active** |
+| `lib/lexicon/starter-deck.ts` + `lib/review/session-builder.ts` | **Shipped 2026-08-09** (T-B1). Spanish **expanded 2026-08-12** to 2000 lemmas; **Italian shipped 2026-08-12** at the same tier (2000 lemmas) — see [`starter-deck.second-language.md`](specs/service/starter-deck.second-language.md). 15-card queue, due-before-new, one language per session (T-B12). Specs **active** |
 | `features/review-session/` | **Shipped 2026-08-09** (T-B1). The FSM, the card, the summary. Grades persist one row each. Specs **active** |
-| `lib/shell-page-layout.ts` + `ShellPageContent` | **Shipped 2026-08-15**. Route → layout mode registry and shared page wrapper. Spec [`page-layout.md`](specs/feature/page-layout.md) **active** |
+| `lib/platform/shell-page-layout.ts` + `ShellPageContent` | **Shipped 2026-08-15**. Route → layout mode registry and shared page wrapper. Spec [`page-layout.md`](specs/feature/page-layout.md) **active** |
 
 **Track B core shipped 2026-08-11.** A signed-in learner can sign up, open
 `/methods`, review a 15-card SRS session, see pool-local standing on Methods and
@@ -279,7 +279,7 @@ Requirements:
 
 1. For each profile in `data/languages/`, the page shows the language name, its
    derived quality tier, and the frequency source with its version — all read
-   through `lib/lexicon.ts`, never hardcoded.
+   through `lib/lexicon/lexicon.ts`, never hardcoded.
 2. Each language states in one sentence what is claimed at its tier and in one
    sentence what is not. At tier C the words "no level is claimed" appear.
 3. The tier is presented as derived, with the reason visible: the app says *which
@@ -328,7 +328,7 @@ low-inference agent would silently invent.
 | # | Work | Why it is not Track A |
 | --- | --- | --- |
 | ~~**T-B8**~~ | ~~Accounts and authentication on Supabase~~ — **shipped 2026-08-09** | **Sensitive.** `docs/specs/service/auth.md`, `lib/db/`, `middleware.ts`, `/signup`, `/login`, the `review_log` RLS migration (applied to the live project) and its §8 access-control test, all green |
-| ~~**T-B2**~~ | ~~Persistence of the review log~~ — **shipped 2026-08-09** | **Sensitive.** [`specs/service/review-log.md`](specs/service/review-log.md), `lib/db/review-log.ts`, `lib/installation-id.ts`, and `20260809180000_review_log_payload.sql` applied to the live project. All four ADR-0005/0006 properties hold. Audited again 2026-08-09 (evening): coverage was pointing at a superseded function, now at the one the session builder actually calls |
+| ~~**T-B2**~~ | ~~Persistence of the review log~~ — **shipped 2026-08-09** | **Sensitive.** [`specs/service/review-log.md`](specs/service/review-log.md), `lib/db/review-log.ts`, `lib/platform/installation-id.ts`, and `20260809180000_review_log_payload.sql` applied to the live project. All four ADR-0005/0006 properties hold. Audited again 2026-08-09 (evening): coverage was pointing at a superseded function, now at the one the session builder actually calls |
 | ~~**T-B1**~~ | ~~The review session surface~~ — **shipped 2026-08-09** | **Sensitive.** [`specs/feature/review-session.md`](specs/feature/review-session.md) + [`.states.md`](specs/feature/review-session.states.md), `features/review-session/`, `/words/review`. Flip-then-grade (back before grade) matches FSRS semantics; spec AC updated 2026-08-10 |
 | ~~**T-B3a**~~ | ~~Held-stability taxonomy~~ — **shipped 2026-08-12** | **Standard.** Separate held vs graduation thresholds; fragile buckets; `isTaskHeld` for counts and form staging |
 | **T-B3** | Vocabulary estimate and the level display (F17–F22) | **Pool-local vocabulary shipped** (F17 narrowed). Language-wide extrapolation + CEFR skill/overall levels (F18–F22) blocked — anchor table [C], pool too small |
@@ -353,7 +353,7 @@ low-inference agent would silently invent.
 | **T-B11g** | Method catalogue copy in spoken language ([UC-069](use-cases/UC-069-use-the-app-in-my-own-language.md)) | Standard | T-B11 slice 2 | [`method-catalogue.i18n.md`](specs/service/method-catalogue.i18n.md) | **shipped 2026-08-18** — `localize-method-entry`, `messages/*/entries`, sync script |
 | **T-B11h** | Chrome i18n stragglers — card report, demonstration sentence, reading gloss, weekly reflection | Standard | T-B11 slice 2 | [`chrome-i18n-stragglers.md`](specs/service/chrome-i18n-stragglers.md) | **shipped 2026-08-20** |
 | **T-B12** | ~~Scope `poolForScheduling` to the active language only~~ — **done 2026-08-12** ([UC-025](use-cases/UC-025-learn-multiple-languages.md)) | `poolForScheduling` and `poolForDisplay` (`lib/db/learner-pools.ts`) merged into one `poolForActiveLanguage()`, since the reason they differed — a cross-language budget — was rejected. `buildSessionAction` now calls it; a session can no longer contain more than one language's cards, and the `languageName` label is always correct as a result. Regression test: `learner-pools.test.ts` |
-| **T-B13** | ~~Same-session card requeue ([UC-071](use-cases/UC-071-get-a-wrong-card-back-before-the-session-ends.md))~~ — **shipped 2026-08-12** | **Sensitive.** [`lib/review-session-requeue.ts`](../lib/review-session-requeue.ts), `useReviewSession` re-insert on `again`/`hard`; [ADR-0012](adr/0012-ux-decisions-requeue-i18n-leech-nav.md) decisions 12–13 |
+| **T-B13** | ~~Same-session card requeue ([UC-071](use-cases/UC-071-get-a-wrong-card-back-before-the-session-ends.md))~~ — **shipped 2026-08-12** | **Sensitive.** [`lib/review/review-session-requeue.ts`](../lib/review/review-session-requeue.ts), `useReviewSession` re-insert on `again`/`hard`; [ADR-0012](adr/0012-ux-decisions-requeue-i18n-leech-nav.md) decisions 12–13 |
 | **T-B14** | Broken-card flagging + leech diagnosis ([UC-023](use-cases/UC-023-report-something-wrong.md), [UC-013](use-cases/UC-013-stop-losing-time-on-one-card.md)) | **T-B14a/b shipped 2026-08-16** — [`StatusBanner`](../components/ui/StatusBanner.tsx), [`CardReportPopover`](../features/review-session/CardReportPopover.tsx), optional `category`/`note` on `card_content_flag` ([UC-073](use-cases/UC-073-explain-what-is-wrong-with-a-card.md), [UC-074](use-cases/UC-074-know-my-report-was-received.md), [study/34](reviews/design/DR-035-review-report-and-acknowledgement-ux.md)). **Remaining:** T-B14c scheduling-intent toggle (deferred); UC-013 tier-2/3 diagnosis. **Sensitive** |
 | **T-B15** | Maintenance mode per language ([UC-025](use-cases/UC-025-learn-multiple-languages.md)) | **Not spec-ready** — no per-language flag exists. Moved 2026-08-12 from [`plans/multi-language.md`](plans/multi-language.md) table item 10, so it has exactly one tracked home. The best-evidenced item in that plan's 2026-08-11 review (Cepeda et al. 2008, Bahrick et al. 1993: 10–20% of the retention interval as the review gap) and the one piece of that review's recommendation not yet built |
 ---
@@ -368,7 +368,7 @@ honest Spanish/Italian; offline unlocks commute practice.
 | Priority | Work | Unblocks |
 | --- | --- | --- |
 | **1** | ~~**Expand the word pool(s)**~~ — Spanish **stage 1 shipped 2026-08-11** (500 lemmas), **stage 2 shipped 2026-08-12** (2000 lemmas); **Italian shipped 2026-08-12** at the same tier (2000 lemmas, see [`starter-deck.second-language.md`](specs/service/starter-deck.second-language.md)). Pipeline ceiling **2,953** lemmas per language. | Language-wide vocabulary estimate; honest progress |
-| **2** | ~~**Form→lemma tables with paradigm cells**~~ — **data shipped 2026-08-08** (`data/lemma/es.json`, `it.json`, `lib/lexicon.ts`). **Form-recall pool + staging shipped** — [`form-recall-pool.md`](specs/service/form-recall-pool.md): **1704** Spanish, **1542** Italian surface forms, scheduled after meaning-recall is held. **Form-mastery signal shipped** — [`form-mastery-signal.md`](specs/service/form-mastery-signal.md): pool-local held-form count on Progress; form-recall grade prompt in review session. **Bug found and fixed 2026-08-12:** the Words atlas (`features/words/`) fed both task types into one snapshot meant for one deck, double-counting every lemma with a distinct form and pushing lower-ranked words out of the capped top-100 view — fixed by filtering to meaning-recall before the snapshot; see `features/words/reading.test.ts`. | Paradigm-table method; per-cell form breakdown |
+| **2** | ~~**Form→lemma tables with paradigm cells**~~ — **data shipped 2026-08-08** (`data/lemma/es.json`, `it.json`, `lib/lexicon/lexicon.ts`). **Form-recall pool + staging shipped** — [`form-recall-pool.md`](specs/service/form-recall-pool.md): **1704** Spanish, **1542** Italian surface forms, scheduled after meaning-recall is held. **Form-mastery signal shipped** — [`form-mastery-signal.md`](specs/service/form-mastery-signal.md): pool-local held-form count on Progress; form-recall grade prompt in review session. **Bug found and fixed 2026-08-12:** the Words atlas (`features/words/`) fed both task types into one snapshot meant for one deck, double-counting every lemma with a distinct form and pushing lower-ranked words out of the capped top-100 view — fixed by filtering to meaning-recall before the snapshot; see `features/words/reading.test.ts`. | Paradigm-table method; per-cell form breakdown |
 | **3** | ~~**T-B3a Held-stability taxonomy**~~ — **shipped 2026-08-12**: `heldStabilityThreshold` (7d) separate from graduation; `isTaskHeld`; fragile replaces shaky; mature on atlas | Honest held counts; form-recall staging; UC-064 vocabulary branch |
 | **4** | **T-B3 remainder** — extrapolation + per-skill levels once (1) and calibration exist | F18–F22; demonstration sentence |
 | **5** | **T-B9 / offline-PWA** — cache deck + scheduler; flush queue on reconnect (ADR-0011 Option B) | UC-018 commute practice; installable PWA |
@@ -410,7 +410,7 @@ Cooking-app runner for multi-step Methods (dictation, writing, listening drills)
 | **T-E8** | ~~First real method — partial dictation~~ — **shipped 2026-08-18** (catalogue Source; text gaps v1) | **Sensitive** | T-E6, T-W7 |
 | **T-E9** | Gap-fill step component — listen + type/speak; type-only under defer | **Shipped 2026-08-18** | T-E3, T-MU2, T-LD1 |
 | **T-MU0** | ~~Specs + study/39~~ — material units, gap rules, listening defer — **shipped 2026-08-18** | Standard | round-table + owner |
-| **T-MU1** | ~~`lib/material-unit.ts`~~ — sentence / paragraph / window / full — **shipped 2026-08-18** | Standard | T-W7, [`material-unit.md`](specs/service/material-unit.md) |
+| **T-MU1** | ~~`lib/content/material-unit.ts`~~ — sentence / paragraph / window / full — **shipped 2026-08-18** | Standard | T-W7, [`material-unit.md`](specs/service/material-unit.md) |
 | **T-MU2** | Principled gap selection — replace alternating-word placeholder | **Shipped 2026-08-18** | T-MU1, UC-028 |
 | **T-LD1** | Listening defer — infra shipped; **menu UI removed** 2026-08-18; UI on mixed stacks — UC-077 | Standard | [`listening-defer.md`](specs/feature/listening-defer.md) |
 | **T-E12** | ~~**Practice-surface UX + anchored layout**~~ — **shipped 2026-08-18** | Standard | T-E1 | [`practice-surface.md`](specs/feature/practice-surface.md), [`exercise-runner.layout.md`](specs/feature/exercise-runner.layout.md) AC |
@@ -436,7 +436,7 @@ Cooking-app runner for multi-step Methods (dictation, writing, listening drills)
 | **T-MV2** | ~~Recompose `build-a-sentence` — batch + exemplar/feedback~~ — **shipped 2026-08-20** | Sensitive | T-MV1 | G2, G3 pass at 8 & 15 min |
 | **T-MV3** | ~~Session contract on method detail (budget + volume + feedback)~~ — **shipped 2026-08-20** | Standard | T-MV1 | UC-042 AC |
 | **T-MV4** | `reading-aloud` rubric or record-and-replay | Standard | T-MV1 | G2 pass |
-| **T-MV5** | ~~`lib/exercise-recipe/budget.ts` — budget-driven compose + catalogue validator~~ — **shipped 2026-08-20** | Standard | T-MV1 | G7 gate + allowlist |
+| **T-MV5** | ~~`lib/exercise/recipe/budget.ts` — budget-driven compose + catalogue validator~~ — **shipped 2026-08-20** | Standard | T-MV1 | G7 gate + allowlist |
 | **T-MV6** | ~~Pass `minutes` from menu through Start URLs~~ — **shipped 2026-08-20** | Standard | T-MV1 | **Superseded** by owner filter-only decision — see T-MV7 |
 | **T-MV7** | ~~**Filter-only menu time** — decouple `?minutes=` from session compose; duration variant chips on detail (≤ 2, **all packages shown**); Start uses selected package only~~ — **shipped 2026-08-20** (PR #164) | Standard | T-MV3, T-MV5 | [`method-session-budget.md`](specs/service/method-session-budget.md); menu filter = `min(durations)` only |
 | **T-MV8** | ~~**Catalogue duration packages** — `srs-session` fixed 15 cards + single filter hint; collapse `durations[]` to ≤ 2 per method; reading uses **full** unit estimate for filter~~ — **shipped 2026-08-20** (PR #164) | Standard | T-MV7 | `data/methods/*.json` + tests green |
@@ -484,7 +484,7 @@ Detail, slice IDs, and agent handoff template:
 
 **What is solid:** stage-1 card engine — `/words` snapshot, `/words/review`
 (`srs-session`), 2000-lemma pools (es + it), form-recall staging, pool-local
-Progress counts; **content loop v1** — coverage (`lib/coverage.ts`), `/content`
+Progress counts; **content loop v1** — coverage (`lib/content/coverage.ts`), `/content`
 library + detail, gap list, word trace; **word capture** (T-W9) and **method
 material setup** (T-W10a / T-E7) shipped 2026-08-18. **What is not:** reading
 runner remainder (T-W10 — comprehension + sentence translation on source

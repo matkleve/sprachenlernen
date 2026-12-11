@@ -9,7 +9,7 @@ import {
   parseMenuFilter,
   type MenuFilter,
   type SearchParams,
-} from "@/lib/method-menu-filter";
+} from "@/lib/methods/method-menu-filter";
 
 /**
  * Client-owned filter state for /methods. Contract: docs/specs/page/method-menu.md

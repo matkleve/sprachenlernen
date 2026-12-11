@@ -30,8 +30,8 @@ loadable.
 > with a visible jump in every user's history ([03](../study/STUDY-003-level-model.md), honesty
 > rule 4).
 
-**Status 2026-08-08:** the scheduler (`lib/scheduler.ts`,
-[spec](../specs/service/scheduler.md)) and the lexicon (`lib/lexicon.ts`,
+**Status 2026-08-08:** the scheduler (`lib/review/scheduler.ts`,
+[spec](../specs/service/scheduler.md)) and the lexicon (`lib/lexicon/lexicon.ts`,
 [spec](../specs/service/lexicon.md)) exist, with real frequency data for Spanish
 and Italian. **Both languages have since moved to quality tier B**: a generated
 form→lemma table with paradigm cells now ships for both

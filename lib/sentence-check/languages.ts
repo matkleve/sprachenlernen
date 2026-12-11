@@ -2,7 +2,7 @@
  * The per-language knowledge the lemma table does not carry. Contract:
  * docs/specs/service/sentence-check.md
  *
- * Kept as data, in one file, for the reason `lib/lexicon.ts` gives: a language
+ * Kept as data, in one file, for the reason `lib/lexicon/lexicon.ts` gives: a language
  * is added by writing data, not by branching code. A language with no entry
  * here simply gets no pronoun and no exemption rules — it loses findings, never
  * gains wrong ones.

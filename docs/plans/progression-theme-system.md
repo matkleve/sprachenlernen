@@ -72,7 +72,7 @@ were surviving into a dark room.
 **Gate gap this exposed.** `check:contrast` reads `app/globals.css` only — it
 never sees a chapter's tokens, which is why a 1.4:1 pair shipped under a green
 gate. Both ink pairs are now asserted per chapter in
-`lib/progression-stage.test.ts`, sharing the gate's own `scripts/lib/color.mjs`.
+`lib/labs/progression-stage.test.ts`, sharing the gate's own `scripts/lib/color.mjs`.
 
 ---
 
@@ -159,7 +159,7 @@ bands 2–5 line up at 25/50/12/8 against 21/43/13/9, but band 1 reads 3 against
 **Owner decision:** stop further texture synthesis; full record in
 [STUDY-034](../study/STUDY-034-texture-generation-archive.md).
 
-What landed in `lib/wood-grain-ridges.ts` + `lib/wood-grain-tuned-variants.ts`
+What landed in `lib/labs/wood-grain-ridges.ts` + `lib/labs/wood-grain-tuned-variants.ts`
 (merged on `main`):
 
 - Longitudinal plank field (Y-periodic + X-warp, **no** radial rings)
@@ -228,7 +228,7 @@ marks pass column by column. See
 
 | ID | Work | Class | Files | Done when |
 | --- | --- | --- | --- | --- |
-| **T-PT0a** | **Irregular border spike** — `StageFrame` wrapper: SVG filter on border rect only; `--stage-edge-roughness` in `progression.json` (Workshop high → 0 by Library) | Standard | `features/progression-explorer/`, `lib/progression-stage.ts`, `app/globals.css` (filter def), spec AC | **Done 2026-08-21** — `StageFrame`, `ProgressionFilterDefs`, workshop stages 8→5→2 |
+| **T-PT0a** | **Irregular border spike** — `StageFrame` wrapper: SVG filter on border rect only; `--stage-edge-roughness` in `progression.json` (Workshop high → 0 by Library) | Standard | `features/labs/progression-explorer/`, `lib/labs/progression-stage.ts`, `app/globals.css` (filter def), spec AC | **Done 2026-08-21** — `StageFrame`, `ProgressionFilterDefs`, workshop stages 8→5→2 |
 | **T-PT0b** | **Grain upgrade** — replace or augment CSS `repeating-linear-gradient` grain with shared inline SVG noise (`feTurbulence` data-URI) on preview overlay; `--stage-grain` still drives opacity | Standard | `ProgressionPreview.tsx`, optional `app/globals.css` | **Done 2026-08-21** — `.progression-stage-grain` in `globals.css` |
 | **T-PT0c** | **Skin token hygiene** — document which skin hex values are dev-only exceptions; extract repeated gradients to CSS custom properties scoped under `.progression-skin` | Trivial | `app/globals.css`, `DESIGN-SYSTEM.md` supplement or spec note | No mystery raw colours outside dev skin block |
 | **T-PT0d** | **Optional tile hook** — if `public/design/progression/workshop-1.webp` exists, skin uses it; else CSS fallback (spec already allows) | Standard | `globals.css` or skin module, `design/README.md` | One chapter tile provable without committing art |
@@ -312,8 +312,8 @@ Add to § "What needs a decision from you" when owner is ready:
 | File | Role |
 | --- | --- |
 | `data/design-themes/progression.json` | Chapter + stage numbers |
-| `lib/progression-stage.ts` | Scope style + skin class helpers |
+| `lib/labs/progression-stage.ts` | Scope style + skin class helpers |
 | `app/globals.css` | `--stage-*` defaults + `.progression-skin--*` |
-| `features/progression-explorer/` | Dev UI |
+| `features/labs/progression-explorer/` | Dev UI |
 | `docs/study/STUDY-028-irregular-borders.md` | Edge techniques |
 | `docs/study/STUDY-029-progressive-textures.md` | Surface / material techniques |

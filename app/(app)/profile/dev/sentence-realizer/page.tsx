@@ -1,5 +1,5 @@
 import { ShellPageContent } from "@/features/app-shell/ShellPageContent";
-import { SentenceRealizerDev } from "@/features/sentence-realizer-dev/SentenceRealizerDev";
+import { SentenceRealizerDev } from "@/features/labs/sentence-realizer-dev/SentenceRealizerDev";
 import {
   loadSentencePlans,
   loadSpanishRealizerContext,

@@ -123,7 +123,7 @@ Composers receive `variantMinutes` (or `variantId` where mapped) and return a
 | **Read window** (extensive-reading, reading-aloud) | Fixed `durationSec` on `window` unit per package |
 | **Fixed ritual** (4/3/2) | Package must match ritual exactly |
 
-Constants and per-method tables live in `lib/exercise-recipe/budget.ts` until
+Constants and per-method tables live in `lib/exercise/recipe/budget.ts` until
 each composer ships fixed tables (T-MV5).
 
 **Chrome overhead caps** (prepare + decide + nav):

@@ -3,9 +3,9 @@ import { getTranslations } from "next-intl/server";
 
 import { poolForActiveLanguage } from "@/lib/db/learner-pools";
 import { listReviewsForTaskIds } from "@/lib/db/review-log";
-import { languageLabel } from "@/lib/languages";
-import { REFLECTION_SEEN_COOKIE } from "@/lib/reflection-seen";
-import { buildWeeklyReflection, type ReviewRecord, type WeeklyReflectionModel } from "@/lib/weekly-reflection";
+import { languageLabel } from "@/lib/lexicon/languages";
+import { REFLECTION_SEEN_COOKIE } from "@/lib/progress/reflection-seen";
+import { buildWeeklyReflection, type ReviewRecord, type WeeklyReflectionModel } from "@/lib/progress/weekly-reflection";
 
 import { weeklyReflectionCopyFromT } from "./weekly-reflection-copy";
 

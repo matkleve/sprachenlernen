@@ -14,11 +14,11 @@ import {
   canGrade,
   showsBack,
 } from "@/features/review-session/session-machine";
-import type { ReportCardInput } from "@/lib/card-report";
-import type { SessionCard } from "@/lib/session-builder";
-import { isFormRecallTaskId } from "@/lib/form-recall-pool";
-import { paradigmCellLabel } from "@/lib/paradigm-cells";
-import { GRADES, type Grade } from "@/lib/scheduler";
+import type { ReportCardInput } from "@/lib/review/card-report";
+import type { SessionCard } from "@/lib/review/session-builder";
+import { isFormRecallTaskId } from "@/lib/forms/form-recall-pool";
+import { paradigmCellLabel } from "@/lib/forms/paradigm-cells";
+import { GRADES, type Grade } from "@/lib/review/scheduler";
 import { cn } from "@/lib/utils";
 
 type ReviewCardProps = {

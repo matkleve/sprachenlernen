@@ -15,7 +15,7 @@ order lives in [`backlog/BL-011-roadmap-open-questions.md`](../backlog/BL-011-ro
 | `/words` home | held/fragile/new counts (methods-style section cards), frequency bands, review horizon (collapsed default; week columns + causal line per [`review-horizon.md`](../specs/feature/review-horizon.md)), vocabulary orbit (+ **Show list**) |
 | `/words/review?method=srs-session` | meaning-recall + form-recall SRS, FSRS, requeue |
 | Data | es + it: 2000-lemma pools, lemma tables (tier B), form-recall pools |
-| `lib/lexicon.ts` | tested; **not wired into any app route** |
+| `lib/lexicon/lexicon.ts` | tested; **not wired into any app route** |
 | Progress | pool-local "X of 2000 starter words held stably" + form-mastery count |
 
 **The gap in one sentence:** the SRS engine is real; the vocabulary *map* (capture,
@@ -49,7 +49,7 @@ These clear confusion without committing to new behaviour.
 | ID | Work | Class | Files | Done when |
 | --- | --- | --- | --- | --- |
 | **T-W0a** | **Bidirectional link repair** — every spec that names a use case must be listed back in that use case's `<!-- specs: -->` comment (`check:specs` enforces this). Audit the 15 words-domain specs; fix any one-way links. | Trivial | `docs/use-cases/UC-*.md` headers only | `npm run check:specs` green; no new specs |
-| **T-W0b** | **Catalogue honesty** — five vocabulary methods in `data/methods/vocabulary.json` are `hosted: true` but route to "not built". Either set `hosted: false` until engines exist, or add an explicit `status: planned` field the catalogue schema supports. Resolves tension with [`method-catalogue.md`](../specs/service/method-catalogue.md) SPEC GAP (no `vocabulary` skill value). | Standard | `data/methods/vocabulary.json`, `docs/specs/service/method-catalogue.md`, `lib/method-catalogue.ts` if schema changes | Catalogue matches reality; method menu does not offer dead ends |
+| **T-W0b** | **Catalogue honesty** — five vocabulary methods in `data/methods/vocabulary.json` are `hosted: true` but route to "not built". Either set `hosted: false` until engines exist, or add an explicit `status: planned` field the catalogue schema supports. Resolves tension with [`method-catalogue.md`](../specs/service/method-catalogue.md) SPEC GAP (no `vocabulary` skill value). | Standard | `data/methods/vocabulary.json`, `docs/specs/service/method-catalogue.md`, `lib/methods/method-catalogue.ts` if schema changes | Catalogue matches reality; method menu does not offer dead ends |
 | **T-W0c** | **Test drift** — `/words/atlas` appears in shell middleware tests but no page exists; atlas lives on `/words`. Remove or redirect the stray reference. | Trivial | `features/app-shell/middleware-gate.test.ts` (or equivalent) | Test describes shipped routes only |
 | **T-W0d** | **Words-domain index** — add a "Words" subsection to this file's parent queue (done as part of adopting this plan). | Trivial | `IMPLEMENTATION-PLAN.md` | One place to look for words work |
 
@@ -97,7 +97,7 @@ frequency blocks (derivation)
 
 | ID | Work | Serves | New spec | Class | Depends on |
 | --- | --- | --- | --- | --- | --- |
-| **T-W1** | ~~**Frequency blocks**~~ — **shipped 2026-08-12** | UC-032 (partial), UC-031 | `frequency-blocks.md`, `lib/frequency-blocks.ts`, `/words` bands UI |
+| **T-W1** | ~~**Frequency blocks**~~ — **shipped 2026-08-12** | UC-032 (partial), UC-031 | `frequency-blocks.md`, `lib/lexicon/frequency-blocks.ts`, `/words` bands UI |
 | **T-W2** | **Word detail** — tap an atlas row (or review card) → rank, block, stability, schedule reason, one-action suspend/drop (history preserved). | UC-038 | `docs/specs/feature/word-detail.md` | Standard | T-W1 for block label | **Shipped 2026-08-17** — inline `OrbitDetailCard` + suspend/retire |
 | **T-W3** | **Vocabulary map (pool-local v1)** — extend `/words`: show distribution of held/fragile/new/new-hole across frequency bands; textual equivalent required (UC-021). Not language-wide until lexicon runtime. | UC-031 (partial) | extend [`words-home.md`](../specs/feature/words-home.md) | Standard | T-W1, W-2 answered | **Shipped 2026-08-17** — `FrequencyBlocksField`, core band labels unreviewed as holes |
 | **T-W4** | **T-B3 remainder** — language-wide vocabulary extrapolation, per-skill levels, demonstration sentence. | UC-004, UC-031, UC-054, UC-050 | existing [`progress.md`](../specs/page/progress.md), level-model specs | Standard / Sensitive | calibration (tier A) or widened band; anchor table [C] |
@@ -106,7 +106,7 @@ frequency blocks (derivation)
 | **T-W21** | **Form cell explanation** — on-demand + post-Again/Hard disclosure on form-recall cards. | UC-022, UC-041 | [`form-cell-explanation.md`](../specs/service/form-cell-explanation.md), [`form-error-explanation.md`](../specs/component/form-error-explanation.md) | Standard | T-W20 (forms path exists) — **shipped** |
 | **T-W22** | **Session sampling** — weighted queue (`u×b×n×f×worldMatch`), sigmoid foundation taper, soft form staging; UC-079. | UC-079, UC-011, UC-019 | [`session-sampling.md`](../specs/service/session-sampling.md) | Standard | T-W21; study [43](../study/archive/ARCH-043-early-foundation-sessions.md), [44](../study/archive/ARCH-044-foundation-phase-expert-review.md) |
 | **T-W23** | **Lernwelt service + setup** — `learner_world` table, onboarding popover (≤3 screens), Profile picker + switch confirm; UC-019. | UC-019, UC-011 | [`learner-world.md`](../specs/service/learner-world.md), [`learner-world-setup.md`](../specs/feature/learner-world-setup.md), [`profile.md`](../specs/page/profile.md) | **Sensitive** | T-W22 spec landed; red-test-first |
-| **T-W24** | **Session `worldMatch`** — integrate `activeWorld` into `lib/session-sampling.ts`; lemma `worlds[]` on pool rows. | UC-019, UC-079 | [`session-sampling.md`](../specs/service/session-sampling.supplement.md), [`learner-world.md`](../specs/service/learner-world.md) | Standard | T-W23 |
+| **T-W24** | **Session `worldMatch`** — integrate `activeWorld` into `lib/review/session-sampling.ts`; lemma `worlds[]` on pool rows. | UC-019, UC-079 | [`session-sampling.md`](../specs/service/session-sampling.supplement.md), [`learner-world.md`](../specs/service/learner-world.md) | Standard | T-W23 |
 | **T-W25** | **Example sentences by world** — bank `world` field + picker bias; onboarding preview sentences. | UC-076, UC-019 | [`card-example-sentence.md`](../specs/feature/card-example-sentence.md) | Standard | T-W23, T-W19a content |
 | **T-W26** | **Content + methods by world** — `Source.world`; App picks prefilter; pass `activeWorld` to runners. | UC-019, UC-007, UC-046 | [`content-traceability.md`](../specs/feature/content-traceability.md), [`method-material-setup.md`](../specs/feature/method-material-setup.md) | Standard | T-W23, T-W7 |
 | **T-W6** | **Form practice engine** — promote [`form-practice.md`](../specs/service/form-practice.md) from draft; inverse index; session mixing rules. | UC-041 | existing draft + AC file | **Sensitive** | W-4, red-test-first |
@@ -128,7 +128,7 @@ Do not queue these until phase 2 map is honest at pool scope.
 
 | ID | Work | Serves | Spec | Class | Depends on |
 | --- | --- | --- | --- | --- | --- |
-| **T-W7** | ~~**Coverage calculator**~~ — **shipped** (`lib/coverage.ts`, fixture sources) | UC-007, UC-034, UC-033, UC-059 | `coverage.md` | Standard | T-W1, lexicon |
+| **T-W7** | ~~**Coverage calculator**~~ — **shipped** (`lib/content/coverage.ts`, fixture sources) | UC-007, UC-034, UC-033, UC-059 | `coverage.md` | Standard | T-W1, lexicon |
 | **T-W8b** | ~~**Word trace block**~~ — **shipped** | UC-038, UC-031 | `content-traceability.md` | Standard | T-W7 |
 | **T-W8** | ~~**Content gap list**~~ — **shipped** | UC-034, UC-059 | `content-gap.md` | Standard | T-W7 |
 | **T-W8c** | ~~**Sources shell**~~ — **shipped** (`/content` index + detail) | UC-033, UC-034, UC-007 | `content-traceability.md` | Standard | T-W7, T-W8 |

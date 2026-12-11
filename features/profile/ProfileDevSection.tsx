@@ -1,6 +1,6 @@
 import { ExternalLink } from "lucide-react";
 
-import { devPagesSortedByLatest, formatDevPageLastUpdated } from "@/lib/dev-pages";
+import { devPagesSortedByLatest, formatDevPageLastUpdated } from "@/lib/platform/dev-pages";
 
 /**
  * Links to the dev-only preview pages. Contract:

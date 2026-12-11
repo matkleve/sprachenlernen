@@ -12,7 +12,7 @@ exist ([`language-status.md`](../page/language-status.md)).
 ## Scope
 
 - **In:** curated sentence bank per shipped language (`data/demonstration-sentences/`);
-  picker in `lib/demonstration-sentence.ts`; `DemonstrationSentence` client
+  picker in `lib/lexicon/demonstration-sentence.ts`; `DemonstrationSentence` client
   component on the method menu below current standing; flip card (target sentence
   front, English translation back); **Hard / Good / Easy** grade row (same labels
   and tokens as Words review, without **Again**); plain feedback without level

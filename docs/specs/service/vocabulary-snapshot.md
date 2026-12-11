@@ -15,7 +15,7 @@ means stable enough to count as known — see `heldStabilityThreshold` in
 
 ## Scope
 
-- **In:** `lib/vocabulary-snapshot.ts` — `buildVocabularySnapshot`,
+- **In:** `lib/progress/vocabulary-snapshot.ts` — `buildVocabularySnapshot`,
   `bucketForTask`, `isTaskHeld`; consumed by `features/words/reading.ts`.
   Horizon bins feed [`review-horizon.md`](../feature/review-horizon.md).
 - **Out:** horizon UI, collapsed/expanded rules, causal copy generation;

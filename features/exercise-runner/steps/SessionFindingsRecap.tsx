@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 
-import type { SessionFindings } from "@/lib/exercise-runner";
+import type { SessionFindings } from "@/lib/exercise/runner";
 import type { FindingCategory } from "@/lib/sentence-check";
 
 /** next-intl reads a dot as nesting, so category label keys stay flat. */

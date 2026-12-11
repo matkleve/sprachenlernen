@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from "class-variance-authority";
 
-import { shippedLogoDirection } from "@/lib/brand-mark";
+import { shippedLogoDirection } from "@/lib/brand/brand-mark";
 import { cn } from "@/lib/utils";
 
 const mark = cva("shrink-0", {

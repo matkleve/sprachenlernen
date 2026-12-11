@@ -12,12 +12,12 @@ import { WordsCountDefinitions } from "@/features/words/WordsCountDefinitions";
 import { WordsReviewCardHeader } from "@/features/words/WordsReviewCardHeader";
 import { WordsSectionLabel } from "@/features/words/WordsSectionLabel";
 import { VocabularyOrbitField } from "@/features/words/VocabularyOrbitField";
-import { cardEngineSessionHref } from "@/lib/method-session";
-import type { FrequencyBlock } from "@/lib/frequency-blocks";
-import type { HorizonDisplay } from "@/lib/review-horizon";
-import { buildVocabularyOrbit } from "@/lib/vocabulary-orbit";
-import type { VocabularySnapshot } from "@/lib/vocabulary-snapshot";
-import type { ContentTraceIndex } from "@/lib/content-traceability";
+import { cardEngineSessionHref } from "@/lib/methods/method-session";
+import type { FrequencyBlock } from "@/lib/lexicon/frequency-blocks";
+import type { HorizonDisplay } from "@/lib/review/review-horizon";
+import { buildVocabularyOrbit } from "@/lib/progress/vocabulary-orbit";
+import type { VocabularySnapshot } from "@/lib/progress/vocabulary-snapshot";
+import type { ContentTraceIndex } from "@/lib/content/content-traceability";
 
 type WordsHomeProps = {
   snapshot: VocabularySnapshot;

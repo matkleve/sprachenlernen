@@ -588,6 +588,3 @@
   background: color-mix(in srgb, var(--color-ink) 35%, transparent);
   backdrop-filter: blur(12px);
 }
-@import "./progression-skins.css";
-@import "./wood-textures.css";
-@import "./material-system.css";

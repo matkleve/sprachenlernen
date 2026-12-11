@@ -21,7 +21,7 @@ dependency here.
   (shipped pools), their three hand-maintained companions per language — `.overrides.json`
   (glosses), `.exclusions.json` (lemmas that never enter the pool), `.cognates.json`
   (lemmas whose gloss is legitimately the lemma) —
-  `scripts/build-starter-deck.mjs` (regenerator), `lib/starter-deck.ts` (load + validate).
+  `scripts/build-starter-deck.mjs` (regenerator), `lib/lexicon/starter-deck.ts` (load + validate).
 - **Out:** **audio** recall tasks; runtime
   gloss generation; language-wide vocabulary extrapolation (still blocked on
   pool size + calibration — see [`page/progress.md`](../page/progress.md));
@@ -115,7 +115,7 @@ too long once the apparatus is gone is a human's problem, and the build says so.
 A rejected card fails the build naming the lemma, so the fix is an override
 rather than a silent bad card. A gloss equal to the front is otherwise the
 signature of a failed lookup, which is why the cognate exceptions are listed as
-data rather than detected — and why `lib/starter-deck.ts` reads the same file
+data rather than detected — and why `lib/lexicon/starter-deck.ts` reads the same file
 the script does.
 
 **Regenerating is safe for stored history, excluding is not.** `taskId` is

@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/db/client";
 import { ensureProfileFromAcceptLanguage } from "@/lib/db/profiles";
 import { getSpokenLanguage } from "@/lib/db/profiles";
-import { authErrorCodeFor } from "@/lib/auth-error-code";
+import { authErrorCodeFor } from "@/lib/auth/auth-error-code";
 import {
   authConfirmationFailed,
   authConfirmationMissing,
@@ -11,7 +11,7 @@ import {
 } from "@/lib/errors";
 import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE } from "@/lib/i18n/locale-cookie";
 import { routes } from "@/lib/routes";
-import { safeInternalPath } from "@/lib/safe-redirect";
+import { safeInternalPath } from "@/lib/platform/safe-redirect";
 
 function loginRedirect(origin: string, handled: ReturnType<typeof authConfirmationMissing>) {
   logHandledError(handled);
@@ -32,7 +32,7 @@ export async function GET(request: Request) {
   const code = url.searchParams.get("code");
   // `next` arrives from the confirmation link, so it is request data whoever
   // sent that link chose. `startsWith("/")` used to be the whole check and
-  // accepted `//evil.com` — see lib/safe-redirect.ts for why the fix is a
+  // accepted `//evil.com` — see lib/platform/safe-redirect.ts for why the fix is a
   // parse rather than a longer prefix test.
   const destination = safeInternalPath(url.searchParams.get("next"), routes.appHome);
 

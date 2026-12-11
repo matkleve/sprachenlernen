@@ -5,8 +5,8 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
 import { ReviewHorizonField } from "@/features/words/ReviewHorizonField";
-import { buildHorizonDisplay } from "@/lib/review-horizon";
-import { HORIZON_DAYS } from "@/lib/vocabulary-snapshot";
+import { buildHorizonDisplay } from "@/lib/review/review-horizon";
+import { HORIZON_DAYS } from "@/lib/progress/vocabulary-snapshot";
 
 const now = Date.UTC(2026, 7, 12);
 

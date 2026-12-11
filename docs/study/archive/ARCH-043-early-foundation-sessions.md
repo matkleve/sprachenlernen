@@ -38,7 +38,7 @@ hours** is how a base becomes retrievable before long FSRS intervals kick in.
 | Layer | Rule today | Effect on session 2 same day |
 | --- | --- | --- |
 | **Session builder** ([`session-builder.md`/../../specs/service/session-builder.md)) | Include a card only if `due ≤ now` **or** never reviewed | Cards graded `good`/`easy` in session 1 have `due` in the future → **absent** |
-| **Same-session requeue** ([UC-071/../../use-cases/UC-071-get-a-wrong-card-back-before-the-session-ends.md), [`review-session-requeue.ts`/../../../lib/review-session-requeue.ts)) | `again` → ~5 cards later; `hard` → end of queue; `good`/`easy` → gone | Only **failed** cards return inside one run |
+| **Same-session requeue** ([UC-071/../../use-cases/UC-071-get-a-wrong-card-back-before-the-session-ends.md), [`review-session-requeue.ts`/../../../lib/review/review-session-requeue.ts)) | `again` → ~5 cards later; `hard` → end of queue; `good`/`easy` → gone | Only **failed** cards return inside one run |
 | **Sibling rule** (session builder) | At most one Task per `wordId` per session | Meaning and form never both appear in one 15-card run |
 | **Form staging** ([`form-recall-pool.md`/../../specs/service/form-recall-pool.md)) | Form-recall only when meaning-recall is **held** (≥ 7 d stability, 2 successes, …) | **Formen üben** is often empty for weeks |
 | **New-card fill** | Unreviewed cards sort by frequency (gap-set lemmas first) | Session 2 can be **all new** if nothing is due — old words from session 1 do not return |
@@ -213,13 +213,13 @@ changed by this chapter.
 | File | Role |
 | --- | --- |
 | `lib/foundation-phase.ts` | `isFoundationPhase`, `resurfacingSlots`, `maxNewCards` — framework-free |
-| `lib/session-builder.ts` | Merge due + new + resurfacing picks in order |
-| `lib/session-sampling.ts` | Optional: `retrievabilityWeight(task, now)` for soft inclusion |
-| `lib/form-recall-staging.ts` | Weight ramp instead of boolean filter |
-| `lib/vocabulary-snapshot.ts` | `held` count export for foundation threshold |
+| `lib/review/session-builder.ts` | Merge due + new + resurfacing picks in order |
+| `lib/review/session-sampling.ts` | Optional: `retrievabilityWeight(task, now)` for soft inclusion |
+| `lib/forms/form-recall-staging.ts` | Weight ramp instead of boolean filter |
+| `lib/progress/vocabulary-snapshot.ts` | `held` count export for foundation threshold |
 | `features/review-session/actions.ts` | Load today's reviews; pass foundation options into `buildSession` |
 | `lib/db/review-log.ts` or task-state | Query reviews since midnight for resurfacing set |
-| `lib/session-builder.test.ts` | Red tests: session 2 same day includes fragile from session 1 |
+| `lib/review/session-builder.test.ts` | Red tests: session 2 same day includes fragile from session 1 |
 | `lib/foundation-phase.test.ts` | Threshold and slot math |
 | `messages/en.json`, `messages/de.json` | Resurfacing / base-building copy |
 
@@ -236,7 +236,7 @@ changed by this chapter.
 
 | Area | Reason |
 | --- | --- |
-| `lib/scheduler.ts` `applyReview` | FSRS intervals stay honest; resurfacing is overlay |
+| `lib/review/scheduler.ts` `applyReview` | FSRS intervals stay honest; resurfacing is overlay |
 | ADR-0009 (no fourth nav tab) | Forms stay on Words; deck filter unchanged |
 | No backlog counter ([04](../STUDY-004-flashcards-srs.md)) | Resurfacing is not "871 overdue" |
 
@@ -309,4 +309,4 @@ When implemented, a sceptical engineer should be able to demonstrate:
 | ⬤ | Production staged after meaning | [A/B] — [02](../STUDY-002-evidence.md) E3 |
 | ⬤ | Misinterpreted-effort / need for visible return | [A] — [25](../STUDY-023-why-it-does-not-feel-productive.md) P2 |
 | ⬤ | FSRS retrievability as computed quantity | [A] — [`scheduler.algorithm.md`/../../specs/service/scheduler.algorithm.md) |
-| ⬤ | Shipped session builder hard `due` cut | [A] — [`session-builder.md`/../../specs/service/session-builder.md), `lib/session-builder.ts` |
+| ⬤ | Shipped session builder hard `due` cut | [A] — [`session-builder.md`/../../specs/service/session-builder.md), `lib/review/session-builder.ts` |

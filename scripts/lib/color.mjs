@@ -1,6 +1,6 @@
 /**
  * WCAG 2.x relative-luminance contrast helpers.
- * Shared by scripts/check-contrast.mjs and lib/color.test.ts.
+ * Shared by scripts/check-contrast.mjs and lib/platform/color.test.ts.
  */
 
 export function parseHex(hex) {

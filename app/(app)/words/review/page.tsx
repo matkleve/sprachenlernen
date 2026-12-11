@@ -8,8 +8,8 @@ import { ShellPageContent } from "@/features/app-shell/ShellPageContent";
 import { buildSessionAction } from "@/features/review-session/actions";
 import { ReviewSession } from "@/features/review-session/ReviewSession";
 import { routes } from "@/lib/routes";
-import { parseReviewDeck, type ReviewDeck } from "@/lib/review-deck";
-import { shellPageLayout } from "@/lib/shell-page-layout";
+import { parseReviewDeck, type ReviewDeck } from "@/lib/review/review-deck";
+import { shellPageLayout } from "@/lib/platform/shell-page-layout";
 
 /**
  * Thin route at `/words/review`. Contract: docs/specs/page/words-review.md

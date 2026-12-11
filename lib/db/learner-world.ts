@@ -13,7 +13,7 @@ import {
   isLearnerWorldId,
   type LearnerWorld,
   type LearnerWorldId,
-} from "@/lib/learner-world";
+} from "@/lib/learner/learner-world";
 
 /**
  * Lernwelt persistence adapter. Contract: docs/specs/service/learner-world.md

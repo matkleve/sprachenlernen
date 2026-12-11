@@ -10,7 +10,7 @@ what they may index when they cannot authenticate.
 
 ## Scope
 
-- **In:** `app/robots.ts`, `app/sitemap.ts`, `lib/site-metadata.ts`, root and
+- **In:** `app/robots.ts`, `app/sitemap.ts`, `lib/platform/site-metadata.ts`, root and
   marketing metadata, `robots: noindex` on auth and app routes.
 - **Out:** learner data in HTML; per-method Open Graph images; i18n `hreflang`;
   marketing blog or CMS.

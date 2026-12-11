@@ -19,7 +19,7 @@ to session chrome when mixed stacks ship; see [`../../IDEAS.md`](../../IDEAS.md)
 
 ## Scope
 
-- **In (shipped, dormant):** `lib/listening-defer.ts` (15 min client timer);
+- **In (shipped, dormant):** `lib/methods/listening-defer.ts` (15 min client timer);
   `type-only` gap-fill fallback in the exercise runner when defer is active.
 - **In (deferred):** defer control in **mixed-stack session chrome**; filter
   methods with `requires.sound`; confirmation copy with resume time.

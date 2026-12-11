@@ -11,12 +11,12 @@ after-error explanation for form practice. Implements
 the point of need, never as a chapter up front.
 
 Parent: [`form-recall-pool.md`](form-recall-pool.md),
-[`paradigm-cells.ts`](../../../lib/paradigm-cells.ts),
+[`paradigm-cells.ts`](../../../lib/forms/paradigm-cells.ts),
 [`lexicon.md`](lexicon.md).
 
 ## Scope
 
-- **In:** `lib/form-cell-explanation.ts` (pure resolver); message keys in
+- **In:** `lib/forms/form-cell-explanation.ts` (pure resolver); message keys in
   `messages/*.json`; examples drawn from the learner's **held** lemmas in the
   same conjugation class when possible.
 - **Out:** a reference grammar; linguistic terminology as a subject; machine

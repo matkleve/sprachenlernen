@@ -48,9 +48,9 @@ Contract: [`reviews/design/DR-034-profile-section-navigation.md`](../../reviews/
 | `data` | Your data | Export + delete |
 | `device` | This device | App version + Home screen (iPhone) |
 | `dev` | Dev | Links to dev preview pages (`/dev/*`) and the sentence realizer, each
-  labelled with **last updated** and sorted newest first (`lib/dev-pages.ts`) |
+  labelled with **last updated** and sorted newest first (`lib/platform/dev-pages.ts`) |
 
-Registry: `lib/dev-pages.ts` — each entry has `lastUpdatedAt` (UTC ms). Profile
+Registry: `lib/platform/dev-pages.ts` — each entry has `lastUpdatedAt` (UTC ms). Profile
 → Dev sorts by that field (latest first) and shows **Last updated** (date and
 time) on each card. Bump `lastUpdatedAt` when the preview or its tooling
 meaningfully changes.
@@ -60,7 +60,7 @@ production.** That is deliberate: those pages exist to check deployed surfaces
 on a real phone, and gating them behind `NODE_ENV` would remove them from the
 only place they are needed. The targets are already public (`/dev/*` is in
 `publicRoutes`), so this adds a door, not access. **When the app has learners
-who are not the owner, `PROFILE_SECTIONS` in `lib/profile-section.ts` is the
+who are not the owner, `PROFILE_SECTIONS` in `lib/platform/profile-section.ts` is the
 one line to gate.**
 
 Sign out stays below the panels, always visible. Section panels are server
@@ -154,7 +154,7 @@ the learner's list ([`starter-deck.md`](../service/starter-deck.md)).
 - [ ] Given a tap on **Dev**, then the dev panel shows and every link in it
       points at a route in `lib/routes.ts` — no hand-written `/dev/...` string.
 - [ ] Given the dev panel, then links are ordered by `lastUpdatedAt` from
-      `lib/dev-pages.ts` (latest first) and each card shows **Last updated**.
+      `lib/platform/dev-pages.ts` (latest first) and each card shows **Last updated**.
 - [ ] Given a tap on **Your data**, then only the export and delete blocks show
       and sign out remains visible below.
 

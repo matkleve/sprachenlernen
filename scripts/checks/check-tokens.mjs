@@ -19,9 +19,13 @@ const ROOT = join(import.meta.dirname, "../..");
 const FILES = globSync("{app,components,features,lib}/**/*.{ts,tsx,css}", { cwd: ROOT }).filter(
   (f) =>
     !f.endsWith("globals.css") &&
-    // Dev-only material skins — imported by globals.css; raw hex is intentional (T-PT0c).
-    f !== "app/progression-skins.css" &&
-    f !== "app/wood-textures.css",
+    // Labs are exempt as a zone, not file by file: features/labs/ and lib/labs/
+    // hold visual experiments (material skins, procedural wood) whose raw
+    // values are the thing being explored. Nothing outside labs may import
+    // from them — see features/labs/README.md. Promotion to product code
+    // means leaving the zone and passing this gate.
+    !f.startsWith("features/labs/") &&
+    !f.startsWith("lib/labs/"),
 );
 
 const RULES = [

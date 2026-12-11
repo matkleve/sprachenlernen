@@ -7,17 +7,17 @@ import { useTranslations } from "next-intl";
 import { ActionLink } from "@/components/ui/ActionLink";
 import { Button } from "@/components/ui/Button";
 import { FilterPill } from "@/components/ui/FilterPill";
-import type { MethodEntry } from "@/lib/method-catalogue";
+import type { MethodEntry } from "@/lib/methods/method-catalogue";
 import {
   OWN_TOPIC_ID,
   type MaterialSetupContext,
   type MaterialSetupPreview,
   type MaterialTopicSelection,
   practiceHrefForSetup,
-} from "@/lib/method-material-setup";
-import type { SessionContract } from "@/lib/method-session-contract";
-import { usesExerciseRunner } from "@/lib/method-session";
-import type { MaterialUnitId } from "@/lib/material-unit";
+} from "@/lib/methods/method-material-setup";
+import type { SessionContract } from "@/lib/methods/method-session-contract";
+import { usesExerciseRunner } from "@/lib/methods/method-session";
+import type { MaterialUnitId } from "@/lib/content/material-unit";
 import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 

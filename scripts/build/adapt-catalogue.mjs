@@ -8,7 +8,7 @@ import { spawnSync } from "node:child_process";
 const extra = process.argv.slice(2);
 const result = spawnSync(
   process.execPath,
-  ["./node_modules/vitest/vitest.mjs", "run", "lib/adapt-catalogue.run.test.ts", ...extra],
+  ["./node_modules/vitest/vitest.mjs", "run", "lib/content/adapt-catalogue.run.test.ts", ...extra],
   {
     cwd: process.cwd(),
     env: { ...process.env, RUN_ADAPT_CATALOGUE: "1" },

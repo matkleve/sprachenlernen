@@ -6,7 +6,7 @@ import {
   clearListeningDefer,
   readListeningDeferExpiry,
   startListeningDefer,
-} from "@/lib/listening-defer";
+} from "@/lib/methods/listening-defer";
 
 export function useListeningDefer() {
   const [expiry, setExpiry] = useState<number | null>(null);

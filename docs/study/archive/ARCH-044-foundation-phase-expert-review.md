@@ -204,7 +204,7 @@ Sibling rule (one task per word per session) **unchanged**. Deck filter
 | --- | --- |
 | `docs/specs/service/foundation-phase.md` | Composer rules P3 only |
 | `lib/foundation-phase.ts` | `isFoundationPhase`, `resurfacingCandidates`, caps |
-| `lib/session-builder.ts` | Slot order P3 |
+| `lib/review/session-builder.ts` | Slot order P3 |
 | `features/review-session/actions.ts` | Load today's grades for eligibility |
 | UC-079 | Learner story — session 2 sees hard words from session 1 |
 

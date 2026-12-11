@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { ActionLink } from "@/components/ui/ActionLink";
 import { sessionLoopPayoffAction } from "@/features/review-session/actions";
 import { routes } from "@/lib/routes";
-import type { SessionGrade, SessionLoopPayoff } from "@/lib/session-loop-payoff";
+import type { SessionGrade, SessionLoopPayoff } from "@/lib/content/session-loop-payoff";
 import { TextLink } from "@/components/ui/TextLink";
 
 type SessionCompleteProps = {

@@ -8,7 +8,7 @@ import { RouteErrorSurface } from "@/components/ui/RouteErrorSurface";
 import {
   boundaryErrorFromUnknown,
   logBoundaryError,
-} from "@/lib/error-boundary";
+} from "@/lib/platform/error-boundary";
 import { useRouteEscape } from "@/features/app-shell/use-route-escape";
 import en from "@/messages/en.json";
 

@@ -14,8 +14,8 @@ Parent: [`form-recall-pool.md`](form-recall-pool.md),
 
 ## Scope
 
-- **In:** `readFormMastery` in `lib/level-model.ts`; `readFormMasteryGroups` in
-  `lib/form-mastery-groups.ts`; `poolForActiveLanguage` includes the form-recall
+- **In:** `readFormMastery` in `lib/progress/level-model.ts`; `readFormMasteryGroups` in
+  `lib/forms/form-mastery-groups.ts`; `poolForActiveLanguage` includes the form-recall
   deck for the active language; Progress copy, group breakdown table, and weak-group
   link to `deck=form` practice.
 - **Out:** per-cell detail on Progress (T-W6 — inside form practice); feeding

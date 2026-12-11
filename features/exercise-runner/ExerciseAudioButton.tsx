@@ -7,8 +7,8 @@ import { Button } from "@/components/ui/Button";
 import {
   hasExerciseStepAudio,
   parseExerciseStepAudioConfig,
-} from "@/lib/exercise-step-audio";
-import { speechSynthesisLocale } from "@/lib/speech-synthesis-locale";
+} from "@/lib/exercise/exercise-step-audio";
+import { speechSynthesisLocale } from "@/lib/exercise/speech-synthesis-locale";
 
 type ExerciseAudioButtonProps = {
   config: Record<string, unknown>;

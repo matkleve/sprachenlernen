@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-import { MaterialExplorer } from "@/features/material-explorer/MaterialExplorer";
-import { page } from "@/features/material-explorer/content";
+import { MaterialExplorer } from "@/features/labs/material-explorer/MaterialExplorer";
+import { page } from "@/features/labs/material-explorer/content";
 
 export const metadata: Metadata = {
   title: "Material explorer",

@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
 import { OptionButton } from "@/components/ui/OptionButton";
 import { saveLearnerWorldFromProfileAction } from "@/features/learner-world/actions";
-import { LEARNER_WORLD_IDS, type LearnerWorldId } from "@/lib/learner-world";
+import { LEARNER_WORLD_IDS, type LearnerWorldId } from "@/lib/learner/learner-world";
 
 export type LearnerWorldEditorProps = {
   languageCode: string;

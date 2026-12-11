@@ -2,7 +2,7 @@
 
 import { activeLanguageOf, listLearningLanguages } from "@/lib/db/learning-languages";
 import { checkSentence, type SentenceCheckResult } from "@/lib/sentence-check";
-import { loadLemmaTableForLanguage } from "@/lib/shipped-language";
+import { loadLemmaTableForLanguage } from "@/lib/lexicon/shipped-language";
 
 /**
  * Server Action for the `sentence-check` step. Contracts:

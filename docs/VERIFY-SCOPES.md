@@ -24,7 +24,7 @@ full verify and said why.
 | Shell header, page layout | `app-shell` | `npm run verify:scope -- app-shell` |
 | Words home / review UI | `words` | `npm run verify:scope -- words` |
 | Any component classes/tokens | `ui` + patterns | `npm run verify:scope -- ui method-card-header` |
-| `lib/` helper only | `lib` + test path | `npm run verify:scope -- lib lib/skill-tier.test.ts` |
+| `lib/` helper only | `lib` + test path | `npm run verify:scope -- lib lib/progress/skill-tier.test.ts` |
 | New `app/` route or layout | `route` | `npm run verify:scope -- route` |
 
 List all scopes: `npm run verify:scope -- --help`

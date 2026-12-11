@@ -2,8 +2,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { getAccount } from "@/lib/db/auth";
 import { createServerSupabaseClient } from "@/lib/db/client";
-import type { CoverageHistoryRow } from "@/lib/coverage";
-import type { CoverageSnapshotInput } from "@/lib/coverage-snapshots";
+import type { CoverageHistoryRow } from "@/lib/content/coverage";
+import type { CoverageSnapshotInput } from "@/lib/content/coverage-snapshots";
 import {
   databaseNotSignedIn,
   fromSupabaseLanguageError,

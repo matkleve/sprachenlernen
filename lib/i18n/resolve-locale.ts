@@ -1,5 +1,5 @@
 import type { SpokenLanguageOutcome } from "@/lib/db/profiles";
-import { resolveSpokenLanguageFromAcceptLanguage } from "@/lib/spoken-language";
+import { resolveSpokenLanguageFromAcceptLanguage } from "@/lib/lexicon/spoken-language";
 
 import { routing, type AppLocale } from "@/i18n/routing";
 

@@ -7,7 +7,7 @@ import { useRef, useState, useTransition } from "react";
 import { ReflectionDeck } from "@/components/ui/ReflectionDeck";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
-import type { ReflectionCardModel, WeeklyReflectionModel } from "@/lib/weekly-reflection";
+import type { ReflectionCardModel, WeeklyReflectionModel } from "@/lib/progress/weekly-reflection";
 
 import { markReflectionSeenAction } from "./actions";
 import { ReflectionVisual } from "./ReflectionVisual";

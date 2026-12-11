@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { ActionLink } from "@/components/ui/ActionLink";
-import { isStandaloneDisplay } from "@/lib/is-standalone-display";
+import { isStandaloneDisplay } from "@/lib/platform/is-standalone-display";
 import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 

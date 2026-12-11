@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { Chip } from "@/components/ui/Chip";
 import { cardPressable, disabledState } from "@/components/ui/interaction-kernel";
 import { TextLink } from "@/components/ui/TextLink";
-import { languageLabel, type LanguageLabel } from "@/lib/languages";
+import { languageLabel, type LanguageLabel } from "@/lib/lexicon/languages";
 import { cn } from "@/lib/utils";
 
 /**

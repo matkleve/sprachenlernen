@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { render, screen } from "@testing-library/react";
 import { afterAll, describe, expect, it } from "vitest";
 
-import type { LanguageProfile } from "@/lib/lexicon";
+import type { LanguageProfile } from "@/lib/lexicon/lexicon";
 import { expectNoA11yViolations } from "@/tests/axe";
 
 import { LanguageStatus } from "./LanguageStatus";

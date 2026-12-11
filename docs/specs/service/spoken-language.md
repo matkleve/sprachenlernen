@@ -14,7 +14,7 @@ Parent: [ADR-0012](../../adr/0012-ux-decisions-requeue-i18n-leech-nav.md) decisi
 
 ## Scope
 
-- **In:** `public.profiles` migration, `lib/db/profiles.ts`, `lib/spoken-language.ts`
+- **In:** `public.profiles` migration, `lib/db/profiles.ts`, `lib/lexicon/spoken-language.ts`
   (supported codes + `Accept-Language` resolution), seeding at first sign-in,
   profile UI to read and change the setting via [`language-list-row.md`](../component/language-list-row.md),
   `next-intl` chrome (`messages/<locale>.json`, `i18n/request.ts`), locale cookie

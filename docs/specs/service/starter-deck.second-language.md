@@ -14,7 +14,7 @@ lemmas + form-recall pool). Investigated 2026-08-11; built 2026-08-12.
 | Companions | `.overrides.json`, `.exclusions.json`, `.cognates.json` |
 | Regenerator | `node scripts/build-starter-deck.mjs it` |
 | Form-recall build | `node scripts/build-form-recall-pool.mjs it` |
-| Loader | `loadItalianMeaningRecallDeck()` in `lib/starter-deck.ts` |
+| Loader | `loadItalianMeaningRecallDeck()` in `lib/lexicon/starter-deck.ts` |
 
 Gloss source: **kaikki.org** Italian dictionary (CC BY-SA 3.0), cached at
 `.cache/gloss/kaikki-it.jsonl`. Provenance recorded in `data/README.md`.

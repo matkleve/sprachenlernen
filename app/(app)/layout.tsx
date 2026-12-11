@@ -6,7 +6,7 @@ import { AppShell } from "@/features/app-shell/AppShell";
 import { requireAccount } from "@/features/app-shell/gate";
 import { switcherOptionsFrom } from "@/features/app-shell/reading";
 import { listLearningLanguages } from "@/lib/db/learning-languages";
-import { noIndexPageMetadata } from "@/lib/site-metadata";
+import { noIndexPageMetadata } from "@/lib/platform/site-metadata";
 
 import AppLoading from "./loading";
 

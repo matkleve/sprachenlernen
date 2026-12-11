@@ -7,7 +7,7 @@ import {
   budgetFromStepIndex,
   stepIndexFromBudget,
   type TimeBudget,
-} from "@/lib/time-scale";
+} from "@/lib/methods/time-scale";
 
 import { useMethodMenuCopy } from "./use-method-menu-copy";
 

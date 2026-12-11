@@ -5,9 +5,9 @@ import { describe, expect, it, vi } from "vitest";
 
 import { WordsHome } from "@/features/words/WordsHome";
 import { wordsReviewGraphicAlt, wordsReviewGraphicSrc } from "@/features/words/words-home-graphic";
-import { DEFAULT_FREQUENCY_BANDS } from "@/lib/frequency-blocks";
-import { buildHorizonDisplay } from "@/lib/review-horizon";
-import type { VocabularySnapshot } from "@/lib/vocabulary-snapshot";
+import { DEFAULT_FREQUENCY_BANDS } from "@/lib/lexicon/frequency-blocks";
+import { buildHorizonDisplay } from "@/lib/review/review-horizon";
+import type { VocabularySnapshot } from "@/lib/progress/vocabulary-snapshot";
 
 vi.mock("next/navigation", () => ({
   useRouter: vi.fn(() => ({ push: vi.fn() })),

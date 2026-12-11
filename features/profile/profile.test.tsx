@@ -8,21 +8,21 @@ import { ProfileAppSection } from "@/features/profile/ProfileAppSection";
 import { ProfileHomeScreenSection } from "@/features/profile/ProfileHomeScreenSection";
 import { ProfileLanguages } from "@/features/profile/ProfileLanguages";
 import { ProfileDevSection } from "@/features/profile/ProfileDevSection";
-import { devPagesSortedByLatest } from "@/lib/dev-pages";
+import { devPagesSortedByLatest } from "@/lib/platform/dev-pages";
 import { routes } from "@/lib/routes";
 import { ProfileSectionNav } from "@/features/profile/ProfileSectionNav";
 import { ProfileSpokenLanguage } from "@/features/profile/ProfileSpokenLanguage";
-import { profilePanelId } from "@/lib/profile-section";
+import { profilePanelId } from "@/lib/platform/profile-section";
 import { renderWithAppUpdate } from "@/features/app-shell/test-utils";
 import packageJson from "@/package.json";
-import { isStandaloneDisplay } from "@/lib/is-standalone-display";
+import { isStandaloneDisplay } from "@/lib/platform/is-standalone-display";
 import {
   APP_VERSION_LABEL,
   bumpPrideVersion,
   formatPrideVersion,
   parsePrideVersion,
-} from "@/lib/pride-version";
-import { SHIPPED_ES_POOL_SIZE } from "@/lib/starter-deck";
+} from "@/lib/platform/pride-version";
+import { SHIPPED_ES_POOL_SIZE } from "@/lib/lexicon/starter-deck";
 
 const bundledVersion = packageJson.version;
 const deployedVersion = formatPrideVersion(
@@ -35,7 +35,7 @@ vi.mock("next/navigation", () => ({
   useRouter: vi.fn(() => ({ push: vi.fn(), refresh: vi.fn() })),
 }));
 
-vi.mock("@/lib/is-standalone-display", () => ({
+vi.mock("@/lib/platform/is-standalone-display", () => ({
   isStandaloneDisplay: vi.fn(() => false),
 }));
 

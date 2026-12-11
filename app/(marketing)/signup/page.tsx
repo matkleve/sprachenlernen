@@ -5,8 +5,8 @@ import { getTranslations } from "next-intl/server";
 import { SignUpForm } from "@/features/auth/SignUpForm";
 import { getAccount } from "@/lib/db/auth";
 import { routes } from "@/lib/routes";
-import { noIndexPageMetadata } from "@/lib/site-metadata";
-import { parseAuthErrorCode } from "@/lib/auth-error-code";
+import { noIndexPageMetadata } from "@/lib/platform/site-metadata";
+import { parseAuthErrorCode } from "@/lib/auth/auth-error-code";
 
 export const dynamic = "force-dynamic";
 

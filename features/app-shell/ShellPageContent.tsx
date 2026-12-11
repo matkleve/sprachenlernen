@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import type { ShellPageLayoutMode } from "@/lib/shell-page-layout";
+import type { ShellPageLayoutMode } from "@/lib/platform/shell-page-layout";
 import { cn } from "@/lib/utils";
 
 import {

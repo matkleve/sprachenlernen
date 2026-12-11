@@ -1,7 +1,7 @@
 "use client";
 
 import { ComprehensionQuestionsStep } from "@/features/exercise-runner/steps/ComprehensionQuestionsStep";
-import type { ComprehensionQuestion } from "@/lib/exercise-recipe/comprehension-questions";
+import type { ComprehensionQuestion } from "@/lib/exercise/recipe/comprehension-questions";
 
 type SourceDetailComprehensionProps = {
   questions: readonly ComprehensionQuestion[];

@@ -22,7 +22,7 @@ dense at the low end (2–15 min in small jumps) so a five-minute window is easy
 to hit; they spread through hours and cap at **one day**; the final step is
 **Endless**, which drops the time filter entirely so long-window methods appear
 (UC-048). Contract: [`../service/time-scale.md`](../service/time-scale.md);
-implementation: [`lib/time-scale.ts`](../../../lib/time-scale.ts).
+implementation: [`lib/methods/time-scale.ts`](../../../lib/methods/time-scale.ts).
 
 **Instant filters (UX, 2026-08-10):** skill, energy, and refine chips filter the
 catalogue **in place** — no full page navigation, no scroll jump to the top. The
@@ -137,7 +137,7 @@ study/12's compromise: three cards, not the whole catalogue. Composed from the
    Per-learner effect estimates do not exist yet; grade is the v1 proxy.
 3. **Variety** — a third pick from a different `section` when possible; stable
    for the calendar day via `pickDailyThree(methods, dayKey)` in
-   `lib/daily-three.ts`.
+   `lib/methods/daily-three.ts`.
 
 Shown between standing and the filter controls. The full filtered list remains
 below — the three are a starting point, not a gate.

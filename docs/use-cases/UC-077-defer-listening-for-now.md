@@ -18,7 +18,7 @@ abandon. This is not the same as UC-020 (permanent skill profile) — it is a
 **short situational defer**.
 
 **2026-08-18 (owner):** method-menu **Ton** row removed — entry point belongs on
-**mixed-stack session chrome**, not the catalogue filter. `lib/listening-defer.ts`
+**mixed-stack session chrome**, not the catalogue filter. `lib/methods/listening-defer.ts`
 and runner `type-only` fallback remain for that build.
 
 ## Success looks like

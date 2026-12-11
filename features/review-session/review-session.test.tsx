@@ -54,7 +54,7 @@ vi.mock("@/features/review-session/actions", () => ({
   }),
 }));
 
-vi.mock("@/lib/installation-id", () => ({
+vi.mock("@/lib/platform/installation-id", () => ({
   getInstallationId: vi.fn().mockReturnValue("11111111-1111-4111-8111-111111111111"),
 }));
 

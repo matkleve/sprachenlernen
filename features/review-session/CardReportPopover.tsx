@@ -14,7 +14,7 @@ import {
   normalizeReportNote,
   type ReportCardInput,
   type ReportCategory,
-} from "@/lib/card-report";
+} from "@/lib/review/card-report";
 
 type CardReportPopoverProps = {
   open: boolean;

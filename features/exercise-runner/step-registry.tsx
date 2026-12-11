@@ -29,7 +29,7 @@ import {
   resolveStepComponentId,
   type SentenceCheckConfig,
   type ShippedStepComponentId,
-} from "@/lib/exercise-step-components";
+} from "@/lib/exercise/step-components";
 
 /**
  * One renderer per shipped component id. Typed as a total record on purpose:

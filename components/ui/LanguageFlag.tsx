@@ -2,7 +2,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { HTMLAttributes } from "react";
 
 import { iconButtonClass } from "@/components/ui/Button";
-import { languageLabel } from "@/lib/languages";
+import { languageLabel } from "@/lib/lexicon/languages";
 import { cn } from "@/lib/utils";
 
 /**

@@ -148,7 +148,7 @@ is already built.**
   written more than once per card within a run instead of once. No schema
   change.
 - "A card that needed more tries comes back sooner" is not a feature to add —
-  it is `stabilityAfterLapse` in `lib/scheduler.ts` (already shipped): an
+  it is `stabilityAfterLapse` in `lib/review/scheduler.ts` (already shipped): an
   `again`/`hard` grade lowers `stability`, which shortens `intervalDays`,
   which moves `due` closer. Once the repeat's grades land in the log via the
   point above, FSRS produces exactly this outcome for free.
@@ -288,7 +288,7 @@ come from somewhere other than the grade itself.
    actually provides: repeated `again`/`hard` grades crossing the lapse
    threshold. This tells the app **that** something is wrong — the leech
    pattern already implemented in `stabilityAfterLapse`/`lapseThreshold`
-   (`lib/scheduler.ts`) — never **what**. Inferring "confused with X" from
+   (`lib/review/scheduler.ts`) — never **what**. Inferring "confused with X" from
    grade timing alone (e.g. two cards failed in the same session) is a false
    signal: it would flag any two hard cards reviewed back to back.
 3. **Ask, once, at the moment of suspension.** Tier 2 cannot name a cause;
@@ -334,7 +334,7 @@ earns its place when sessions can mix listening and non-listening work.
 - **Listening defer** (UC-077) belongs on **that session's chrome**: one tap
   hides or downgrades upcoming listening steps for 15 minutes, with a clear
   resume time — not as a catalogue-wide filter on `/methods`.
-- **Already shipped (dormant):** `lib/listening-defer.ts`, exercise-runner
+- **Already shipped (dormant):** `lib/methods/listening-defer.ts`, exercise-runner
   `type-only` gap-fill when defer is active in client storage.
 
 ### What graduates when

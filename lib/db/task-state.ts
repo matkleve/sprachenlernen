@@ -9,8 +9,8 @@ import {
   fromSupabaseReviewError,
   logHandledErrorFromRequest,
 } from "@/lib/errors";
-import type { TaskStateRow } from "@/lib/task-from-state";
-import type { Grade, TaskState } from "@/lib/scheduler";
+import type { TaskStateRow } from "@/lib/review/task-from-state";
+import type { Grade, TaskState } from "@/lib/review/scheduler";
 
 /**
  * Materialized scheduler state adapter. Contract:

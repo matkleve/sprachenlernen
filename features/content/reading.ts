@@ -11,8 +11,8 @@ import { listTaskStatesForTaskIds } from "@/lib/db/task-state";
 import { internalUnexpected, logHandledError, type HandledError } from "@/lib/errors";
 import { getSpokenLanguage } from "@/lib/db/profiles";
 import { poolForActiveLanguage } from "@/lib/db/learner-pools";
-import { glossMapForLemmaCards } from "@/lib/localize-card-description";
-import { isMeaningRecallTaskId } from "@/lib/form-recall-pool";
+import { glossMapForLemmaCards } from "@/lib/lexicon/localize-card-description";
+import { isMeaningRecallTaskId } from "@/lib/forms/form-recall-pool";
 import {
   computeGapSet,
   dailyHeldLemmaCounts,
@@ -22,31 +22,31 @@ import {
   type GapLemma,
   type GapPaceEstimate,
   type GapView,
-} from "@/lib/content-gap";
+} from "@/lib/content/content-gap";
 import {
   computeCoverage,
   sourceText,
   type ComfortBand,
   type CoverageResult,
   type Source,
-} from "@/lib/coverage";
+} from "@/lib/content/coverage";
 import {
   countMovedToComfortableThisMonth,
   historyBySourceId,
   unlockLineForSource,
   type UnlockLine,
-} from "@/lib/coverage-unlock";
-import type { StarterCard } from "@/lib/starter-deck";
-import { tasksByTaskIdForCards } from "@/lib/task-from-state";
+} from "@/lib/content/coverage-unlock";
+import type { StarterCard } from "@/lib/lexicon/starter-deck";
+import { tasksByTaskIdForCards } from "@/lib/review/task-from-state";
 
 import { loadLexiconForLanguage, loadPersistedSources } from "@/features/content/language-runtime";
-import { loadPersistedAdaptationCache, loadPersonalAdaptationCache } from "@/lib/adaptation-cache";
-import { parseAdaptationConsent, ADAPTATION_CONSENT_COOKIE } from "@/lib/adaptation-consent";
-import { parseGapSetCookie, GAP_SET_COOKIE } from "@/lib/gap-set-cookie";
-import { resolveSourceShownBody } from "@/lib/adaptation-shown-body";
-import { comprehensionQuestionsForSource } from "@/lib/exercise-recipe/comprehension-questions";
-import type { ComprehensionQuestion } from "@/lib/exercise-recipe/comprehension-questions";
-import { sentenceBlocksForText, type ReadableSentenceBlock } from "@/lib/readable-sentences";
+import { loadPersistedAdaptationCache, loadPersonalAdaptationCache } from "@/lib/content/adaptation-cache";
+import { parseAdaptationConsent, ADAPTATION_CONSENT_COOKIE } from "@/lib/content/adaptation-consent";
+import { parseGapSetCookie, GAP_SET_COOKIE } from "@/lib/content/gap-set-cookie";
+import { resolveSourceShownBody } from "@/lib/content/adaptation-shown-body";
+import { comprehensionQuestionsForSource } from "@/lib/exercise/recipe/comprehension-questions";
+import type { ComprehensionQuestion } from "@/lib/exercise/recipe/comprehension-questions";
+import { sentenceBlocksForText, type ReadableSentenceBlock } from "@/lib/content/readable-sentences";
 
 export type SourceListItem = {
   id: string;

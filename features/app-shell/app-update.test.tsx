@@ -8,7 +8,7 @@ import {
   bumpPrideVersion,
   formatPrideVersion,
   parsePrideVersion,
-} from "@/lib/pride-version";
+} from "@/lib/platform/pride-version";
 import { en, formatMessage } from "@/tests/i18n-test-utils";
 
 import { AppUpdateChip } from "./AppUpdateChip";

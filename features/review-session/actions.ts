@@ -5,44 +5,44 @@ import { cookies } from "next/headers";
 import { appendReview } from "@/lib/db/review-log";
 import { listTaskStatesForTaskIds } from "@/lib/db/task-state";
 import { flagCardContent, listFlaggedWordIds } from "@/lib/db/card-content-flags";
-import type { ReportCardInput } from "@/lib/card-report";
+import type { ReportCardInput } from "@/lib/review/card-report";
 import {
   loadExampleSentenceBank,
   pickExampleSentence,
-} from "@/lib/card-example-sentence";
+} from "@/lib/lexicon/card-example-sentence";
 import { appendCoverageSnapshots, listCoverageHistoryForLanguage } from "@/lib/db/coverage-history";
-import { coverageSnapshotsToAppend, mapLatestPercentBySource } from "@/lib/coverage-snapshots";
-import { heldLemmaSet } from "@/lib/content-gap";
+import { coverageSnapshotsToAppend, mapLatestPercentBySource } from "@/lib/content/coverage-snapshots";
+import { heldLemmaSet } from "@/lib/content/content-gap";
 import { loadPersistedSources } from "@/features/content/language-runtime";
 import { listLearnerSourcesForLanguage } from "@/lib/db/content-sources";
 import {
   computeSessionLoopPayoff,
   type SessionGrade,
   type SessionLoopPayoff,
-} from "@/lib/session-loop-payoff";
-import { sentenceTranslationKey } from "@/lib/description-keys";
+} from "@/lib/content/session-loop-payoff";
+import { sentenceTranslationKey } from "@/lib/lexicon/description-keys";
 import { getSpokenLanguage } from "@/lib/db/profiles";
-import { resolveDescription } from "@/lib/gloss-resolver";
+import { resolveDescription } from "@/lib/lexicon/gloss-resolver";
 import {
   catalogueLoadFailed,
   logHandledErrorFromRequest,
   sessionBuildFailed,
 } from "@/lib/errors";
-import { buildSession, DEFAULT_SESSION_LENGTH, type SessionCard } from "@/lib/session-builder";
-import { filterSchedulableCards } from "@/lib/form-recall-staging";
+import { buildSession, DEFAULT_SESSION_LENGTH, type SessionCard } from "@/lib/review/session-builder";
+import { filterSchedulableCards } from "@/lib/forms/form-recall-staging";
 import { getLearnerWorld } from "@/lib/db/learner-world";
 import { activeLanguageOf, listLearningLanguages } from "@/lib/db/learning-languages";
-import { buildSamplingContext } from "@/lib/sampling-context";
-import { isFormRecallTaskId } from "@/lib/form-recall-pool";
-import { buildFormCellExplanation } from "@/lib/form-cell-explanation";
+import { buildSamplingContext } from "@/lib/review/sampling-context";
+import { isFormRecallTaskId } from "@/lib/forms/form-recall-pool";
+import { buildFormCellExplanation } from "@/lib/forms/form-cell-explanation";
 import { poolForActiveLanguage } from "@/lib/db/learner-pools";
-import { languageLabel } from "@/lib/languages";
-import { localizeSessionCards } from "@/lib/localize-card-description";
-import { loadLexiconForLanguage } from "@/lib/shipped-language";
-import { parseGapSetCookie, GAP_SET_COOKIE } from "@/lib/gap-set-cookie";
-import { parseReviewDeck, type ReviewDeck } from "@/lib/review-deck";
-import { tasksByTaskIdForCards } from "@/lib/task-from-state";
-import type { Grade } from "@/lib/scheduler";
+import { languageLabel } from "@/lib/lexicon/languages";
+import { localizeSessionCards } from "@/lib/lexicon/localize-card-description";
+import { loadLexiconForLanguage } from "@/lib/lexicon/shipped-language";
+import { parseGapSetCookie, GAP_SET_COOKIE } from "@/lib/content/gap-set-cookie";
+import { parseReviewDeck, type ReviewDeck } from "@/lib/review/review-deck";
+import { tasksByTaskIdForCards } from "@/lib/review/task-from-state";
+import type { Grade } from "@/lib/review/scheduler";
 
 /**
  * Server Actions for the review session. Contracts:
@@ -253,7 +253,7 @@ function attachFormExplanation(
   card: SessionCard,
   languageCode: string,
   pool: Parameters<typeof buildFormCellExplanation>[0]["pool"],
-  tasksByTaskId: Record<string, import("@/lib/scheduler").Task>,
+  tasksByTaskId: Record<string, import("@/lib/review/scheduler").Task>,
 ): SessionCard {
   if (!isFormRecallTaskId(card.taskId) || !card.paradigmCell || !card.back) return card;
   const explanation = buildFormCellExplanation({
@@ -269,7 +269,7 @@ function attachFormExplanation(
 
 function meaningRecallHeldLemmas(
   pool: Parameters<typeof heldLemmaSet>[0],
-  tasksByTaskId: Record<string, import("@/lib/scheduler").Task>,
+  tasksByTaskId: Record<string, import("@/lib/review/scheduler").Task>,
 ): ReadonlySet<string> {
   const meaningCards = pool.filter((card) => !isFormRecallTaskId(card.taskId));
   return heldLemmaSet(meaningCards, tasksByTaskId);
@@ -278,7 +278,7 @@ function meaningRecallHeldLemmas(
 function attachExampleSentence(
   card: SessionCard,
   languageCode: string,
-  activeWorld: import("@/lib/learner-world").LearnerWorldId,
+  activeWorld: import("@/lib/learner/learner-world").LearnerWorldId,
   spokenLanguage: string,
   heldLemmas: ReadonlySet<string>,
   now: number,

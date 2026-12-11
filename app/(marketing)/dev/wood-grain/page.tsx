@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-import { page } from "@/features/wood-grain-lab/content";
-import { WoodGrainLab } from "@/features/wood-grain-lab/WoodGrainLab";
+import { page } from "@/features/labs/wood-grain-lab/content";
+import { WoodGrainLab } from "@/features/labs/wood-grain-lab/WoodGrainLab";
 
 export const metadata: Metadata = {
   title: "Wood grain lab",

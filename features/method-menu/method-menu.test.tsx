@@ -6,7 +6,7 @@ import {screen, within} from "@testing-library/react";
 
 import { describe, expect, it } from "vitest";
 
-import { commitments, isMethod, type Catalogue } from "@/lib/method-catalogue";
+import { commitments, isMethod, type Catalogue } from "@/lib/methods/method-catalogue";
 import { expectNoA11yViolations } from "@/tests/axe";
 
 import { MethodMenu } from "./MethodMenu";

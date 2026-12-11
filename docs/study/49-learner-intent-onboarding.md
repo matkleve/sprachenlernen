@@ -225,9 +225,9 @@ code path today:
 
 | Component | Role |
 | --- | --- |
-| [`lib/starter-deck.ts`](../../lib/starter-deck.ts) | Frequency-ordered first cards |
-| [`lib/session-builder.ts`](../../lib/session-builder.ts) | New cards sort by `frequencyRank`; gap-set cookie boosts |
-| [`lib/content-gap.ts`](../../lib/content-gap.ts) | Source-driven gap lemmas — **precedent for intent boost** |
+| [`lib/lexicon/starter-deck.ts`](../../lib/lexicon/starter-deck.ts) | Frequency-ordered first cards |
+| [`lib/review/session-builder.ts`](../../lib/review/session-builder.ts) | New cards sort by `frequencyRank`; gap-set cookie boosts |
+| [`lib/content/content-gap.ts`](../../lib/content/content-gap.ts) | Source-driven gap lemmas — **precedent for intent boost** |
 | [`docs/specs/service/session-sampling.md`](../specs/service/session-sampling.md) (UC-079 spec) | Probabilistic composition — **natural home for intent weights** |
 
 > **Do not fork decks.** One task graph per learner; intent is a **weight vector**
@@ -394,7 +394,7 @@ copy is wrong. If (3) fails, trust is destroyed — **Sensitive** regression.
 | `docs/specs/data/lemma-register-tags.md` | Tag schema + curation rules |
 | `data/intent/es-registers.json`, `it-registers.json` | Curated lemma lists |
 | `lib/learner-intent.ts` | Weight functions — framework-free |
-| `lib/session-sampling.ts` | Apply `domainWeight` on new picks |
+| `lib/review/session-sampling.ts` | Apply `domainWeight` on new picks |
 | `features/onboarding/IntentPrompt.tsx` | Post-session-1 UI |
 | `features/profile/IntentSettings.tsx` | Edit path |
 | `messages/en.json`, `messages/de.json` | Prompt + G1 + session intro copy |

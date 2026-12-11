@@ -16,7 +16,7 @@ Parent: [`page/profile.md`](../page/profile.md). UX study:
 
 - **In:** `app/manifest.ts` (`start_url: /`, `scope: /`); public `/install`
   instructions; **Home screen app (iPhone)** on `/profile` with scope table and
-  two `ActionLink` buttons; `lib/is-standalone-display.ts`.
+  two `ActionLink` buttons; `lib/platform/is-standalone-display.ts`.
 - **Out:** Android `beforeinstallprompt` button (future); native App Store app;
   auto-install; buttons to section paths (`/methods`, …) on profile — they invite
   wrong installs.

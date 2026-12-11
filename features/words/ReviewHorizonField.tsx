@@ -12,8 +12,8 @@ import {
   tileCountForReviews,
   type HorizonDisplay,
   type HorizonWeek,
-} from "@/lib/review-horizon";
-import type { HorizonBin } from "@/lib/vocabulary-snapshot";
+} from "@/lib/review/review-horizon";
+import type { HorizonBin } from "@/lib/progress/vocabulary-snapshot";
 import { cn } from "@/lib/utils";
 
 type ReviewHorizonFieldProps = {

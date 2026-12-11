@@ -6,14 +6,14 @@ import { describe, expect, it } from "vitest";
 
 import { SourceDetail } from "@/features/content/SourceDetail";
 import type { SourceDetailReading } from "@/features/content/reading";
-import { computeGapSet, dailyHeldLemmaCounts, estimateGapPace } from "@/lib/content-gap";
-import { computeCoverage, loadSources } from "@/lib/coverage";
+import { computeGapSet, dailyHeldLemmaCounts, estimateGapPace } from "@/lib/content/content-gap";
+import { computeCoverage, loadSources } from "@/lib/content/coverage";
 import {
   buildLexicon,
   loadLemmaTable,
   loadProfile,
   parseFrequencyList,
-} from "@/lib/lexicon";
+} from "@/lib/lexicon/lexicon";
 
 const ROOT = join(__dirname, "..", "..");
 const readData = (path: string) => readFileSync(join(ROOT, path), "utf8");

@@ -1,7 +1,7 @@
 import type { LanguageTile } from "@/features/language-picker/LanguagePicker";
 import { readLanguageHoldings } from "@/lib/db/language-holdings";
 import { activeLanguageOf, listLearningLanguages } from "@/lib/db/learning-languages";
-import { loadMeaningRecallDeck } from "@/lib/starter-deck";
+import { loadMeaningRecallDeck } from "@/lib/lexicon/starter-deck";
 
 /**
  * Builds the picker's tiles. Contract: docs/specs/page/language-picker.md

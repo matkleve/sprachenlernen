@@ -16,7 +16,7 @@ import {
   isRegisteredPartnerId,
   normalizePartnerFeedToSource,
   PARTNER_FEED_REGISTRY,
-} from "../lib/partner-feed-ingest.ts";
+} from "../../lib/content/partner-feed-ingest.ts";
 
 const args = process.argv.slice(2);
 const language = args.includes("--language")

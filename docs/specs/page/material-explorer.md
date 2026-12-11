@@ -39,8 +39,8 @@ recipe table so a stage change is auditable, not magical.
   (card + input + button) at the selected stage; a Workshop 1–3 comparison row
   (same geometry, three material layers side by side); a **rough → fine guide**
   with knob bars for Workshop 1–3 and a nine-stage grid grouped by chapter;
-  chapter label; material recipe data in `lib/material-recipes.ts`; CSS in
-  `app/material-system.css`.
+  chapter label; material recipe data in `lib/labs/material-recipes.ts`; CSS in
+  `features/labs/styles/material-system.css`.
 - **Out:** coupling to learner data; persistence; changes to shipped theme or
   `/dev/progression`; navigation entry in the app shell. Account required:
   **no** — `/dev/*` is public.
@@ -65,7 +65,7 @@ recipe table so a stage change is auditable, not magical.
 
 | Field | Source | Owner |
 | --- | --- | --- |
-| Material recipes | `lib/material-recipes.ts` | build-time data |
+| Material recipes | `lib/labs/material-recipes.ts` | build-time data |
 | Selected stage | React state | client, not persisted |
 
 ## Acceptance criteria

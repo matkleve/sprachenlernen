@@ -5,7 +5,7 @@ import { useTransition } from "react";
 import { ActionLink } from "@/components/ui/ActionLink";
 import { Button } from "@/components/ui/Button";
 import { ErrorCallout } from "@/components/ui/ErrorCallout";
-import { shouldHardReloadOnRetry, type RouteEscape } from "@/lib/error-boundary";
+import { shouldHardReloadOnRetry, type RouteEscape } from "@/lib/platform/error-boundary";
 import type { HandledError } from "@/lib/errors";
 
 import { copy } from "./route-error-surface-content";

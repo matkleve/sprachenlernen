@@ -116,7 +116,7 @@ Recipes are composed at session start from **material unit** + Method template
 ([`material-unit.md`](../service/material-unit.md),
 [`exercise-recipe-composer.md`](../service/exercise-recipe-composer.md)).
 Per-Method step mixes: [`exercise-recipe-composer.methods.md`](../service/exercise-recipe-composer.methods.md).
-Implementation: `lib/exercise-recipe.ts`, `lib/exercise-recipe/partial-dictation.ts`.
+Implementation: `lib/exercise/exercise-recipe.ts`, `lib/exercise/recipe/partial-dictation.ts`.
 
 ## Behaviour
 

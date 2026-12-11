@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 
-import type { ReflectionVisual } from "@/lib/weekly-reflection";
+import type { ReflectionVisual } from "@/lib/progress/weekly-reflection";
 
 /**
  * Chart slots for reflection cards — token colours only.

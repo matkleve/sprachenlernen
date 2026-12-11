@@ -13,7 +13,7 @@ into a fixed-length queue of Tasks for one review session. **Standard**
 ## Scope
 
 - **In:** `data/starter/es-meaning-recall.json` (frequency-ordered pool),
-  `lib/starter-deck.ts` (load + validate), `lib/session-builder.ts`
+  `lib/lexicon/starter-deck.ts` (load + validate), `lib/review/session-builder.ts`
   (`buildSession`), and tests. Default session length **15** cards; pool size
   **2000** lemmas ([`starter-deck.md`](starter-deck.md)); language **es**;
   task types **meaning-recall** and **form-recall** with optional

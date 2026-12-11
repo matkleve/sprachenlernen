@@ -4,8 +4,8 @@ import { useMethodMenuCopy } from "./use-method-menu-copy";
 import { useLocalizedMethod } from "./use-localized-method";
 import { Chip } from "@/components/ui/Chip";
 import { SurfaceLink } from "@/components/ui/SurfaceLink";
-import type { MethodEntry } from "@/lib/method-catalogue";
-import { cardDestinationMarker, cardHrefForMethod } from "@/lib/method-session";
+import type { MethodEntry } from "@/lib/methods/method-catalogue";
+import { cardDestinationMarker, cardHrefForMethod } from "@/lib/methods/method-session";
 
 import { MethodBadgeRow } from "./MethodBadge";
 import { MethodCardHeader } from "./MethodCardHeader";

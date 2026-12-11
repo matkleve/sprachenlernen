@@ -228,7 +228,7 @@ describe("learning-languages", () => {
     // none. This holds regardless of which language that pool belongs to —
     // see session-builder.md, "This module never chooses a language, and never
     // mixes two" (corrected 2026-08-12, UC-025).
-    const builder = readFileSync(join(process.cwd(), "lib/session-builder.ts"), "utf8");
+    const builder = readFileSync(join(process.cwd(), "lib/review/session-builder.ts"), "utf8");
     expect(builder).not.toMatch(/learning-languages|activeLanguage|isActive/);
 
     // `buildSession(pool, reviews, now, length)` — a fifth argument, or a named

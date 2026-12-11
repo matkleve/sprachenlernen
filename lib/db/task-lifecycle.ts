@@ -19,12 +19,12 @@ import {
   retire,
   suspend,
   type Task,
-} from "@/lib/scheduler";
+} from "@/lib/review/scheduler";
 import {
   taskFromStateRow,
   wordIdFromTaskId,
   type TaskStateRow,
-} from "@/lib/task-from-state";
+} from "@/lib/review/task-from-state";
 
 export type TaskLifecycleAction = "suspend" | "retire";
 

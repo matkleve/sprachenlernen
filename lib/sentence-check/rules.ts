@@ -7,7 +7,7 @@
  * is what keeps the checker usable on a fusional language, and it is the line
  * most likely to be "optimised" away by a later heuristic — it is load-bearing.
  */
-import type { Analysis, LemmaTable } from "@/lib/lemma-table";
+import type { Analysis, LemmaTable } from "@/lib/lexicon/lemma-table";
 
 import { featuresAgree, formFor, nominalFeatures, verbPerson } from "./cells";
 import type { LanguageRules } from "./languages";

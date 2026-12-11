@@ -1,7 +1,7 @@
 "use client";
 
-import type { MaterialSetupPreview } from "@/lib/method-material-setup";
-import type { ComfortBand } from "@/lib/coverage";
+import type { MaterialSetupPreview } from "@/lib/methods/method-material-setup";
+import type { ComfortBand } from "@/lib/content/coverage";
 
 type PreviewLabels = {
   comfortBand: (band: ComfortBand) => string;

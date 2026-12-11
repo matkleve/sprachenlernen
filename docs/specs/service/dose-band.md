@@ -12,7 +12,7 @@ existing page.
 
 ## Scope
 
-- **In:** `lib/dose-band.ts` — the published band, its provenance, and the
+- **In:** `lib/methods/dose-band.ts` — the published band, its provenance, and the
   arithmetic from a daily habit to years; the "what a level costs" section of
   [`../page/progress.md`](../page/progress.md).
 - **Out:** the **numerator** — hours the learner has actually practised. See

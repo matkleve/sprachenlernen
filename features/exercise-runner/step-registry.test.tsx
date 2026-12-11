@@ -3,9 +3,9 @@ import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { ExerciseStepBody } from "@/features/exercise-runner/ExerciseStepBody";
-import { NO_SESSION_FINDINGS } from "@/lib/exercise-runner";
-import { EMPTY_STEP_ANSWER } from "@/lib/exercise-runner/types";
-import { SHIPPED_STEP_COMPONENT_IDS } from "@/lib/exercise-step-components";
+import { NO_SESSION_FINDINGS } from "@/lib/exercise/runner";
+import { EMPTY_STEP_ANSWER } from "@/lib/exercise/runner/types";
+import { SHIPPED_STEP_COMPONENT_IDS } from "@/lib/exercise/step-components";
 
 describe("ExerciseStepBody registry", () => {
   it("AC-2: shows not-built copy for unknown components", () => {

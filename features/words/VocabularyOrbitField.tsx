@@ -8,10 +8,10 @@ import { OrbitDetailCard } from "@/features/words/OrbitDetailCard";
 import { OrbitListPopover } from "@/features/words/OrbitListPopover";
 import { VocabularyOrbitSvg } from "@/features/words/VocabularyOrbitSvg";
 import { WordsSectionLabel } from "@/features/words/WordsSectionLabel";
-import { frequencyBandForRank } from "@/lib/frequency-blocks";
-import type { AtlasPoint } from "@/lib/vocabulary-snapshot";
-import type { ContentTraceIndex } from "@/lib/content-traceability";
-import type { OrbitSegment, OrbitTickSegment, OrbitWordSegment, VocabularyOrbit } from "@/lib/vocabulary-orbit";
+import { frequencyBandForRank } from "@/lib/lexicon/frequency-blocks";
+import type { AtlasPoint } from "@/lib/progress/vocabulary-snapshot";
+import type { ContentTraceIndex } from "@/lib/content/content-traceability";
+import type { OrbitSegment, OrbitTickSegment, OrbitWordSegment, VocabularyOrbit } from "@/lib/progress/vocabulary-orbit";
 
 type DetailSegment = Exclude<OrbitSegment, OrbitTickSegment>;
 

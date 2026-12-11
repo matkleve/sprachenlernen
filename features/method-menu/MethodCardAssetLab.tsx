@@ -8,8 +8,8 @@ import { SkillTierBadge } from "@/features/method-menu/SkillTierBadge";
 import { sectionGraphicSrc } from "@/features/method-menu/section-graphic";
 import { methodSectionSurface } from "@/features/method-menu/section-surface";
 import { skillTierBadgeSrc } from "@/features/method-menu/skill-tier-badges";
-import type { MethodEntry, Section, Skill } from "@/lib/method-catalogue";
-import type { SkillTier } from "@/lib/skill-tier";
+import type { MethodEntry, Section, Skill } from "@/lib/methods/method-catalogue";
+import type { SkillTier } from "@/lib/progress/skill-tier";
 import { cn } from "@/lib/utils";
 
 const SKILLS: Skill[] = ["reading", "listening", "speaking", "writing"];

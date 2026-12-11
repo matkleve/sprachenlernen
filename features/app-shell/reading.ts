@@ -1,4 +1,4 @@
-import { languageLabel } from "@/lib/languages";
+import { languageLabel } from "@/lib/lexicon/languages";
 import type { ListLanguagesOutcome } from "@/lib/db/learning-languages";
 
 import type { LanguageSwitcherOption } from "./LanguageSwitcher";

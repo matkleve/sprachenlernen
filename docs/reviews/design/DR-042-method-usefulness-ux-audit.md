@@ -95,7 +95,7 @@ Legend: ✓ pass · ○ partial · ✗ fail.
 **Catalogue promise** (`data/methods/writing.json`): production recall, evidence
 A, 3–15 min, `doesNotDo` already warns it stays at one sentence.
 
-**Shipped recipe** (`lib/exercise-recipe/build-a-sentence.ts`):
+**Shipped recipe** (`lib/exercise/recipe/build-a-sentence.ts`):
 
 ```
 prepare (3 checklist items)

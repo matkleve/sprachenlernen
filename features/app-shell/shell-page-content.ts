@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from "class-variance-authority";
 
-import type { ShellPageLayoutMode } from "@/lib/shell-page-layout";
+import type { ShellPageLayoutMode } from "@/lib/platform/shell-page-layout";
 
 export const shellPageContentVariants = cva("mx-auto", {
   variants: {

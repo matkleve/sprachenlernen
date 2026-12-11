@@ -4,9 +4,9 @@ import {
   toggleMultiParam,
   type Energy,
   type MenuFilter,
-} from "@/lib/method-menu-filter";
-import { SKILLS, type Skill } from "@/lib/method-catalogue";
-import { timeBudgetToParam } from "@/lib/time-scale";
+} from "@/lib/methods/method-menu-filter";
+import { SKILLS, type Skill } from "@/lib/methods/method-catalogue";
+import { timeBudgetToParam } from "@/lib/methods/time-scale";
 import { FilterIconPill, FilterPill } from "@/components/ui/FilterPill";
 import { EnergyFilterMark, SkillFilterMark } from "./filter-pill-icons";
 import { RefineFilter } from "./RefineFilter";

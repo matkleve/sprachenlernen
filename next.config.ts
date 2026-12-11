@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
-import { securityHeaders } from "./lib/security-headers";
+import { securityHeaders } from "./lib/platform/security-headers";
 
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 

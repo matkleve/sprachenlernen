@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { absoluteUrl } from "@/lib/site-metadata";
+import { absoluteUrl } from "@/lib/platform/site-metadata";
 import { routes } from "@/lib/routes";
 
 /**

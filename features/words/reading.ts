@@ -3,16 +3,16 @@ import { listReviewsForTaskIds } from "@/lib/db/review-log";
 import { internalUnexpected, logHandledError, type HandledError } from "@/lib/errors";
 import { getSpokenLanguage } from "@/lib/db/profiles";
 import { poolForActiveLanguage } from "@/lib/db/learner-pools";
-import { glossMapForLemmaCards } from "@/lib/localize-card-description";
-import { isMeaningRecallTaskId } from "@/lib/form-recall-pool";
-import { buildFrequencyBlocks, type FrequencyBlock } from "@/lib/frequency-blocks";
-import { buildHorizonDisplay, type HorizonDisplay } from "@/lib/review-horizon";
-import { newTask } from "@/lib/scheduler";
-import { tasksByTaskIdForCards } from "@/lib/task-from-state";
-import { buildVocabularySnapshot, type VocabularySnapshot } from "@/lib/vocabulary-snapshot";
-import type { ContentTraceIndex } from "@/lib/content-traceability";
+import { glossMapForLemmaCards } from "@/lib/lexicon/localize-card-description";
+import { isMeaningRecallTaskId } from "@/lib/forms/form-recall-pool";
+import { buildFrequencyBlocks, type FrequencyBlock } from "@/lib/lexicon/frequency-blocks";
+import { buildHorizonDisplay, type HorizonDisplay } from "@/lib/review/review-horizon";
+import { newTask } from "@/lib/review/scheduler";
+import { tasksByTaskIdForCards } from "@/lib/review/task-from-state";
+import { buildVocabularySnapshot, type VocabularySnapshot } from "@/lib/progress/vocabulary-snapshot";
+import type { ContentTraceIndex } from "@/lib/content/content-traceability";
 import { loadContentTraceIndex } from "@/features/words/content-trace-reading";
-import { languageSupportsFormPractice } from "@/lib/form-cell-explanation";
+import { languageSupportsFormPractice } from "@/lib/forms/form-cell-explanation";
 
 /**
  * Loads the Words home snapshot for the signed-in learner. Contract:

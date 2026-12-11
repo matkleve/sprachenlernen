@@ -5,7 +5,7 @@ import { ArrowDownCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/Button";
-import { APP_VERSION_LABEL } from "@/lib/pride-version";
+import { APP_VERSION_LABEL } from "@/lib/platform/pride-version";
 import { cn } from "@/lib/utils";
 import { useAppUpdateAvailable } from "./useAppUpdateAvailable";
 

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { methodSectionSurface } from "@/features/method-menu/section-surface";
 import { sectionGraphicAlt, sectionGraphicSrc } from "@/features/method-menu/section-graphic";
 import { useMethodMenuCopy } from "@/features/method-menu/use-method-menu-copy";
-import type { Section } from "@/lib/method-catalogue";
+import type { Section } from "@/lib/methods/method-catalogue";
 import { cn } from "@/lib/utils";
 
 type ExerciseRunnerMobileStripProps = {

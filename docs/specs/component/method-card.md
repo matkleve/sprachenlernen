@@ -15,7 +15,7 @@ destination marker), badge row, and chips. Visual polish:
 - **Out:** filter controls; detail page layout; hosted/off-app chip on cards.
 
 Implementation: `features/method-menu/MethodCard.tsx`,
-`lib/method-session.ts` (`cardDestinationMarker`, `isRunnableFromMenu`).
+`lib/methods/method-session.ts` (`cardDestinationMarker`, `isRunnableFromMenu`).
 
 ## Body typography
 

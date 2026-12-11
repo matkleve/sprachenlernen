@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { readLevel } from "@/lib/level-model";
-import { newTask, rebuild, type Review } from "@/lib/scheduler";
+import { readLevel } from "@/lib/progress/level-model";
+import { newTask, rebuild, type Review } from "@/lib/review/scheduler";
 
 import type { StandingOutcome } from "./standing";
 import { standingFromReading, standingFromVocabulary } from "./standing";

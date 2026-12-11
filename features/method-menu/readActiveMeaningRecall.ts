@@ -2,9 +2,9 @@ import { cache } from "react";
 
 import { poolForActiveLanguage } from "@/lib/db/learner-pools";
 import { listTaskStatesForTaskIds } from "@/lib/db/task-state";
-import { isMeaningRecallTaskId } from "@/lib/form-recall-pool";
-import type { StarterCard } from "@/lib/starter-deck";
-import type { TaskStateRow } from "@/lib/task-from-state";
+import { isMeaningRecallTaskId } from "@/lib/forms/form-recall-pool";
+import type { StarterCard } from "@/lib/lexicon/starter-deck";
+import type { TaskStateRow } from "@/lib/review/task-from-state";
 
 /**
  * Active-language meaning-recall cards and their materialized state. Shared by

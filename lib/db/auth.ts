@@ -4,7 +4,7 @@ import { cache } from "react";
 import { createServerSupabaseClient } from "@/lib/db/client";
 import { createServiceRoleSupabaseClient } from "@/lib/db/admin-client";
 import { routes } from "@/lib/routes";
-import { getSiteUrl } from "@/lib/site-url";
+import { getSiteUrl } from "@/lib/platform/site-url";
 
 /**
  * The auth adapter. Contract: docs/specs/service/auth.md

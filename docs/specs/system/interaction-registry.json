@@ -58,7 +58,7 @@
       "reason": "Full-screen dismiss overlay — same scrim token as language switcher; not an actionable control."
     },
     {
-      "file": "features/wood-grain-lab/WoodGrainLab.tsx",
+      "file": "features/labs/wood-grain-lab/WoodGrainLab.tsx",
       "pattern": "<button",
       "reason": "Design explorer only — preset list uses local card styling until a third production surface needs it."
     },

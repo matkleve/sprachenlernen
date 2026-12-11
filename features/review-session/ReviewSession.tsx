@@ -9,7 +9,7 @@ import { ReviewCard } from "@/features/review-session/ReviewCard";
 import { SessionComplete } from "@/features/review-session/SessionComplete";
 import { useReviewSession, type ReviewSessionInitialData } from "@/features/review-session/useReviewSession";
 import { routes } from "@/lib/routes";
-import type { ReviewDeck } from "@/lib/review-deck";
+import type { ReviewDeck } from "@/lib/review/review-deck";
 import { cn } from "@/lib/utils";
 
 type ReviewSessionProps = {

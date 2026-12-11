@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { createLearnerTextSource } from "@/lib/db/content-sources";
-import { LEARNER_SOURCE_MAX_BODY_CHARS } from "@/lib/learner-text-limits";
+import { LEARNER_SOURCE_MAX_BODY_CHARS } from "@/lib/content/learner-text-limits";
 import * as auth from "@/lib/db/auth";
 
 /**

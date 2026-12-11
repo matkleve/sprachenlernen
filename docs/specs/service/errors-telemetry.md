@@ -13,7 +13,7 @@ at boot.
 
 ## Scope
 
-- **In:** `lib/error-telemetry.ts`; `registerErrorReporter`; fields sent to
+- **In:** `lib/platform/error-telemetry.ts`; `registerErrorReporter`; fields sent to
   reporters; PII rules; wiring from `logHandledError`.
 - **Out:** choosing a vendor; log viewer UI; client-side session replay.
 

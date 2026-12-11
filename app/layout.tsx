@@ -3,8 +3,8 @@ import { getLocale } from "next-intl/server";
 
 import { AppIntlProvider } from "@/app/AppIntlProvider";
 import { CookieConsent } from "@/features/privacy/CookieConsent";
-import { fontClassNames } from "@/lib/fonts";
-import { buildPageMetadata, site } from "@/lib/site-metadata";
+import { fontClassNames } from "@/lib/platform/fonts";
+import { buildPageMetadata, site } from "@/lib/platform/site-metadata";
 
 import "./globals.css";
 

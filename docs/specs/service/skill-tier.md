@@ -7,7 +7,7 @@
 Per-skill **value tier** (wood → platinum) for method badges. Combines training
 contribution, `evidence`, and honest yield (`trains`). Effort stays separate.
 Display rules: [`skill-tier.display.md`](skill-tier.display.md).
-Implementation: `lib/skill-tier.ts`.
+Implementation: `lib/progress/skill-tier.ts`.
 
 ## Tier meanings (owner 2026-08-18)
 
@@ -21,7 +21,7 @@ Implementation: `lib/skill-tier.ts`.
 
 ## Derivation
 
-Contribution from `lib/method-skill-badges.ts`; then `evidence` caps metal.
+Contribution from `lib/methods/method-skill-badges.ts`; then `evidence` caps metal.
 `intensity` does not affect tier. Zero training → no shield.
 
 ## Display

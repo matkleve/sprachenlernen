@@ -2,8 +2,8 @@
 
 import { cva, type VariantProps } from "class-variance-authority";
 
-import type { MethodEntry } from "@/lib/method-catalogue";
-import { displaySkillTierMarks } from "@/lib/skill-tier";
+import type { MethodEntry } from "@/lib/methods/method-catalogue";
+import { displaySkillTierMarks } from "@/lib/progress/skill-tier";
 import { cn } from "@/lib/utils";
 
 import { useMethodMenuCopy } from "./use-method-menu-copy";

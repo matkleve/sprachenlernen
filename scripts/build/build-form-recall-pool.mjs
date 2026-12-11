@@ -48,7 +48,7 @@ const genderOfGloss = (gloss) => {
   return null;
 };
 
-/** Mirrors `genderOfCell` in lib/paradigm-cells.ts; the deck test holds them together. */
+/** Mirrors `genderOfCell` in lib/forms/paradigm-cells.ts; the deck test holds them together. */
 const genderOfCell = (cell) => cell.split(".").find((part) => part === "m" || part === "f") ?? null;
 
 /** Prefer finite indicative present — the form learners meet first in speech. */
@@ -120,7 +120,7 @@ const build = async () => {
       paradigmCell: picked.cell,
       descriptionKey: cardDescriptionKey(meaningCard.wordId, "form-recall", "front"),
       // The meaning, and nothing else. Which cell to produce is `paradigmCell`,
-      // and the sentence around both is the card's — see lib/paradigm-cells.ts.
+      // and the sentence around both is the card's — see lib/forms/paradigm-cells.ts.
       front: gloss,
       back: picked.form,
       frequencyRank: meaningCard.frequencyRank,

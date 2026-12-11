@@ -13,8 +13,8 @@ via **Show list**.
 
 ## Scope
 
-- **In:** `lib/vocabulary-orbit.ts`, `lib/orbit-geometry.ts`,
-  `lib/language-stripes.ts`; `features/words/VocabularyOrbitField.tsx`,
+- **In:** `lib/progress/vocabulary-orbit.ts`, `lib/progress/orbit-geometry.ts`,
+  `lib/lexicon/language-stripes.ts`; `features/words/VocabularyOrbitField.tsx`,
   `VocabularyOrbitSvg.tsx`, `OrbitDetailCard.tsx`, `OrbitListPopover.tsx` —
   wired from [`words-home.md`](words-home.md). Layout derives from
   [`vocabulary-snapshot.md`](../service/vocabulary-snapshot.md) atlas points.

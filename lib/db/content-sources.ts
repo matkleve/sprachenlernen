@@ -2,10 +2,10 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { getAccount } from "@/lib/db/auth";
 import { createServerSupabaseClient } from "@/lib/db/client";
-import type { Source, SourceKind } from "@/lib/coverage";
-import { learnerPrivateLicence } from "@/lib/content-ingestion";
-import { rejectOversizeLearnerText } from "@/lib/learner-text-limits";
-import { titleFromLearnerText } from "@/lib/method-material-setup";
+import type { Source, SourceKind } from "@/lib/content/coverage";
+import { learnerPrivateLicence } from "@/lib/content/content-ingestion";
+import { rejectOversizeLearnerText } from "@/lib/content/learner-text-limits";
+import { titleFromLearnerText } from "@/lib/methods/method-material-setup";
 import {
   databaseNotSignedIn,
   fromSupabaseLanguageError,

@@ -5,11 +5,11 @@ import { useTranslations } from "next-intl";
 import { Chip } from "@/components/ui/Chip";
 import { WordDetailActions } from "@/features/words/WordDetailActions";
 import { WordTraceBlock } from "@/features/words/WordTraceBlock";
-import { buildScheduleReason } from "@/lib/schedule-reason";
-import type { ContentTraceIndex } from "@/lib/content-traceability";
-import { wordTraceForLemma } from "@/lib/content-traceability";
-import type { Grade } from "@/lib/scheduler";
-import type { OrbitSegment, OrbitTickSegment } from "@/lib/vocabulary-orbit";
+import { buildScheduleReason } from "@/lib/review/schedule-reason";
+import type { ContentTraceIndex } from "@/lib/content/content-traceability";
+import { wordTraceForLemma } from "@/lib/content/content-traceability";
+import type { Grade } from "@/lib/review/scheduler";
+import type { OrbitSegment, OrbitTickSegment } from "@/lib/progress/vocabulary-orbit";
 
 type DetailSegment = Exclude<OrbitSegment, OrbitTickSegment>;
 

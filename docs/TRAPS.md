@@ -33,7 +33,7 @@ coarse streaks, optional plank seams, colour wash). The reference board shows
 **no visible tree rings**.
 
 **The fix:** implement from `docs/specs/page/wood-texture-lab.md` and live
-code (`lib/wood-grain-ridges.ts`, `app/progression-skins.css`). Studies record
+code (`lib/labs/wood-grain-ridges.ts`, `features/labs/styles/progression-skins.css`). Studies record
 reasoning and traps only. Invariant: grain left→right, **no vertical brightness
 bands** (`feTurbulence` low-X/high-Y pairing caused that twice).
 
@@ -637,7 +637,7 @@ produced difficulties that clamped to the floor for every good answer — which
 degrades quietly into "everything is easy" rather than failing loudly.
 
 For any weight table or published formula, fetch the source and paste the link
-next to the constant. `lib/scheduler.ts` does this. A wrong constant in a
+next to the constant. `lib/review/scheduler.ts` does this. A wrong constant in a
 memory model is invisible for months and then unfixable, because user history
 was built on it.
 
@@ -753,5 +753,5 @@ backslash to a slash.
 
 Lengthening the prefix test does not fix it; there is always another spelling.
 Parse the candidate against a base you control and compare origins —
-`lib/safe-redirect.ts`. The same applies to any value that ends up in
+`lib/platform/safe-redirect.ts`. The same applies to any value that ends up in
 `new URL(value, origin)`, not just `next`.

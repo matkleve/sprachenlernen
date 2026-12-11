@@ -4,8 +4,8 @@ import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
-import type { ExerciseRunnerState } from "@/lib/exercise-runner";
-import { progressLabel, segmentBarClass } from "@/lib/exercise-runner";
+import type { ExerciseRunnerState } from "@/lib/exercise/runner";
+import { progressLabel, segmentBarClass } from "@/lib/exercise/runner";
 import { cn } from "@/lib/utils";
 
 type ExerciseRunnerChromeProps = {

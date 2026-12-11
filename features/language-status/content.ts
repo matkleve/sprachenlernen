@@ -7,7 +7,7 @@
  * would put a normative sentence in two places and let them drift.
  */
 
-import type { QualityTier } from "@/lib/lexicon";
+import type { QualityTier } from "@/lib/lexicon/lexicon";
 
 export const copy = {
   title: "Language support — what we can honestly measure in each language",

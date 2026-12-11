@@ -5,7 +5,7 @@ import {
   BRAND_SPIRAL_OUTER_PATH,
   BRAND_SPIRAL_PIVOT,
   BRAND_SPIRAL_VIEW,
-} from "@/lib/brand-spiral-geometry";
+} from "@/lib/brand/brand-spiral-geometry";
 import { cn } from "@/lib/utils";
 
 const mark = cva("shrink-0", {

@@ -16,9 +16,9 @@ Parent: [`starter-deck.md`](starter-deck.md) (meaning-recall pool),
 ## Scope
 
 - **In:** `data/starter/es-form-recall.json` and `data/starter/it-form-recall.json`,
-  `scripts/build-form-recall-pool.mjs`, `lib/form-recall-pool.ts` (load + validate),
-  `lib/paradigm-cells.ts` (cell code → words); **staging** — today a hard filter in
-  `lib/form-recall-staging.ts` (meaning must be **held**). When
+  `scripts/build-form-recall-pool.mjs`, `lib/forms/form-recall-pool.ts` (load + validate),
+  `lib/forms/paradigm-cells.ts` (cell code → words); **staging** — today a hard filter in
+  `lib/forms/form-recall-staging.ts` (meaning must be **held**). When
   [`session-sampling.md`](session-sampling.md) ships (UC-079), form tasks use a
   soft weight `fᵢ` instead of exclusion (supplement); held meaning still yields
   full weight.
@@ -48,7 +48,7 @@ Extends the starter card shape:
 | `wordId` | `string` | `es:{lemma}` — same Word as meaning-recall ([ADR-0004](../../adr/0004-word-task-data-model.md)) |
 | `lemma` | `string` | Dictionary lemma |
 | `surfaceForm` | `string` | The form the learner must produce |
-| `paradigmCell` | `string` | Canonical cell from [`lemma-table.ts`](../../../lib/lemma-table.ts) |
+| `paradigmCell` | `string` | Canonical cell from [`lemma-table.ts`](../../../lib/lexicon/lemma-table.ts) |
 | `front` | `string` | English gloss, **and nothing else** — no instruction, no cell name |
 | `back` | `string` | `surfaceForm` |
 | `frequencyRank` | `number` | Copied from the meaning-recall card (lemma rank) |
@@ -70,7 +70,7 @@ than dropping the Word.
 
 A row carries the **meaning** and the **cell code**. It never carries the
 sentence the learner reads — the cell's wording comes from
-[`paradigm-cells.ts`](../../../lib/paradigm-cells.ts), the instruction from
+[`paradigm-cells.ts`](../../../lib/forms/paradigm-cells.ts), the instruction from
 `features/review-session/content.ts`, and their arrangement from `ReviewCard`.
 
 Two reasons, and only the second is about taste:

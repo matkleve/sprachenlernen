@@ -2,22 +2,22 @@ import { getTranslations } from "next-intl/server";
 
 import { ActionLink } from "@/components/ui/ActionLink";
 import { ShellPageContent } from "@/features/app-shell/ShellPageContent";
-import { byId, type MethodEntry } from "@/lib/method-catalogue";
-import type { SearchParams } from "@/lib/method-menu-filter";
-import { menuQueryString } from "@/lib/method-menu-filter";
-import { hasMaterialSetup } from "@/lib/method-material-setup";
-import type { MaterialUnitId } from "@/lib/material-unit";
+import { byId, type MethodEntry } from "@/lib/methods/method-catalogue";
+import type { SearchParams } from "@/lib/methods/method-menu-filter";
+import { menuQueryString } from "@/lib/methods/method-menu-filter";
+import { hasMaterialSetup } from "@/lib/methods/method-material-setup";
+import type { MaterialUnitId } from "@/lib/content/material-unit";
 import {
   resolveVariantMinutes,
   showDurationVariantPicker,
-} from "@/lib/method-session-budget";
-import { resolveSessionContract } from "@/lib/method-session-contract";
+} from "@/lib/methods/method-session-budget";
+import { resolveSessionContract } from "@/lib/methods/method-session-contract";
 import {
   sessionHrefForMethod,
   usesExerciseRunner,
   usesWordsReview,
-} from "@/lib/method-session";
-import { localizeMethodEntry } from "@/lib/localize-method-entry";
+} from "@/lib/methods/method-session";
+import { localizeMethodEntry } from "@/lib/methods/localize-method-entry";
 import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 

@@ -1,4 +1,4 @@
-import type { SessionCard } from "@/lib/session-builder";
+import type { SessionCard } from "@/lib/review/session-builder";
 
 /**
  * Drops a reported word from the active session queue, including any requeued

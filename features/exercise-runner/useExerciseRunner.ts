@@ -22,8 +22,8 @@ import {
   type SessionFindings,
   type StepAnswer,
   type StepCheckState,
-} from "@/lib/exercise-runner";
-import { primaryLabelKeyForAnswer } from "@/lib/exercise-step-components";
+} from "@/lib/exercise/runner";
+import { primaryLabelKeyForAnswer } from "@/lib/exercise/step-components";
 
 type RunnerAction =
   | { type: "init"; recipe: ExerciseRecipe }

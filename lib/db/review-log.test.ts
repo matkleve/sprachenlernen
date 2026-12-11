@@ -2,7 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { describe, expect, it, vi } from "vitest";
 
 import { appendReview, listReviewsForTaskIds, toSchedulerReview } from "@/lib/db/review-log";
-import { SHIPPED_ES_POOL_SIZE } from "@/lib/starter-deck";
+import { SHIPPED_ES_POOL_SIZE } from "@/lib/lexicon/starter-deck";
 
 vi.mock("@/lib/db/client", () => ({
   createServerSupabaseClient: vi.fn(),

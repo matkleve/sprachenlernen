@@ -67,4 +67,4 @@ Loading, error and empty do not apply — presets are static data.
 
 ## Check
 
-`npm test -- features/design-explorer`
+`npm test -- features/labs/design-explorer`

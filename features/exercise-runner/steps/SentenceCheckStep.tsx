@@ -8,8 +8,8 @@ import { checkSentenceAction } from "@/features/exercise-runner/actions";
 import { SentenceCheckNotes } from "@/features/exercise-runner/steps/SentenceCheckNotes";
 import { SentenceLines } from "@/features/exercise-runner/steps/SentenceLines";
 import { practiceLeadClass } from "@/features/exercise-runner/practice-surface/PracticeSurface";
-import type { StepAnswer, StepCheckState } from "@/lib/exercise-runner/types";
-import type { SentenceCheckConfig } from "@/lib/exercise-step-components";
+import type { StepAnswer, StepCheckState } from "@/lib/exercise/runner/types";
+import type { SentenceCheckConfig } from "@/lib/exercise/step-components";
 import { flaggedTokenIndices } from "@/lib/sentence-check";
 
 type SentenceCheckStepProps = {

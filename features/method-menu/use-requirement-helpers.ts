@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 
-import type { RequirementSet, Requirements } from "@/lib/method-catalogue";
+import type { RequirementSet, Requirements } from "@/lib/methods/method-catalogue";
 
 import { useMethodMenuCopy } from "./use-method-menu-copy";
 

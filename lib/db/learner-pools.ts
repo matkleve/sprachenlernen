@@ -1,6 +1,6 @@
 import { activeLanguageOf, listLearningLanguages } from "@/lib/db/learning-languages";
-import { loadFormRecallDeck } from "@/lib/form-recall-pool";
-import { loadMeaningRecallDeck, type StarterCard } from "@/lib/starter-deck";
+import { loadFormRecallDeck } from "@/lib/forms/form-recall-pool";
+import { loadMeaningRecallDeck, type StarterCard } from "@/lib/lexicon/starter-deck";
 import { cache } from "react";
 
 /**

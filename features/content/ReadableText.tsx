@@ -5,8 +5,8 @@ import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
-import { glossLineForSegments, type ReadableSentenceBlock } from "@/lib/readable-sentences";
-import type { ReadableSegment } from "@/lib/readable-text";
+import { glossLineForSegments, type ReadableSentenceBlock } from "@/lib/content/readable-sentences";
+import type { ReadableSegment } from "@/lib/content/readable-text";
 import { cn } from "@/lib/utils";
 
 export type ReadableTextProps = {
@@ -46,11 +46,10 @@ function ReadableSentence({
 
   return (
     // Sentence gloss uses a focusable group; word glosses stay on nested Buttons.
-    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- nested word Buttons cannot share role=button
-    <div
+    // tabIndex shares the opening line so one directive covers both rules.
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/no-noninteractive-tabindex -- nested word Buttons cannot share role=button
+    <div tabIndex={0}
       role="group"
-      // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- same reason: the group is the keyboard target for the sentence gloss
-      tabIndex={0}
       className={cn(
         "mb-3 block rounded-chip px-1 -mx-1 last:mb-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
         attemptedSentence === sentenceIndex && !revealed ? "bg-surface-raised" : undefined,

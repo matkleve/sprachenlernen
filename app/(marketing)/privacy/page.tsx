@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
-import { absoluteUrl, indexablePageMetadata } from "@/lib/site-metadata";
+import { absoluteUrl, indexablePageMetadata } from "@/lib/platform/site-metadata";
 import { routes } from "@/lib/routes";
 
 export async function generateMetadata(): Promise<Metadata> {

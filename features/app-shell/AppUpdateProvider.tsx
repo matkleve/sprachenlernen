@@ -10,8 +10,8 @@ import {
   type ReactNode,
 } from "react";
 
-import { isDeployedVersionNewer, type AppVersionPayload } from "@/lib/app-version";
-import { APP_PRIDE_VERSION } from "@/lib/pride-version";
+import { isDeployedVersionNewer, type AppVersionPayload } from "@/lib/platform/app-version";
+import { APP_PRIDE_VERSION } from "@/lib/platform/pride-version";
 
 const CHECK_INTERVAL_MS = 5 * 60 * 1000;
 

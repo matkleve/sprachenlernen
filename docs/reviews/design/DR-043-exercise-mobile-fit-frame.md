@@ -35,7 +35,7 @@ Vertical stack from `100svh`:
 └─ BODY (flex-1)            ~24rem+  task content — dynamic, no scroll
 ```
 
-Implementation: `lib/exercise-runner/frame-budget.ts` mirrors CSS tokens in
+Implementation: `lib/exercise/runner/frame-budget.ts` mirrors CSS tokens in
 `app/globals.css`:
 
 | Token | rem | Role |

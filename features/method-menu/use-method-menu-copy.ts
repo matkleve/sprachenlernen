@@ -3,9 +3,9 @@
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 
-import type { Dimension, EvidenceGrade, Section } from "@/lib/method-catalogue";
-import { CONTEXT_DIMENSIONS } from "@/lib/method-catalogue";
-import { isEndless, type TimeBudget } from "@/lib/time-scale";
+import type { Dimension, EvidenceGrade, Section } from "@/lib/methods/method-catalogue";
+import { CONTEXT_DIMENSIONS } from "@/lib/methods/method-catalogue";
+import { isEndless, type TimeBudget } from "@/lib/methods/time-scale";
 
 /** Human label for a time-budget step — uses methodMenu.timeBudget keys. */
 export function formatTimeBudgetWithT(

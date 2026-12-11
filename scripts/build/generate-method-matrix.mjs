@@ -98,8 +98,8 @@ let md = `# Method implementation matrix
 
 Single view of every catalogue Method: **evidence**, **hosting**, **planned engine**,
 **recipe** (specced in [\`exercise-recipe-composer.methods.md\`](specs/service/exercise-recipe-composer.methods.md)),
-and **build status** (code in [\`lib/exercise-recipe-built.ts\`](../lib/exercise-recipe-built.ts),
-[\`lib/method-session.ts\`](../lib/method-session.ts)).
+and **build status** (code in [\`lib/exercise/exercise-recipe-built.ts\`](../lib/exercise/exercise-recipe-built.ts),
+[\`lib/methods/method-session.ts\`](../lib/methods/method-session.ts)).
 
 ## Summary
 

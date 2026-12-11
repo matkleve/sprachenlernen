@@ -3,7 +3,7 @@
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 
-import { authErrorCodeFor } from "@/lib/auth-error-code";
+import { authErrorCodeFor } from "@/lib/auth/auth-error-code";
 import {
   resendConfirmation,
   signIn,
@@ -33,7 +33,7 @@ function readCredentials(formData: FormData) {
 /**
  * The URL carries a **code**, never the copy. A message in the query string is
  * a message an attacker can choose, rendered on the real sign-in form — see
- * lib/auth-error-code.ts. `userMessage` still goes to the log, where the
+ * lib/auth/auth-error-code.ts. `userMessage` still goes to the log, where the
  * audience is us.
  */
 function redirectWithHandledError(path: string, handled: HandledError): never {

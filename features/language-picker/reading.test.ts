@@ -7,7 +7,7 @@ import {
   loadSpanishMeaningRecallDeck,
   SHIPPED_ES_POOL_SIZE,
   SHIPPED_IT_POOL_SIZE,
-} from "@/lib/starter-deck";
+} from "@/lib/lexicon/starter-deck";
 
 /** Contract: docs/specs/page/language-picker.md */
 

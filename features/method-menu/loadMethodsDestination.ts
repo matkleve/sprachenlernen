@@ -2,9 +2,9 @@ import { redirect } from "next/navigation";
 
 import { catalogueLoadFailed, logHandledError, toUserFacing } from "@/lib/errors";
 import type { UserFacingError } from "@/lib/errors";
-import type { DemonstrationSentencePick } from "@/lib/demonstration-sentence";
-import { readDemonstrationSentence } from "@/lib/demonstration-sentence";
-import type { Catalogue, Preset } from "@/lib/method-catalogue";
+import type { DemonstrationSentencePick } from "@/lib/lexicon/demonstration-sentence";
+import { readDemonstrationSentence } from "@/lib/lexicon/demonstration-sentence";
+import type { Catalogue, Preset } from "@/lib/methods/method-catalogue";
 import { routes } from "@/lib/routes";
 
 import { loadMethodCatalogue } from "./catalogue";

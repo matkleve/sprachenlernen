@@ -5,10 +5,10 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { loadSources, type Source } from "@/lib/coverage";
-import { SHIPPED_CONTENT_LANGUAGES } from "@/lib/shipped-language";
+import { loadSources, type Source } from "@/lib/content/coverage";
+import { SHIPPED_CONTENT_LANGUAGES } from "@/lib/lexicon/shipped-language";
 
-export { loadLexiconForLanguage, SHIPPED_CONTENT_LANGUAGES } from "@/lib/shipped-language";
+export { loadLexiconForLanguage, SHIPPED_CONTENT_LANGUAGES } from "@/lib/lexicon/shipped-language";
 
 export function loadPersistedSources(languageCode: string): Source[] {
   if (

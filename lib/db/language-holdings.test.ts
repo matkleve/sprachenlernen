@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { readLanguageHoldings } from "@/lib/db/language-holdings";
 import { listTaskStatesForTaskIds } from "@/lib/db/task-state";
-import { loadSpanishMeaningRecallDeck, SHIPPED_ES_POOL_SIZE } from "@/lib/starter-deck";
+import { loadSpanishMeaningRecallDeck, SHIPPED_ES_POOL_SIZE } from "@/lib/lexicon/starter-deck";
 
 /** Contract: docs/specs/page/language-picker.md */
 

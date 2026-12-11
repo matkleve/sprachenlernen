@@ -59,7 +59,7 @@ to different numbers, hardcoded version tests, and merge conflicts on every ship
 1. **Never change `package.json` `version` on a feature branch.** `verify` runs
    `check-version-branch` and fails if the version differs from the merge-base
    with `origin/main`.
-2. **Never hardcode the version in tests.** `lib/pride-version.test.ts` asserts
+2. **Never hardcode the version in tests.** `lib/platform/pride-version.test.ts` asserts
    against `package.json` at runtime — bumps do not require test edits.
 3. **One release, on `main`, after merge:** checkout `main`, pull, run
    `npm run release:shame` or `npm run release:ship` from the table below.
@@ -82,7 +82,7 @@ to different numbers, hardcoded version tests, and merge conflicts on every ship
 ## How it works end-to-end
 
 1. **Build time** — Next.js bundles `package.json` `version` into the client
-   (`lib/pride-version.ts` → `APP_VERSION_LABEL`, e.g. `v0.2.1`).
+   (`lib/platform/pride-version.ts` → `APP_VERSION_LABEL`, e.g. `v0.2.1`).
 2. **Deploy** — the server runs the new build; `/api/app-version` returns the
    same `version` string from its `package.json`.
 3. **Learner's device** — still has the old bundle in memory (or PWA cache).
@@ -106,7 +106,7 @@ their tab is behind production.
 - **Profile (`/profile`):** **App** section with running version, **Check for
   updates**, and a green reload row when stale — see
   [`specs/feature/app-update.md`](specs/feature/app-update.md).
-- **Code:** `lib/pride-version.ts` — `APP_VERSION_LABEL` for display;
+- **Code:** `lib/platform/pride-version.ts` — `APP_VERSION_LABEL` for display;
   `parsePrideVersion` / `bumpPrideVersion` for tooling.
 
 ## Grundriss port
@@ -116,9 +116,9 @@ Copy these files into a Grundriss-based repo to get the same system:
 
 | File | Role |
 | --- | --- |
-| `lib/pride-version.ts` | Parse, format, bump |
-| `lib/pride-version.test.ts` | Unit tests |
-| `lib/app-version.ts` | Compare bundled vs deployed |
+| `lib/platform/pride-version.ts` | Parse, format, bump |
+| `lib/platform/pride-version.test.ts` | Unit tests |
+| `lib/platform/app-version.ts` | Compare bundled vs deployed |
 | `scripts/bump-pride-version.mjs` | CLI bump |
 | `scripts/ship-version.mjs` | Post-merge ship (main only) |
 | `scripts/release-version.mjs` | Bump + commit + push (prefer over manual steps) |

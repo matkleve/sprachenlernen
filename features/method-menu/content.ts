@@ -9,9 +9,9 @@
  * normative sentence in two places and let them drift.
  */
 
-import type { Dimension, EvidenceGrade, Section } from "@/lib/method-catalogue";
-import { CONTEXT_DIMENSIONS } from "@/lib/method-catalogue";
-import { isEndless, type TimeBudget } from "@/lib/time-scale";
+import type { Dimension, EvidenceGrade, Section } from "@/lib/methods/method-catalogue";
+import { CONTEXT_DIMENSIONS } from "@/lib/methods/method-catalogue";
+import { isEndless, type TimeBudget } from "@/lib/methods/time-scale";
 
 /** Human label for a time-budget step — lives here for review and later i18n. */
 export function formatTimeBudget(budget: TimeBudget): string {
@@ -173,7 +173,7 @@ export const effortCard: Record<1 | 2 | 3, string> = {
 
 /**
  * The intensity anchors, closed on 2026-08-09 and owned by
- * `lib/method-catalogue.ts`'s INTENSITY. Restated as a sentence fragment that
+ * `lib/methods/method-catalogue.ts`'s INTENSITY. Restated as a sentence fragment that
  * follows "Effort:" rather than as a new scale — a second scale is a second
  * thing to calibrate.
  */

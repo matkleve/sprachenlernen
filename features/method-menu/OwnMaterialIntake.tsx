@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { Field } from "@/components/ui/Field";
 import { Textarea } from "@/components/ui/Input";
-import type { MaterialSetupPreview } from "@/lib/method-material-setup";
-import { ownMaterialFeelForPreview, type OwnMaterialFeel } from "@/lib/own-material-preview";
+import type { MaterialSetupPreview } from "@/lib/methods/method-material-setup";
+import { ownMaterialFeelForPreview, type OwnMaterialFeel } from "@/lib/methods/own-material-preview";
 
 export type OwnMaterialIntakeProps = {
   ownText: string;

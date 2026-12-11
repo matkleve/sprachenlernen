@@ -3,7 +3,7 @@
  * mapping. One vocabulary across both source formats and both languages,
  * because the level model compares across them: "produces the 1sg present but
  * not the 1sg subjunctive" has to mean the same thing everywhere. Matched by
- * `lib/lexicon.ts`'s `CELL_PATTERN` — a new cell shape needs both updated.
+ * `lib/lexicon/lexicon.ts`'s `CELL_PATTERN` — a new cell shape needs both updated.
  *
  *   verb  inf · ger · part.pres · part.past[.m|f.sg|pl]
  *         ind|sub . pres|impf|pret|fut . <person><number>

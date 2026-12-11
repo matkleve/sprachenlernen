@@ -16,7 +16,7 @@ Parent contract: [`practice-model.md`](practice-model.md). Catalogue schema:
 - **In:** the engine concept; the shipped **card engine** (`srs-session` on
   `/words/review`); the **exercise runner**
   ([`exercise-runner.md`](../feature/exercise-runner.md) on `/practice`);
-  routing rules (`lib/method-session.ts`); what feeds Progress and Words today.
+  routing rules (`lib/methods/method-session.ts`); what feeds Progress and Words today.
   Per-method matrix: [`METHOD-IMPLEMENTATION-MATRIX.md`](../../METHOD-IMPLEMENTATION-MATRIX.md).
 - **Out:** menu composition (method-menu); individual session FSMs
   (review-session, exercise-runner); building every catalogue Method.
@@ -60,7 +60,7 @@ held for the same Word.
 | Recipes | Composed at Start — [`exercise-recipe-composer.md`](exercise-recipe-composer.md) |
 | Writes | Session log (future); `decide` may create cards — never silently |
 
-Built: shell + six exercise Methods — see [`exercise-recipe-built.ts`](../../../lib/exercise-recipe-built.ts). Build order:
+Built: shell + six exercise Methods — see [`exercise-recipe-built.ts`](../../../lib/exercise/exercise-recipe-built.ts). Build order:
 [`plans/exercise-runner.md`](../../plans/exercise-runner.md).
 
 ## Routing
@@ -73,7 +73,7 @@ Built: shell + six exercise Methods — see [`exercise-recipe-built.ts`](../../.
 | Off-app (`hosted: false`) | Detail page | Off-app copy; no Start |
 
 Implementation: `usesWordsReview`, `cardHrefForMethod`, `sessionHrefForMethod`
-in `lib/method-session.ts`.
+in `lib/methods/method-session.ts`.
 
 ## What feeds learner readings today
 
@@ -123,7 +123,7 @@ Order is load-bearing — see IMPLEMENTATION-PLAN § Track B engine phase and
 `npm test -- method-session progress`
 
 Two files, because the criteria are in two places: the routing rules are in
-`lib/method-session.test.ts`, and "skills stay *not measured* on card-engine
+`lib/methods/method-session.test.ts`, and "skills stay *not measured* on card-engine
 Reviews alone" can only be observed where Progress is rendered. A `Check` that
 named only the first would have left that criterion unverified while looking
 covered.

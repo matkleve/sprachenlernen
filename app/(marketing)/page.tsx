@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 
 import { LandingHero } from "@/features/marketing/LandingHero";
 import { routes } from "@/lib/routes";
-import { absoluteUrl, indexablePageMetadata } from "@/lib/site-metadata";
+import { absoluteUrl, indexablePageMetadata } from "@/lib/platform/site-metadata";
 
 export const dynamic = "force-dynamic";
 

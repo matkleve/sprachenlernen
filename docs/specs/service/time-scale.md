@@ -5,7 +5,7 @@
 <!-- status: active -->
 
 Discrete time budgets for the method-menu slider. **Standard** — pure functions
-in `lib/time-scale.ts`, no React.
+in `lib/methods/time-scale.ts`, no React.
 
 ## Scope
 

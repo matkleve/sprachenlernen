@@ -7,15 +7,15 @@ import { Dialog } from "@/components/ui/Dialog";
 import { MethodBadgeRow } from "@/features/method-menu/MethodBadge";
 import { MethodFilter } from "@/features/method-menu/MethodFilter";
 import { useMethodMenuCopy } from "@/features/method-menu/use-method-menu-copy";
-import { localizeMethodEntry } from "@/lib/localize-method-entry";
-import { pickDailyThree } from "@/lib/daily-three";
+import { localizeMethodEntry } from "@/lib/methods/localize-method-entry";
+import { pickDailyThree } from "@/lib/methods/daily-three";
 import {
   applySearchParamUpdates,
   filterMethods,
   parseMenuFilter,
   type SearchParams,
-} from "@/lib/method-menu-filter";
-import { isMethod, type Catalogue, type MethodEntry } from "@/lib/method-catalogue";
+} from "@/lib/methods/method-menu-filter";
+import { isMethod, type Catalogue, type MethodEntry } from "@/lib/methods/method-catalogue";
 
 import { LandingPreviewMethodCard } from "./LandingPreviewMethodCard";
 

@@ -9,17 +9,17 @@ import {
   ADAPTATION_CONSENT_COOKIE,
   parseAdaptationConsent,
   serializeAdaptationConsent,
-} from "@/lib/adaptation-consent";
-import { createAdaptationRewrite } from "@/lib/adaptation-rewrite";
-import { loadPersonalAdaptationCache } from "@/lib/adaptation-cache";
-import { buildLearnerMaterialPreview } from "@/lib/learner-adaptation-preview";
-import { readCachedLearnerAdaptationBody } from "@/lib/learner-adaptation";
+} from "@/lib/content/adaptation-consent";
+import { createAdaptationRewrite } from "@/lib/content/adaptation-rewrite";
+import { loadPersonalAdaptationCache } from "@/lib/content/adaptation-cache";
+import { buildLearnerMaterialPreview } from "@/lib/content/learner-adaptation-preview";
+import { readCachedLearnerAdaptationBody } from "@/lib/content/learner-adaptation";
 import { createLearnerTextSource } from "@/lib/db/content-sources";
 import { getAccount } from "@/lib/db/auth";
 import {
   EPHEMERAL_SOURCE_COOKIE,
   serializeEphemeralSourceCookie,
-} from "@/lib/ephemeral-source-cookie";
+} from "@/lib/content/ephemeral-source-cookie";
 import {
   createLearnerSourceFromText,
   OWN_TOPIC_ID,
@@ -28,10 +28,10 @@ import {
   type MaterialSetupLabels,
   type MaterialSetupPreview,
   type MaterialTopicSelection,
-} from "@/lib/method-material-setup";
-import { inferTargetLevelFromHeldCount } from "@/lib/target-level";
-import { rejectOversizeLearnerText } from "@/lib/learner-text-limits";
-import type { MaterialUnitId } from "@/lib/material-unit";
+} from "@/lib/methods/method-material-setup";
+import { inferTargetLevelFromHeldCount } from "@/lib/content/target-level";
+import { rejectOversizeLearnerText } from "@/lib/content/learner-text-limits";
+import type { MaterialUnitId } from "@/lib/content/material-unit";
 
 import { readMaterialSetupBundle } from "./readMaterialSetup";
 

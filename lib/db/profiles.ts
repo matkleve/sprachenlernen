@@ -12,7 +12,7 @@ import {
   DEFAULT_SPOKEN_LANGUAGE,
   isSpokenLanguageShipped,
   resolveSpokenLanguageFromAcceptLanguage,
-} from "@/lib/spoken-language";
+} from "@/lib/lexicon/spoken-language";
 
 /**
  * Account profile adapter — spoken language (UC-069). Contract:

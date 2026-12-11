@@ -6,7 +6,7 @@
  * in the browser; injectable storage in tests.
  */
 
-import type { Grade } from "@/lib/scheduler";
+import type { Grade } from "@/lib/review/scheduler";
 import { reviewFlushFailed } from "@/lib/errors";
 
 export type QueuedReviewRow = {

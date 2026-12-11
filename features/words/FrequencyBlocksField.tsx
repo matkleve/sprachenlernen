@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
-import type { FrequencyBlock } from "@/lib/frequency-blocks";
+import type { FrequencyBlock } from "@/lib/lexicon/frequency-blocks";
 import { cn } from "@/lib/utils";
 
 type FrequencyBlocksFieldProps = {

@@ -155,7 +155,7 @@ Replaces reliance on Safari toolbar for reload after deploy.
 | Piece | Path |
 | --- | --- |
 | API | `app/api/app-version/route.ts` — `{ version }`, `Cache-Control: no-store` |
-| Compare | `lib/app-version.ts` — `isDeployedVersionNewer()` |
+| Compare | `lib/platform/app-version.ts` — `isDeployedVersionNewer()` |
 | Shared state | `features/app-shell/AppUpdateProvider.tsx` — footer + profile stay in sync |
 | Footer UI | `features/app-shell/AppVersionLabel.tsx` — green `vX.Y.Z` + `ArrowDownCircle` when stale |
 | Profile UI | `features/profile/ProfileAppSection.tsx` — running version, Check for updates, reload row |

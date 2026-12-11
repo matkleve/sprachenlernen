@@ -1,5 +1,5 @@
 import { Table, Td, Th } from "@/components/ui/Table";
-import { qualityTier } from "@/lib/lexicon";
+import { qualityTier } from "@/lib/lexicon/lexicon";
 
 import { copy, noNextTier, tierCopy } from "./content";
 import type { LoadedLanguages } from "./profiles";

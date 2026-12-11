@@ -14,7 +14,7 @@ the existing RLS policy. A reviewer may escalate.
 
 ## Scope
 
-- **In:** `lib/level-model.ts` (pure: review history → skill statuses and layer-1
+- **In:** `lib/progress/level-model.ts` (pure: review history → skill statuses and layer-1
   signal values), `features/progress/`, `app/(app)/progress/page.tsx`.
 - **In, from T-B4:** the "what a level costs" section, rendering
   [`../service/dose-band.md`](../service/dose-band.md).
@@ -58,7 +58,7 @@ the review log.
 
 Reads the learner's rows via `listReviewsForTaskIds` over the starter deck's
 task ids — the only content that exists — and rebuilds each Task with
-`lib/scheduler.ts`'s `rebuild`. Writes nothing.
+`lib/review/scheduler.ts`'s `rebuild`. Writes nothing.
 
 **Signal sources today (stage 1):** only **card-engine Reviews** (`srs-session`)
 feed this page. No reading, listening, speaking, writing, or off-app Method

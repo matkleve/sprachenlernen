@@ -1,5 +1,5 @@
-import type { Skill } from "@/lib/method-catalogue";
-import type { SkillTier } from "@/lib/skill-tier";
+import type { Skill } from "@/lib/methods/method-catalogue";
+import type { SkillTier } from "@/lib/progress/skill-tier";
 
 const RASTER_SKILLS = new Set<Skill>(["reading", "listening", "speaking", "writing"]);
 

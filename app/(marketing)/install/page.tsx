@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { ActionLink } from "@/components/ui/ActionLink";
 import { TextLink } from "@/components/ui/TextLink";
 import { routes } from "@/lib/routes";
-import { noIndexPageMetadata } from "@/lib/site-metadata";
+import { noIndexPageMetadata } from "@/lib/platform/site-metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("install");

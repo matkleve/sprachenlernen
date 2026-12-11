@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 
 import { setLearnerWorld } from "@/lib/db/learner-world";
 import { activeLanguageOf, listLearningLanguages } from "@/lib/db/learning-languages";
-import type { LearnerWorldId } from "@/lib/learner-world";
+import type { LearnerWorldId } from "@/lib/learner/learner-world";
 import { routes } from "@/lib/routes";
 
 export async function saveLearnerWorldAction(worldId: LearnerWorldId) {

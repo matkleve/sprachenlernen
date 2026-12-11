@@ -10,8 +10,8 @@ import { LanguageFlag } from "@/components/ui/LanguageFlag";
 import { LanguageListRow } from "@/components/ui/LanguageListRow";
 import type { LanguageHoldings } from "@/lib/db/language-holdings";
 import { routes } from "@/lib/routes";
-import { languageLabel } from "@/lib/languages";
-import { hasUnaddedShippedLanguage } from "@/lib/starter-deck";
+import { languageLabel } from "@/lib/lexicon/languages";
+import { hasUnaddedShippedLanguage } from "@/lib/lexicon/starter-deck";
 import { cn } from "@/lib/utils";
 
 import { useTranslations } from "next-intl";

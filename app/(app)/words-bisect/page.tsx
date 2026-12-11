@@ -3,15 +3,15 @@ import { redirect } from "next/navigation";
 
 import { ErrorCallout } from "@/components/ui/ErrorCallout";
 import { ShellPageContent } from "@/features/app-shell/ShellPageContent";
-import { BisectBanner } from "@/features/safari-bisect/BisectBanner";
-import { WordsBisect } from "@/features/safari-bisect/WordsBisect";
+import { BisectBanner } from "@/features/labs/safari-bisect/BisectBanner";
+import { WordsBisect } from "@/features/labs/safari-bisect/WordsBisect";
 import { readWordsHome } from "@/features/words/reading";
 import { routes } from "@/lib/routes";
 import {
   WORDS_BISECT_MAX_LEVEL,
   parseBisectLevel,
   wordsBisectLevelLabels,
-} from "@/lib/safari-bisect";
+} from "@/lib/labs/safari-bisect";
 import { toUserFacing } from "@/lib/errors";
 
 export const metadata: Metadata = {

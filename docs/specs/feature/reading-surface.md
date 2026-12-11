@@ -14,7 +14,7 @@ text. Full runner (sentence translation, card capture) is **Out** for v1.
 
 ## Scope
 
-- **In:** `lib/readable-text.ts`, `lib/readable-sentences.ts`; `ReadableText`
+- **In:** `lib/content/readable-text.ts`, `lib/content/readable-sentences.ts`; `ReadableText`
   client component on source detail when `kind === "text"`; tap word → dialog
   with starter-pool gloss when the lemma resolves; second-tap sentence → deduped
   gloss line from known pool words; punctuation preserved between tokens;

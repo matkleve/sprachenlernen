@@ -12,8 +12,8 @@ wood textures from the progression reference board before wiring them into
 
 - **In:** four labelled swatches (raw planks, sanded bench, oiled timber, stock
   bar); **ten always-visible tuned algorithmic variants**; horizontal-grain
-  note; procedural canvas grain (`lib/wood-grain-ridges.ts`, `WoodGrainCanvas`),
-  redrawn on resize. Styling frame in `app/wood-textures.css`.
+  note; procedural canvas grain (`lib/labs/wood-grain-ridges.ts`, `WoodGrainCanvas`),
+  redrawn on resize. Styling frame in `features/labs/styles/wood-textures.css`.
 - **Grain model:** **longitudinal plank fibres** — anisotropic fine striations,
   morphological horizontal grooves (`grooveStrength`), sparse fissures
   (`fissureStrength`), optional weak Y-band accent (`coarseBandStrength` ≈ 0).
@@ -45,7 +45,7 @@ wood textures from the progression reference board before wiring them into
 
 ## Check
 
-`npm test -- features/wood-texture-lab`
+`npm test -- features/labs/wood-texture-lab`
 
 ## Related
 

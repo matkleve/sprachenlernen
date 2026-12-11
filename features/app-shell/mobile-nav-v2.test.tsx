@@ -10,7 +10,7 @@ import { expectNoA11yViolations } from "@/tests/axe";
 import { AppUpdateProvider } from "./AppUpdateProvider";
 import { AppShell } from "./AppShell";
 import { FloatingShellChrome } from "./FloatingShellChrome";
-import { APP_VERSION_LABEL } from "@/lib/pride-version";
+import { APP_VERSION_LABEL } from "@/lib/platform/pride-version";
 import packageJson from "@/package.json";
 
 

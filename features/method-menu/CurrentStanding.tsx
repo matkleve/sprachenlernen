@@ -3,7 +3,7 @@
 import { useMethodMenuCopy } from "./use-method-menu-copy";
 import { ActionLink } from "@/components/ui/ActionLink";
 import { TextLink } from "@/components/ui/TextLink";
-import { cardEngineSessionHref } from "@/lib/method-session";
+import { cardEngineSessionHref } from "@/lib/methods/method-session";
 import { routes } from "@/lib/routes";
 
 import type { StandingSummary } from "./standing";

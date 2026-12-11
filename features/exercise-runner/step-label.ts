@@ -1,4 +1,4 @@
-import type { ExerciseStep } from "@/lib/exercise-runner/types";
+import type { ExerciseStep } from "@/lib/exercise/runner/types";
 
 type ExerciseRunnerT = (key: string) => string;
 

@@ -11,7 +11,7 @@
  * perfect by construction and the calibration assertion meaningless.
  */
 
-import type { Grade } from "@/lib/scheduler";
+import type { Grade } from "@/lib/review/scheduler";
 import type { Rng } from "@/lib/simulation/rng";
 
 const DAY = 86_400_000;

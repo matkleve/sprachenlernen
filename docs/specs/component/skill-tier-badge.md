@@ -18,7 +18,7 @@ Card polish: [`../../reviews/design/DR-040-method-card-visual-polish.md`](../../
 - **Out:** learner progression; visible tier/skill text on badge surfaces.
 
 Implementation: `features/method-menu/SkillTierBadge.tsx`,
-`features/method-menu/skill-tier-badges.ts`, metric in `lib/skill-tier.ts`.
+`features/method-menu/skill-tier-badges.ts`, metric in `lib/progress/skill-tier.ts`.
 
 ## Sizes
 

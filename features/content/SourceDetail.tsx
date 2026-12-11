@@ -9,7 +9,7 @@ import { ReadableText } from "@/features/content/ReadableText";
 import { SourceDetailComprehension } from "@/features/content/SourceDetailComprehension";
 import type { SourceDetailReading } from "@/features/content/reading";
 import { routes } from "@/lib/routes";
-import { attributionForSource } from "@/lib/partner-feed-ingest";
+import { attributionForSource } from "@/lib/content/partner-feed-ingest";
 
 type SourceDetailProps = {
   reading: SourceDetailReading;

@@ -13,6 +13,7 @@ import { rmSync } from "node:fs";
 const CHECKS = [
   ["typecheck", "npm", ["run", "--silent", "typecheck"]],
   ["lint", "npm", ["run", "--silent", "lint"]],
+  ["boundaries", "node", ["scripts/checks/check-boundaries.mjs"]],
   ["specs", "node", ["scripts/checks/check-specs.mjs"]],
   ["study", "node", ["scripts/checks/check-study.mjs"]],
   ["secrets", "node", ["scripts/checks/check-secrets.mjs"]],

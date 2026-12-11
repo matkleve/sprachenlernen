@@ -12,7 +12,7 @@ label on profile or picker rows ([`../page/profile.md`](../page/profile.md),
 ## Scope
 
 - **In:** circular geometry, `header` and `row` sizes, flag glyph from
-  `lib/languages.ts`.
+  `lib/lexicon/languages.ts`.
 - **Out:** interaction (the switcher owns the button); using a flag as the only
   label for a language anywhere else.
 

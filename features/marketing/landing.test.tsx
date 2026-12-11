@@ -6,10 +6,10 @@ import { usePathname } from "next/navigation";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { getAccount } from "@/lib/db/auth";
-import { site } from "@/lib/site-metadata";
+import { site } from "@/lib/platform/site-metadata";
 import { expectNoA11yViolations } from "@/tests/axe";
 
-import { hoursPerYear } from "@/lib/dose-band";
+import { hoursPerYear } from "@/lib/methods/dose-band";
 
 import { LandingHero } from "./LandingHero";
 import { PublicHeader } from "./PublicHeader";

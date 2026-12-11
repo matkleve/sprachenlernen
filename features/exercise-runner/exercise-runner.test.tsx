@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 
 import { ExerciseRunner } from "@/features/exercise-runner/ExerciseRunner";
 import { ChecklistStep } from "@/features/exercise-runner/steps/ChecklistStep";
-import { FIXTURE_EXERCISE_RECIPE } from "@/lib/exercise-runner/fixture-recipe";
+import { FIXTURE_EXERCISE_RECIPE } from "@/lib/exercise/runner/fixture-recipe";
 
 describe("ExerciseRunner", () => {
   it("renders step 1 and progress for fixture recipe", () => {

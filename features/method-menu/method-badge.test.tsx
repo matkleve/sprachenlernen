@@ -2,7 +2,7 @@ import { renderWithIntl as render, en } from "@/tests/i18n-test-utils";
 import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import type { MethodEntry } from "@/lib/method-catalogue";
+import type { MethodEntry } from "@/lib/methods/method-catalogue";
 import { expectNoA11yViolations } from "@/tests/axe";
 
 import { EffortBadge, MethodBadgeRow } from "./MethodBadge";

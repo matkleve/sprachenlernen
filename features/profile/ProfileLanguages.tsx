@@ -8,11 +8,11 @@ import { Button } from "@/components/ui/Button";
 import { LanguageListRow } from "@/components/ui/LanguageListRow";
 import { LearnerWorldEditor } from "@/features/learner-world/LearnerWorldEditor";
 import { switchProfileLanguageAction } from "@/features/profile/actions";
-import type { LearnerWorldId } from "@/lib/learner-world";
+import type { LearnerWorldId } from "@/lib/learner/learner-world";
 import type { LanguageHoldings } from "@/lib/db/language-holdings";
 import type { ListLanguagesOutcome } from "@/lib/db/learning-languages";
 import { routes } from "@/lib/routes";
-import { hasUnaddedShippedLanguage } from "@/lib/starter-deck";
+import { hasUnaddedShippedLanguage } from "@/lib/lexicon/starter-deck";
 import { useTranslations } from "next-intl";
 
 /**

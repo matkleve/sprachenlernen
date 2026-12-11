@@ -4,7 +4,7 @@ import { screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { LanguagePicker, type LanguageTile } from "@/features/language-picker/LanguagePicker";
-import { SHIPPED_ES_POOL_SIZE } from "@/lib/starter-deck";
+import { SHIPPED_ES_POOL_SIZE } from "@/lib/lexicon/starter-deck";
 
 /** Contract: docs/specs/page/language-picker.md */
 

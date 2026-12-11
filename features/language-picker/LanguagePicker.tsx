@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Chip } from "@/components/ui/Chip";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 import { ShellPageContent } from "@/features/app-shell/ShellPageContent";
-import { languageLabel } from "@/lib/languages";
+import { languageLabel } from "@/lib/lexicon/languages";
 
 /**
  * The picker. Contract: docs/specs/page/language-picker.md

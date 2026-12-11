@@ -7,7 +7,7 @@ import type {
   SessionFindings,
   StepAnswer,
   StepCheckState,
-} from "@/lib/exercise-runner";
+} from "@/lib/exercise/runner";
 import { cn } from "@/lib/utils";
 
 type ExerciseStepBodyProps = {

@@ -3,7 +3,7 @@
  * Build-time generator for `data/lemma/<code>.json`.
  *
  * This is the morphological analyser, and it runs **here** rather than in the
- * app. `lib/lexicon.ts` only ever reads the table this produces — see
+ * app. `lib/lexicon/lexicon.ts` only ever reads the table this produces — see
  * `docs/specs/service/lexicon.md`. That split is what makes resolution offline,
  * deterministic and identical on every device, and it is why adding a language
  * means finding data rather than writing code.

@@ -410,7 +410,7 @@ horizontal fibres).
 — not build contracts, **not infallible**. Trust order when they conflict:
 owner → spec → live code → reference board → study thesis. For textures: read the
 **spec**, the **reference board**, and **live code**
-(`app/progression-skins.css`, `lib/wood-grain-ridges.ts`) first. If you prove a
+(`features/labs/styles/progression-skins.css`, `lib/labs/wood-grain-ridges.ts`) first. If you prove a
 study wrong, fix or supersede it in the same session — do not implement to make
 the study paragraph true.
 

@@ -1,6 +1,6 @@
 /**
  * Gloss segment helpers for description snapshot scripts.
- * Keep in sync with lib/dedupe-gloss-segments.ts.
+ * Keep in sync with lib/lexicon/dedupe-gloss-segments.ts.
  */
 
 /** @param {string} gloss */

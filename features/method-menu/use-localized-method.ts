@@ -3,8 +3,8 @@
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 
-import type { Entry } from "@/lib/method-catalogue";
-import { localizeMethodEntry } from "@/lib/localize-method-entry";
+import type { Entry } from "@/lib/methods/method-catalogue";
+import { localizeMethodEntry } from "@/lib/methods/localize-method-entry";
 
 export function useLocalizedMethod<T extends Entry>(entry: T): T {
   const t = useTranslations("methodMenu");

@@ -16,8 +16,8 @@ Study: [`archive/ARCH-043-early-foundation-sessions.md`](../../study/archive/ARC
 
 ## Scope
 
-- **In:** `lib/session-sampling.ts` (weights, sample without replacement),
-  integration in `lib/session-builder.ts`, caller inputs from
+- **In:** `lib/review/session-sampling.ts` (weights, sample without replacement),
+  integration in `lib/review/session-builder.ts`, caller inputs from
   `features/review-session/actions.ts` (held count, today's first-review count,
   today's grades per task, **active Lernwelt** from
   [`learner-world.md`](learner-world.md)). Form-recall **soft staging** weights

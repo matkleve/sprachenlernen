@@ -4,7 +4,7 @@ import { poolForActiveLanguage } from "@/lib/db/learner-pools";
 import { getSpokenLanguage } from "@/lib/db/profiles";
 import { listReviewsForTaskIds } from "@/lib/db/review-log";
 import { listTaskStatesForTaskIds } from "@/lib/db/task-state";
-import type { StarterCard } from "@/lib/starter-deck";
+import type { StarterCard } from "@/lib/lexicon/starter-deck";
 
 import { readWordsHome } from "./reading";
 

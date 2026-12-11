@@ -18,7 +18,7 @@ const SCOPES = {
     // `secrets` is in the default scope because it is the one gate whose miss
     // is unrecoverable: a key that reached a commit is a key to rotate, and no
     // later run can undo that. It greps 700-odd files in well under a second.
-    checks: ["typecheck", "lint", "specs", "secrets", "tokens", "contrast"],
+    checks: ["typecheck", "lint", "boundaries", "specs", "secrets", "tokens", "contrast"],
     tests: [],
     vitestChanged: true,
   },
@@ -32,21 +32,21 @@ const SCOPES = {
     checks: ["typecheck", "lint", "tokens", "contrast", "specs"],
     tests: [
       "features/method-menu",
-      "lib/method-catalogue",
-      "lib/method-menu-filter",
-      "lib/method-skill-badges",
-      "lib/skill-tier",
+      "lib/methods/method-catalogue",
+      "lib/methods/method-menu-filter",
+      "lib/methods/method-skill-badges",
+      "lib/progress/skill-tier",
     ],
   },
   "app-shell": {
     desc: "Shell chrome, headers, page layout, nav",
     checks: ["typecheck", "lint", "tokens", "contrast", "interaction", "specs"],
-    tests: ["features/app-shell", "lib/shell-page-layout"],
+    tests: ["features/app-shell", "lib/platform/shell-page-layout"],
   },
   words: {
     desc: "Words home, review cards, vocabulary UI",
     checks: ["typecheck", "lint", "tokens", "contrast", "specs"],
-    tests: ["features/words", "app/(app)/words", "features/review-session", "lib/vocabulary"],
+    tests: ["features/words", "app/(app)/words", "features/review-session", "lib/progress/vocabulary", "lib/review"],
   },
   lib: {
     desc: "lib/ helpers — pass test file globs after the scope name",
@@ -75,7 +75,7 @@ if (!scopeName || scopeName === "--help" || scopeName === "-h") {
   console.log("  npm run verify:scope -- method-menu");
   console.log("  npm run verify:scope -- changed");
   console.log("  npm run verify:scope -- ui method-card-header");
-  console.log("  npm run verify:scope -- lib lib/skill-tier.test.ts");
+  console.log("  npm run verify:scope -- lib lib/progress/skill-tier.test.ts");
   process.exit(scopeName ? 0 : 2);
 }
 

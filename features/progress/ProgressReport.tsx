@@ -2,14 +2,14 @@ import { getTranslations } from "next-intl/server";
 
 import { ActionLink } from "@/components/ui/ActionLink";
 import { ShellPageContent } from "@/features/app-shell/ShellPageContent";
-import { DOSE_BANDS, DOSE_BAND_SOURCE, hoursPerYear, yearsToReach } from "@/lib/dose-band";
-import { formCellGroupShortLabel } from "@/lib/form-cell-groups";
-import { isWeakFormGroup, type FormMasteryGroupRow } from "@/lib/form-mastery-groups";
-import type { LevelReading } from "@/lib/level-model";
-import { cardEngineSessionHref } from "@/lib/method-session";
+import { DOSE_BANDS, DOSE_BAND_SOURCE, hoursPerYear, yearsToReach } from "@/lib/methods/dose-band";
+import { formCellGroupShortLabel } from "@/lib/forms/form-cell-groups";
+import { isWeakFormGroup, type FormMasteryGroupRow } from "@/lib/forms/form-mastery-groups";
+import type { LevelReading } from "@/lib/progress/level-model";
+import { cardEngineSessionHref } from "@/lib/methods/method-session";
 
 import { WeeklyReflectionEntry } from "./weekly-reflection/WeeklyReflectionEntry";
-import type { WeeklyReflectionModel } from "@/lib/weekly-reflection";
+import type { WeeklyReflectionModel } from "@/lib/progress/weekly-reflection";
 import { Table, Td, Th } from "@/components/ui/Table";
 
 /**

@@ -4,8 +4,8 @@ import { useMemo } from "react";
 
 import { ErrorCallout } from "@/components/ui/ErrorCallout";
 import { ShellPageContent } from "@/features/app-shell/ShellPageContent";
-import { pickDailyThree } from "@/lib/daily-three";
-import type { DemonstrationSentencePick } from "@/lib/demonstration-sentence";
+import { pickDailyThree } from "@/lib/methods/daily-three";
+import type { DemonstrationSentencePick } from "@/lib/lexicon/demonstration-sentence";
 import type { UserFacingError } from "@/lib/errors";
 import {
   SECTIONS,
@@ -14,9 +14,9 @@ import {
   type MethodEntry,
   type Preset,
   type Section,
-} from "@/lib/method-catalogue";
-import { filterMethods } from "@/lib/method-menu-filter";
-import type { SearchParams } from "@/lib/method-menu-filter";
+} from "@/lib/methods/method-catalogue";
+import { filterMethods } from "@/lib/methods/method-menu-filter";
+import type { SearchParams } from "@/lib/methods/method-menu-filter";
 
 import { DemonstrationSentence } from "./DemonstrationSentence";
 import { MethodCard } from "./MethodCard";

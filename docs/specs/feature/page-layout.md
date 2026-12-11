@@ -53,7 +53,7 @@ bottom toolbar — that needs the **`visualViewport` API**
 ## Layout modes
 
 Each `(app)` route declares exactly one mode. The registry lives in
-[`lib/shell-page-layout.ts`](../../../lib/shell-page-layout.ts) (plan:
+[`lib/platform/shell-page-layout.ts`](../../../lib/platform/shell-page-layout.ts) (plan:
 [`../../plans/page-layout.md`](../../plans/page-layout.md)).
 
 | Mode | Routes (v1) | Scroll | Mobile chrome |

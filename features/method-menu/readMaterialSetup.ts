@@ -7,18 +7,18 @@ import { createServerSupabaseClient } from "@/lib/db/client";
 import { getLearnerWorld } from "@/lib/db/learner-world";
 import { listTaskStatesForTaskIds } from "@/lib/db/task-state";
 import { poolForActiveLanguage } from "@/lib/db/learner-pools";
-import { isMeaningRecallTaskId } from "@/lib/form-recall-pool";
-import { heldLemmaSet } from "@/lib/content-gap";
-import type { Source } from "@/lib/coverage";
-import type { Lexicon } from "@/lib/lexicon";
-import { tasksByTaskIdForCards } from "@/lib/task-from-state";
-import type { MethodEntry } from "@/lib/method-catalogue";
-import { loadPersistedAdaptationCache } from "@/lib/adaptation-cache";
+import { isMeaningRecallTaskId } from "@/lib/forms/form-recall-pool";
+import { heldLemmaSet } from "@/lib/content/content-gap";
+import type { Source } from "@/lib/content/coverage";
+import type { Lexicon } from "@/lib/lexicon/lexicon";
+import { tasksByTaskIdForCards } from "@/lib/review/task-from-state";
+import type { MethodEntry } from "@/lib/methods/method-catalogue";
+import { loadPersistedAdaptationCache } from "@/lib/content/adaptation-cache";
 import {
   buildMaterialSetupContext,
   hasMaterialSetup,
   type MaterialSetupContext,
-} from "@/lib/method-material-setup";
+} from "@/lib/methods/method-material-setup";
 
 import { loadLexiconForLanguage, loadPersistedSources } from "@/features/content/language-runtime";
 

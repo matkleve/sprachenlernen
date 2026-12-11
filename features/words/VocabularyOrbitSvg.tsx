@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import type { CSSProperties } from "react";
 
-import { languageStripes } from "@/lib/language-stripes";
+import { languageStripes } from "@/lib/lexicon/language-stripes";
 import {
   ORBIT_BADGE_RADIUS,
   ORBIT_CENTER,
@@ -12,7 +12,7 @@ import {
   ORBIT_VIEW_SIZE,
   ringMidRadius,
   strokeArcPath,
-} from "@/lib/orbit-geometry";
+} from "@/lib/progress/orbit-geometry";
 import {
   ORBIT_SLOTS_PER_RING,
   slotAngularWidth,
@@ -20,7 +20,7 @@ import {
   type OrbitLit,
   type OrbitSegment,
   type VocabularyOrbit,
-} from "@/lib/vocabulary-orbit";
+} from "@/lib/progress/vocabulary-orbit";
 import { cn } from "@/lib/utils";
 
 const CENTER = ORBIT_CENTER;

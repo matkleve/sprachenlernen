@@ -10,8 +10,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import type { Skill } from "@/lib/method-catalogue";
-import type { Energy } from "@/lib/method-menu-filter";
+import type { Skill } from "@/lib/methods/method-catalogue";
+import type { Energy } from "@/lib/methods/method-menu-filter";
 import { cn } from "@/lib/utils";
 
 const iconClass = "size-5 shrink-0";

@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { poolForActiveLanguage } from "@/lib/db/learner-pools";
 import { listTaskStatesForTaskIds } from "@/lib/db/task-state";
-import { loadSpanishMeaningRecallDeck } from "@/lib/starter-deck";
+import { loadSpanishMeaningRecallDeck } from "@/lib/lexicon/starter-deck";
 
 import { readProgress } from "./reading";
 

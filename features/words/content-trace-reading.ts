@@ -2,7 +2,7 @@
  * Loads persisted sources and the lemma→source index for Words home.
  * Contract: docs/specs/feature/content-traceability.md (T-W8b)
  */
-import { buildContentTraceIndex, type ContentTraceIndex } from "@/lib/content-traceability";
+import { buildContentTraceIndex, type ContentTraceIndex } from "@/lib/content/content-traceability";
 import { listLearnerSourcesForLanguage } from "@/lib/db/content-sources";
 
 import { loadLexiconForLanguage, loadPersistedSources } from "@/features/content/language-runtime";

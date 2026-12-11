@@ -18,7 +18,7 @@ direction, not a separate proposal. It has **not yet been measured against
 ([STUDY-031](STUDY-031-texture-metrics.md)) — until that happens, treat it as
 a working pipeline proven on placeholder photos, not a validated match to the
 board. It does not replace the live-redrawing procedural canvas
-(`lib/wood-grain-ridges.ts`) that `/dev/wood-textures` depends on for its
+(`lib/labs/wood-grain-ridges.ts`) that `/dev/wood-textures` depends on for its
 resize behavior — a baked tile and a live renderer solve different problems.
 
 ## Evidence
@@ -120,7 +120,7 @@ rule or a button edge, not the material.
   choice already permitted by
   [`progression-reference-board.md`](../specs/feature/progression-reference-board.md).
   It is not a live-redrawing renderer; `/dev/wood-textures`' resize-on-resize
-  acceptance criterion stays served by `lib/wood-grain-ridges.ts` until an
+  acceptance criterion stays served by `lib/labs/wood-grain-ridges.ts` until an
   agent explicitly re-specs that page to consume baked tiles instead.
 
 ## What we reject

@@ -1,4 +1,4 @@
-import type { LevelReading, SignalReading } from "@/lib/level-model";
+import type { LevelReading, SignalReading } from "@/lib/progress/level-model";
 
 /**
  * One-line standing for the method menu. Contract:

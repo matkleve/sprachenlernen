@@ -4,8 +4,8 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { readSourceDetail } from "@/features/content/reading";
-import { GAP_SET_COOKIE, type GapSetCookie } from "@/lib/gap-set-cookie";
-import { cardEngineSessionHref } from "@/lib/method-session";
+import { GAP_SET_COOKIE, type GapSetCookie } from "@/lib/content/gap-set-cookie";
+import { cardEngineSessionHref } from "@/lib/methods/method-session";
 import { routes } from "@/lib/routes";
 
 export async function startGapSetAction(sourceId: string) {

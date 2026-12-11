@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { site } from "@/lib/site-metadata";
+import { site } from "@/lib/platform/site-metadata";
 
 /**
  * Web app manifest — standalone scope for all signed-in routes.

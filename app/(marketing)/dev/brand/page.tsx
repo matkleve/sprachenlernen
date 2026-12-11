@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-import { BrandExplorer } from "@/features/brand-explorer/BrandExplorer";
-import { page } from "@/features/brand-explorer/content";
+import { BrandExplorer } from "@/features/labs/brand-explorer/BrandExplorer";
+import { page } from "@/features/labs/brand-explorer/content";
 
 export const metadata: Metadata = {
   title: "Brand explorer",

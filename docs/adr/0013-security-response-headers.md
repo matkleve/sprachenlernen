@@ -21,7 +21,7 @@ browser check first.
 
 ## Decision
 
-Ship, from `lib/security-headers.ts`, on every route:
+Ship, from `lib/platform/security-headers.ts`, on every route:
 
 | Header | Value | Why this value |
 | --- | --- | --- |
@@ -60,7 +60,7 @@ providers in a browser against a preview deployment — not before.
 - A future external dependency (analytics, a CDN font, an image host) now
   fails visibly in the console instead of silently working. That is the point,
   but it means adding one is a change to this ADR too.
-- `lib/security-headers.ts` is framework-free so `next.config.ts` can import it
+- `lib/platform/security-headers.ts` is framework-free so `next.config.ts` can import it
   before any alias exists, and so the policy is unit-testable
-  (`lib/security-headers.test.ts`) rather than a literal nobody can assert on.
+  (`lib/platform/security-headers.test.ts`) rather than a literal nobody can assert on.
 - Vercel's own defaults are not relied on; the headers are in the repo.

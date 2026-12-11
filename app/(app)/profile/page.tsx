@@ -14,7 +14,7 @@ import { listLearnerWorlds } from "@/lib/db/learner-world";
 import { readLanguageHoldings } from "@/lib/db/language-holdings";
 import { listLearningLanguages } from "@/lib/db/learning-languages";
 import { getSpokenLanguage } from "@/lib/db/profiles";
-import { isProfileSection, profilePanelId } from "@/lib/profile-section";
+import { isProfileSection, profilePanelId } from "@/lib/platform/profile-section";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("profile");

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { Disclosure, DisclosurePanel, DisclosureSummary } from "@/components/ui/Disclosure";
-import type { FormCellExplanationData } from "@/lib/form-cell-explanation";
+import type { FormCellExplanationData } from "@/lib/forms/form-cell-explanation";
 
 type FormErrorExplanationProps = {
   explanation: FormCellExplanationData;

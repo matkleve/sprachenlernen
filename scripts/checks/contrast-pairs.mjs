@@ -12,8 +12,8 @@ export const PAIRS = [
   ["muted", "surface", 4.5, "secondary text on a card"],
   ["muted", "surface-raised", 4.5, "secondary text on an elevated card"],
   // The split ink pairs. Identical to ink/muted here, and only pulled apart by
-  // a theme whose canvas is a material — see lib/design-themes.ts. The chapter
-  // values that do split them are checked in lib/progression-stage.test.ts,
+  // a theme whose canvas is a material — see lib/labs/design-themes.ts. The chapter
+  // values that do split them are checked in lib/labs/progression-stage.test.ts,
   // because this gate reads app/globals.css only.
   ["surface-ink", "surface", 4.5, "body text on a card"],
   ["surface-ink", "surface-raised", 4.5, "body text on an elevated card"],

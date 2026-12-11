@@ -5,7 +5,7 @@ import {
   toggleMultiParam,
   type MenuFilter,
   type RefineDimension,
-} from "@/lib/method-menu-filter";
+} from "@/lib/methods/method-menu-filter";
 
 import { useMethodMenuCopy } from "./use-method-menu-copy";
 

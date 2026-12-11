@@ -3,8 +3,8 @@
 import Image from "next/image";
 import { cva, type VariantProps } from "class-variance-authority";
 
-import type { Section } from "@/lib/method-catalogue";
-import type { CardDestinationMarker } from "@/lib/method-session";
+import type { Section } from "@/lib/methods/method-catalogue";
+import type { CardDestinationMarker } from "@/lib/methods/method-session";
 import { cn } from "@/lib/utils";
 
 import { sectionSoftBackground } from "./section-surface";

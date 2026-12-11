@@ -13,7 +13,7 @@ import {
   pressScale,
   touchTarget,
 } from "@/components/ui/interaction-kernel";
-import type { Grade } from "@/lib/scheduler";
+import type { Grade } from "@/lib/review/scheduler";
 import { cn } from "@/lib/utils";
 
 /**

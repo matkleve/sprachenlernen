@@ -1,4 +1,4 @@
-import type { Section } from "@/lib/method-catalogue";
+import type { Section } from "@/lib/methods/method-catalogue";
 import { cn } from "@/lib/utils";
 
 /** Section-tinted card shell — shared by card body and header fade. */

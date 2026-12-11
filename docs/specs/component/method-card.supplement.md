@@ -17,7 +17,7 @@ requirements) but do not say **what happens on tap**. This supplement adds the
 | `summary` is `text-muted` | Session hook reads as secondary |
 | Hosted/off-app chip on card | Redundant with requirement chips; misread as "not built" |
 
-Routing already exists in `lib/method-session.ts` (`cardHrefForMethod`). The UI
+Routing already exists in `lib/methods/method-session.ts` (`cardHrefForMethod`). The UI
 does not surface it.
 
 ## Destination marker

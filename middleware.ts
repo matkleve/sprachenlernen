@@ -4,7 +4,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { readSupabaseEnv } from "@/lib/db/env";
 import { createReferenceId } from "@/lib/errors";
 import { isPublicRoute, requiresAccount, routes } from "@/lib/routes";
-import { requestHasSupabaseAuthCookie } from "@/lib/supabase-auth-cookie";
+import { requestHasSupabaseAuthCookie } from "@/lib/auth/supabase-auth-cookie";
 
 /**
  * Refreshes the Supabase auth session cookie on every request. Contract:

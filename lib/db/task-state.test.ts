@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { loadFormRecallDeck } from "@/lib/form-recall-pool";
+import { loadFormRecallDeck } from "@/lib/forms/form-recall-pool";
 import {
   applyReview,
   DEFAULT_CONFIG,
@@ -8,14 +8,14 @@ import {
   rebuild,
   type Grade,
   type Review,
-} from "@/lib/scheduler";
-import { SHIPPED_ES_POOL_SIZE } from "@/lib/starter-deck";
+} from "@/lib/review/scheduler";
+import { SHIPPED_ES_POOL_SIZE } from "@/lib/lexicon/starter-deck";
 import {
   taskFromStateRow,
   taskStatePayloadFromTask,
   wordIdFromTaskId,
   type TaskStateRow,
-} from "@/lib/task-from-state";
+} from "@/lib/review/task-from-state";
 
 /**
  * Contract: docs/specs/service/task-state.md
@@ -62,7 +62,7 @@ describe("task-state", () => {
   });
 
   it("maps absence of state rows to new tasks via tasksByTaskIdForCards", async () => {
-    const { tasksByTaskIdForCards } = await import("@/lib/task-from-state");
+    const { tasksByTaskIdForCards } = await import("@/lib/review/task-from-state");
     const cards = [{ taskId: "es:hola:meaning-recall", wordId: "es:hola" }];
     const tasks = tasksByTaskIdForCards(cards, []);
     expect(tasks["es:hola:meaning-recall"]?.state).toBe("new");

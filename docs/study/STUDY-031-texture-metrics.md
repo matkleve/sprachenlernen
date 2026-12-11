@@ -248,7 +248,7 @@ tile, and marble, brass and paper are all still to do.
   new term**, as happened with orientation. A metric that has been overfitted to
   is worse than no metric.
 - Contrast-bearing checks stay separate. `check:contrast` and the per-chapter
-  assertions in `lib/progression-stage.test.ts` govern legibility; these metrics
+  assertions in `lib/labs/progression-stage.test.ts` govern legibility; these metrics
   govern resemblance and have nothing to say about whether text is readable.
 
 ## What we reject

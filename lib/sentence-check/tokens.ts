@@ -1,7 +1,7 @@
 /** Contract: docs/specs/service/sentence-check.md */
-import type { Analysis, LemmaTable } from "@/lib/lemma-table";
+import type { Analysis, LemmaTable } from "@/lib/lexicon/lemma-table";
 
-/** Same word shape as `lib/lexicon.ts` — one definition of "a word" per app. */
+/** Same word shape as `lib/lexicon/lexicon.ts` — one definition of "a word" per app. */
 const WORD = /\p{L}+(?:['’]\p{L}+)*/gu;
 
 export type SentenceToken = {

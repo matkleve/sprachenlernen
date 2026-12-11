@@ -1,4 +1,4 @@
-import type { Section } from "@/lib/method-catalogue";
+import type { Section } from "@/lib/methods/method-catalogue";
 
 /** One abstract header graphic per catalogue section — study/27 card refresh. */
 export const sectionGraphicSrc: Record<Section, string> = {

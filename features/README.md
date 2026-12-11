@@ -1,41 +1,35 @@
 # Features
 
-One folder per product surface or dev tool. Each folder holds components, hooks,
+One folder per product surface. Each folder holds components, hooks,
 `content.ts` (copy), and colocated tests.
 
-**Production** features implement specs under `docs/specs/`. **Dev/QA** features
-are linked from Profile → Dev (`lib/dev-pages.ts`) or exist for bisect/QA only.
+Every folder here implements specs under `docs/specs/`. Experiments, explorers
+and QA harnesses live apart in [`labs/`](labs/README.md) with their own rules —
+product code never imports from there.
 
-| Folder | Route(s) | Kind | Purpose |
-| --- | --- | --- | --- |
-| `account-data` | `/profile` (section) | prod | Export and delete learner data |
-| `app-shell` | (all signed-in) | prod | Header, nav, language switcher, layout |
-| `auth` | `/login`, `/signup` | prod | Sign-in and registration forms |
-| `content` | `/content`, `/content/[id]` | prod | Saved texts and episodes library |
-| `exercise-runner` | `/practice` | prod | Multi-step exercise runner (dictation, …) |
-| `install` | `/install` | prod | PWA install instructions |
-| `language-picker` | `/languages/choose` | prod | Choose learning language |
-| `language-status` | `/languages` | prod | Public language quality tiers |
-| `learner-world` | `/languages/world-setup` | prod | Lernwelt onboarding and profile edit |
-| `marketing` | `/` | prod | Landing page and public header |
-| `method-menu` | `/methods`, `/methods/[id]` | prod | Method catalogue and detail |
-| `not-found` | (404) | prod | Not-found surface |
-| `privacy` | `/privacy` | prod | Privacy policy and cookie consent |
-| `profile` | `/profile` | prod | Account, languages, dev links |
-| `progress` | `/progress` | prod | Progress report and weekly reflection |
-| `review-session` | `/words/review` | prod | SRS review session |
-| `words` | `/words` | prod | Vocabulary home and orbit |
-| `brand-explorer` | `/dev/brand` | dev | Logo and PWA icon directions |
-| `design-explorer` | `/dev/design` | dev | Theme preset comparison |
-| `material-explorer` | `/dev/materials` | dev | Material stack recipes |
-| `progression-explorer` | `/dev/progression` | dev | Nine interface stages slider |
-| `safari-bisect` | `/safari-bisect`, `/words-bisect`, `/progress-bisect` | qa | iOS/PWA layout bisect (QA-031) |
-| `sentence-realizer-dev` | `/profile/dev/sentence-realizer` | dev | Lemma-table sentence matrix |
-| `wood-grain-lab` | `/dev/wood-grain` | dev | Procedural wood grain tuning |
-| `wood-texture-lab` | `/dev/wood-textures` | dev | Wood species swatches |
+| Folder | Route(s) | Purpose |
+| --- | --- | --- |
+| `account-data` | `/profile` (section) | Export and delete learner data |
+| `app-shell` | (all signed-in) | Header, nav, language switcher, layout |
+| `auth` | `/login`, `/signup` | Sign-in and registration forms |
+| `content` | `/content`, `/content/[id]` | Saved texts and episodes library |
+| `exercise-runner` | `/practice` | Multi-step exercise runner (dictation, …) |
+| `install` | `/install` | PWA install instructions |
+| `language-picker` | `/languages/choose` | Choose learning language |
+| `language-status` | `/languages` | Public language quality tiers |
+| `learner-world` | `/languages/world-setup` | Lernwelt onboarding and profile edit |
+| `marketing` | `/` | Landing page and public header |
+| `method-menu` | `/methods`, `/methods/[id]` | Method catalogue and detail |
+| `not-found` | (404) | Not-found surface |
+| `privacy` | `/privacy` | Privacy policy and cookie consent |
+| `profile` | `/profile` | Account, languages, dev links |
+| `progress` | `/progress` | Progress report and weekly reflection |
+| `review-session` | `/words/review` | SRS review session |
+| `words` | `/words` | Vocabulary home and orbit |
+| `labs/` | `/dev/*`, `*-bisect` | **Not product** — see [`labs/README.md`](labs/README.md) |
 
 Routes are canonical in `lib/routes.ts`. Dev page metadata lives in
-`lib/dev-pages.ts`.
+`lib/platform/dev-pages.ts`.
 
 ## Rules
 

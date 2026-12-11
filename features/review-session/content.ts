@@ -6,7 +6,7 @@
  * - docs/specs/service/review-log.md
  */
 
-import type { ParadigmCellLabel } from "@/lib/paradigm-cells";
+import type { ParadigmCellLabel } from "@/lib/forms/paradigm-cells";
 
 export const copy = {
   title: "Review",

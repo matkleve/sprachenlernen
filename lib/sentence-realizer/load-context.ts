@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { loadLemmaTable } from "@/lib/lemma-table";
+import { loadLemmaTable } from "@/lib/lexicon/lemma-table";
 import {
   buildInverseFormIndex,
   buildLemmaGenderMap,

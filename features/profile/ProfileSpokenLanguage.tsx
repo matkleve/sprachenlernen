@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { LanguageListRow } from "@/components/ui/LanguageListRow";
 import { changeSpokenLanguageAction } from "@/features/profile/actions";
 import type { SpokenLanguageOutcome } from "@/lib/db/profiles";
-import { shippedSpokenLanguages, spokenLanguageLabel } from "@/lib/spoken-language";
+import { shippedSpokenLanguages, spokenLanguageLabel } from "@/lib/lexicon/spoken-language";
 import { useTranslations } from "next-intl";
 
 /**

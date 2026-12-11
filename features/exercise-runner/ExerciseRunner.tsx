@@ -14,12 +14,12 @@ import { ExerciseStepBody } from "@/features/exercise-runner/ExerciseStepBody";
 import { resolveExerciseStepLabel } from "@/features/exercise-runner/step-label";
 import { useExerciseRunner } from "@/features/exercise-runner/useExerciseRunner";
 import { useListeningDefer } from "@/features/method-menu/useListeningDefer";
-import type { ExerciseRecipe } from "@/lib/exercise-runner";
+import type { ExerciseRecipe } from "@/lib/exercise/runner";
 import {
   bodyZoneScrolls,
   exerciseStepContentProfile,
-} from "@/lib/exercise-runner/content-profile";
-import type { Section } from "@/lib/method-catalogue";
+} from "@/lib/exercise/runner/content-profile";
+import type { Section } from "@/lib/methods/method-catalogue";
 import { cn } from "@/lib/utils";
 
 type ExerciseRunnerProps = {

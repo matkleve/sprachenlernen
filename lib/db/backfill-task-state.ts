@@ -1,7 +1,7 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-import { DEFAULT_CONFIG, rebuild, type Grade } from "@/lib/scheduler";
-import { taskStatePayloadFromTask, wordIdFromTaskId } from "@/lib/task-from-state";
+import { DEFAULT_CONFIG, rebuild, type Grade } from "@/lib/review/scheduler";
+import { taskStatePayloadFromTask, wordIdFromTaskId } from "@/lib/review/task-from-state";
 
 const GRADES = new Set<Grade>(["again", "hard", "good", "easy"]);
 

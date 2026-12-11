@@ -3,9 +3,9 @@
 import Image from "next/image";
 import { cva, type VariantProps } from "class-variance-authority";
 
-import type { Skill } from "@/lib/method-catalogue";
-import type { SkillTier, SkillTierMark } from "@/lib/skill-tier";
-import { formatTierOverflowLabel } from "@/lib/skill-tier";
+import type { Skill } from "@/lib/methods/method-catalogue";
+import type { SkillTier, SkillTierMark } from "@/lib/progress/skill-tier";
+import { formatTierOverflowLabel } from "@/lib/progress/skill-tier";
 import { cn } from "@/lib/utils";
 
 import { useMethodMenuCopy } from "./use-method-menu-copy";

@@ -1,5 +1,5 @@
-import type { SessionFindings } from "@/lib/exercise-runner";
-import type { ExerciseStep, StepAnswer, StepCheckState } from "@/lib/exercise-runner/types";
+import type { SessionFindings } from "@/lib/exercise/runner";
+import type { ExerciseStep, StepAnswer, StepCheckState } from "@/lib/exercise/runner/types";
 
 export type StepRenderProps = {
   step: ExerciseStep;

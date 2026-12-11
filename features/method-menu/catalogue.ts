@@ -17,7 +17,7 @@ import {
   loadPresets,
   type Catalogue,
   type Preset,
-} from "@/lib/method-catalogue";
+} from "@/lib/methods/method-catalogue";
 
 export type LoadedMenu = {
   catalogue?: Catalogue;

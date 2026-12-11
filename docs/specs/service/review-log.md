@@ -13,7 +13,7 @@ ADR-0007). **Sensitive** (`AGENTS.md`).
 
 - **In:** the `public.review_log` payload columns (migration appended after
   T-B8's ownership migration), `lib/db/review-log.ts` (`appendReview`,
-  `listReviewsForTaskIds`, `toSchedulerReview`), `lib/installation-id.ts`
+  `listReviewsForTaskIds`, `toSchedulerReview`), `lib/platform/installation-id.ts`
   (browser-local installation UUID), `features/review-session/actions.ts`, and
   wiring `ReviewSession` in `features/review-session/` so each graded card
   appends one row. **Read paths for scheduling surfaces move to
@@ -65,7 +65,7 @@ Builds on T-B8's `review_log` table. New columns (migration
 scheduler `Review.at` as epoch ms on read. FSRS ignores `latency_ms`; UC-024
 export needs it later.
 
-**Installation id** (`lib/installation-id.ts`): random UUID in `localStorage`,
+**Installation id** (`lib/platform/installation-id.ts`): random UUID in `localStorage`,
 key `sl-installation-id`, generated once per browser profile — not a device
 fingerprint (ADR-0005).
 
@@ -104,5 +104,5 @@ fingerprint (ADR-0005).
 ## Check
 
 `npm test -- review-log installation-id` — `lib/db/review-log.test.ts` and
-`lib/installation-id.test.ts` (offline adapter). `npm test -- access-control`
+`lib/platform/installation-id.test.ts` (offline adapter). `npm test -- access-control`
 proves RLS with payload columns when Supabase secrets are present.

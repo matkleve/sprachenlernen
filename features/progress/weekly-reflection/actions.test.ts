@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { REFLECTION_SEEN_COOKIE, reflectionSeenValue } from "@/lib/reflection-seen";
+import { REFLECTION_SEEN_COOKIE, reflectionSeenValue } from "@/lib/progress/reflection-seen";
 
 const set = vi.fn();
 const cookiesMock = vi.fn(async () => ({ set }));

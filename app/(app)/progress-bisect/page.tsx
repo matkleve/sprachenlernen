@@ -3,8 +3,8 @@ import { redirect } from "next/navigation";
 
 import { ErrorCallout } from "@/components/ui/ErrorCallout";
 import { ShellPageContent } from "@/features/app-shell/ShellPageContent";
-import { BisectBanner } from "@/features/safari-bisect/BisectBanner";
-import { ProgressBisect } from "@/features/safari-bisect/ProgressBisect";
+import { BisectBanner } from "@/features/labs/safari-bisect/BisectBanner";
+import { ProgressBisect } from "@/features/labs/safari-bisect/ProgressBisect";
 import { readProgress } from "@/features/progress/reading";
 import { readWeeklyReflection } from "@/features/progress/weekly-reflection/reading";
 import { routes } from "@/lib/routes";
@@ -12,7 +12,7 @@ import {
   PROGRESS_BISECT_MAX_LEVEL,
   parseBisectLevel,
   progressBisectLevelLabels,
-} from "@/lib/safari-bisect";
+} from "@/lib/labs/safari-bisect";
 import { toUserFacing } from "@/lib/errors";
 
 export const metadata: Metadata = {

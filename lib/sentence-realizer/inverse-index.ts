@@ -1,4 +1,4 @@
-import type { LemmaTable } from "@/lib/lemma-table";
+import type { LemmaTable } from "@/lib/lexicon/lemma-table";
 
 /**
  * Build lemma|pos|cell → preferred surface form from a shipped lemma table.

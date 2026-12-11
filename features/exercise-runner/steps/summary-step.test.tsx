@@ -9,8 +9,8 @@ import { screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { SummaryStep } from "@/features/exercise-runner/steps/SummaryStep";
-import { NO_SESSION_FINDINGS, type SessionFindings } from "@/lib/exercise-runner";
-import type { ExerciseStep } from "@/lib/exercise-runner/types";
+import { NO_SESSION_FINDINGS, type SessionFindings } from "@/lib/exercise/runner";
+import type { ExerciseStep } from "@/lib/exercise/runner/types";
 
 const step: ExerciseStep = { id: "d1", type: "decide", component: "summary", config: {} };
 

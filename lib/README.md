@@ -1,50 +1,45 @@
 # lib/
 
-Framework-free helpers. No React components, no fetch in top-level modules.
-Given the same input, returns the same output.
+Framework-free helpers, grouped **by domain**. Given the same input, a module
+here returns the same output. No React components; database access only in
+`db/`.
 
-Most files still live at the root of `lib/` for historical reasons. When adding
-code, prefer the subfolder that matches the domain. A future pass may move
-root files into these groups without changing behaviour.
+Only three files live at the root, because everything imports them:
+`utils.ts` (`cn()`), `routes.ts` (every path in the app), `errors.ts` (the
+error catalogue). **Do not add a fourth** — pick a domain folder.
 
-## Subfolders (preferred home for new code)
+## Domains
 
-| Folder | Domain |
-| --- | --- |
-| `db/` | Supabase client, queries, row types |
-| `exercise-recipe/` | Per-method exercise step recipes |
-| `exercise-runner/` | Runner state machine and step types |
-| `exercise-step-components/` | Step component registry |
-| `i18n/` | Locale helpers and message loading |
-| `sentence-check/` | Sentence validation |
-| `sentence-realizer/` | Lemma-table sentence generation |
-| `simulation/` | Synthetic learners (see `docs/SIMULATION.md`) |
-
-## Root files — domain map
-
-Use this when grepping. Prefix is the first segment before `-` in the filename.
-
-| Prefix / area | Examples | Notes |
+| Folder | Owns | Start with |
 | --- | --- | --- |
-| **method-** | `method-catalogue.ts`, `method-session.ts`, `method-menu-filter.ts` | Catalogue, session contract, menu filters |
-| **exercise-** | `exercise-recipe.ts`, `exercise-step-audio.ts` | Runner wiring (recipes in subfolder) |
-| **content-** | `content-sources.ts`, `content-gap.ts`, `content-ingestion.ts` | Texts, sources, coverage |
-| **adaptation-** / **learner-adaptation** | `adaptation-preview.ts`, `learner-adaptation.ts` | LLM adaptation pipeline |
-| **review-** / **scheduler** | `scheduler.ts`, `review-horizon.ts`, `review-session-*` | FSRS and review session |
-| **vocabulary-** / **lexicon** / **lemma** | `lexicon.ts`, `vocabulary-orbit.ts`, `lemma-table.ts` | Pools, orbit, lemma tables |
-| **level-** / **skill-** | `level-model.ts`, `skill-tier.ts` | CEFR standing and badges |
-| **progression-** / **wood-** / **material-** | `progression-stage.ts`, `wood-grain.ts`, `material-recipes.ts` | Progression materials |
-| **form-** / **paradigm-** | `form-recall-pool.ts`, `paradigm-cells.ts` | Form drills |
-| **routes** / **shell-** / **site-** | `routes.ts`, `shell-page-layout.ts`, `site-metadata.ts` | Routing and shell |
-| **auth** / **supabase** / **safe-redirect** | `auth-error-code.ts`, `supabase-auth-cookie.ts` | Auth helpers |
-| **i18n** (root files) | `localize-method-entry.ts`, `localize-card-description.ts` | Card copy resolution |
-| **dev-pages** / **safari-bisect** | `dev-pages.ts`, `safari-bisect.ts` | Dev/QA tooling |
+| `review/` | FSRS scheduler, session building and sampling, requeue, review horizon | `scheduler.ts`, `session-builder.ts` |
+| `lexicon/` | Language profiles, lemma tables, frequency blocks, starter deck, glosses, card description text | `lexicon.ts`, `lemma-table.ts`, `starter-deck.ts` |
+| `forms/` | Form-recall pools, paradigm cells, form mastery groups | `form-recall-pool.ts`, `paradigm-cells.ts` |
+| `methods/` | Method catalogue, menu filter, session contract and budget, material setup, daily three | `method-catalogue.ts`, `method-session.ts` |
+| `exercise/` | Exercise runner: `recipe/` (per-method step recipes), `runner/` (state machine), `step-components/` (registry) | `exercise-recipe.ts`, `runner/runner-state.ts` |
+| `content/` | Sources, ingestion (Wikinews, partner feeds), adaptation pipeline, coverage, material units, readable text | `content-sources.ts`, `coverage.ts`, `material-unit.ts` |
+| `progress/` | Level model, skill tiers, vocabulary snapshot and orbit, weekly reflection | `level-model.ts`, `skill-tier.ts` |
+| `learner/` | Lernwelt (learner world) profile | `learner-world.ts` |
+| `db/` | Supabase client, auth, queries, row types, RLS tests | `client.ts`, `auth.ts`, `review-log.ts` |
+| `auth/` | Auth helpers that do not touch the client (error codes, cookie names) | — |
+| `i18n/` | Locale helpers and message loading | — |
+| `platform/` | App plumbing: version, shell layout registry, site metadata, security headers, error telemetry, dev-page registry | `shell-page-layout.ts`, `app-version.ts` |
+| `brand/` | Brand mark geometry | — |
+| `sentence-check/` | Sentence validation rules | `check.ts` |
+| `sentence-realizer/` | Lemma-table sentence generation | — |
+| `simulation/` | Synthetic learners — [`docs/SIMULATION.md`](../docs/SIMULATION.md) | — |
+| `labs/` | **Experiments only** — procedural wood, material recipes, progression stages. Exempt from `check:tokens`. See [`features/labs/README.md`](../features/labs/README.md) | — |
 
-## Exceptions
+Tests sit next to the module they test (`x.ts` + `x.test.ts`).
 
-Some `lib/` modules import React or touch the database client — usually
-`lib/db/*`, canvas helpers (`wood-grain.ts`), or theme hooks used only from dev
-pages. Do not add new React imports at the `lib/` root; put UI in `features/`.
+## Rules
 
-**Dependency rule:** `lib/` never imports from `features/` or `app/`. See
-[`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md).
+- `lib/` never imports from `features/`, `components/` or `app/` —
+  [`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md).
+- **Nothing outside `lib/labs/` and `features/labs/` imports from `lib/labs/`.**
+- Import with the alias and the full path: `@/lib/review/scheduler`. No barrel
+  files at domain level — a barrel hides which module a caller really depends on.
+- A module that needs the filesystem reads from `process.cwd()` (repo root), not
+  from a path relative to itself, so moving it does not break it.
+- Unsure which domain? Use the one whose spec the module implements (the
+  `Contract:` line in its header comment), and say so in the PR.

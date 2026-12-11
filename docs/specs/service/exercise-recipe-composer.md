@@ -48,7 +48,7 @@ type SessionContext = {
   durationSec?: number;
   budgetMinutes?: number; // variantMinutes — exact catalogue package from detail chips
   variantId?: "short" | "standard" | "long"; // legacy mapping where package maps to material unit
-  context: Context; // lib/learning-context.ts
+  context: Context; // lib/methods/learning-context.ts
   supportRung?: string;
   heldLemmas?: string[];
   weakAudioRecall?: string[];

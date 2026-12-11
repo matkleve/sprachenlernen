@@ -3,7 +3,7 @@
 import { BrandMarkAnimated } from "@/components/brand/BrandMarkAnimated";
 import { ActionLink } from "@/components/ui/ActionLink";
 import { iconGhostButtonClass } from "@/components/ui/Button";
-import { site } from "@/lib/site-metadata";
+import { site } from "@/lib/platform/site-metadata";
 import { cn } from "@/lib/utils";
 
 type BrandLinkProps = {

@@ -18,7 +18,7 @@ only; suspend **and** retire; schedule line **with grade context**.
 ## Scope
 
 - **In:** `OrbitDetailCard`, `VocabularyOrbitField`, `OrbitListPopover`,
-  `lib/schedule-reason.ts`, `lib/db/task-lifecycle.ts`,
+  `lib/review/schedule-reason.ts`, `lib/db/task-lifecycle.ts`,
   `features/words/actions.ts`; meaning-recall tasks only (same filter as the
   Words atlas).
 - **Out:** review-session entry; **content trace block** (T-W8b —

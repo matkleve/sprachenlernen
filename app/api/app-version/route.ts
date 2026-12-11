@@ -1,5 +1,5 @@
-import { APP_BUILT_AT } from "@/lib/app-build";
-import { formatPrideVersion, APP_PRIDE_VERSION } from "@/lib/pride-version";
+import { APP_BUILT_AT } from "@/lib/platform/app-build";
+import { formatPrideVersion, APP_PRIDE_VERSION } from "@/lib/platform/pride-version";
 
 /** Contract: docs/specs/feature/app-update.md */
 export const dynamic = "force-dynamic";

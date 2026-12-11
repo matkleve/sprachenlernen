@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-import { ProgressionExplorer } from "@/features/progression-explorer/ProgressionExplorer";
-import { page } from "@/features/progression-explorer/content";
+import { ProgressionExplorer } from "@/features/labs/progression-explorer/ProgressionExplorer";
+import { page } from "@/features/labs/progression-explorer/content";
 
 export const metadata: Metadata = {
   title: "Progression explorer",

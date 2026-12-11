@@ -8,7 +8,7 @@ import {
   languageNotSignedIn,
   logHandledErrorFromRequest,
 } from "@/lib/errors";
-import { availableLanguages, isLanguageAvailable } from "@/lib/starter-deck";
+import { availableLanguages, isLanguageAvailable } from "@/lib/lexicon/starter-deck";
 
 /**
  * Learning-language adapter. Contract:
@@ -20,7 +20,7 @@ import { availableLanguages, isLanguageAvailable } from "@/lib/starter-deck";
  * schedules (UC-025, corrected 2026-08-12 — languages never share a session,
  * so there is no longer a reason for those two to differ).
  *
- * ⚠ Nothing here may be imported by `lib/session-builder.ts` — that module
+ * ⚠ Nothing here may be imported by `lib/review/session-builder.ts` — that module
  * stays a pure function over whatever pool it is handed. Language selection
  * happens in the caller (`lib/db/learner-pools.ts`), never inside the builder
  * itself. A test asserts the absence, because a missing import is not

@@ -12,7 +12,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
 import { SentenceCheckStep } from "@/features/exercise-runner/steps/SentenceCheckStep";
-import { EMPTY_STEP_ANSWER, type StepAnswer } from "@/lib/exercise-runner/types";
+import { EMPTY_STEP_ANSWER, type StepAnswer } from "@/lib/exercise/runner/types";
 import type { SentenceCheckResult } from "@/lib/sentence-check";
 
 /** Token spans for a space-separated sentence — what the real checker returns. */

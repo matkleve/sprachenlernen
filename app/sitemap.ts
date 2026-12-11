@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { absoluteUrl, indexablePublicRoutes } from "@/lib/site-metadata";
+import { absoluteUrl, indexablePublicRoutes } from "@/lib/platform/site-metadata";
 
 /**
  * Indexable public URLs only — no auth or app routes.

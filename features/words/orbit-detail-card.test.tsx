@@ -4,9 +4,9 @@ import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { OrbitDetailCard } from "@/features/words/OrbitDetailCard";
-import type { ContentTraceIndex } from "@/lib/content-traceability";
+import type { ContentTraceIndex } from "@/lib/content/content-traceability";
 import { routes } from "@/lib/routes";
-import type { OrbitAggregateSegment, OrbitWordSegment } from "@/lib/vocabulary-orbit";
+import type { OrbitAggregateSegment, OrbitWordSegment } from "@/lib/progress/vocabulary-orbit";
 
 const now = Date.UTC(2026, 7, 12);
 const DAY = 86_400_000;

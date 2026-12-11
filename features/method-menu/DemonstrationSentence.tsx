@@ -5,8 +5,8 @@ import { useTranslations } from "next-intl";
 
 import { GradeButton } from "@/components/ui/GradeButton";
 import { PressableCard } from "@/components/ui/PressableCard";
-import type { DemonstrationSentencePick } from "@/lib/demonstration-sentence";
-import type { Grade } from "@/lib/scheduler";
+import type { DemonstrationSentencePick } from "@/lib/lexicon/demonstration-sentence";
+import type { Grade } from "@/lib/review/scheduler";
 import { cn } from "@/lib/utils";
 
 const DEMONSTRATION_GRADES = ["hard", "good", "easy"] as const satisfies readonly Grade[];

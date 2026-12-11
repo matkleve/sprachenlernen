@@ -17,7 +17,7 @@ Study/20 S1; distinct from [`demonstration-sentence.md`](demonstration-sentence.
 
 - **In:** `exampleSentenceKey` on pool cards (optional); sentence bank in
   `data/example-sentences/{lang}.json` or curated rows in `app_texts`; picker
-  in `lib/card-example-sentence.ts`; display on
+  in `lib/lexicon/card-example-sentence.ts`; display on
   [`review-session.md`](review-session.md) below the lemma (front, before flip).
 - **Out:** scheduling from sentence difficulty; FSRS on sentences; generating
   sentences at runtime; example sentences on form-recall cards in v1.

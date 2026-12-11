@@ -101,7 +101,7 @@ primitives — never raw app-scale fields for the main task.
 5. **i18n** — recipe carries `itemKeys` / `introKey`; no English in recipe JSON.
 6. **Footer** — no extra `surface` panel; `border-t border-line` on `canvas` only.
 7. **Anchored footer** — chrome bottom stays fixed; only scroll profile scrolls.
-8. **Content profiles** — enforced in `lib/exercise-runner/content-profile.ts`.
+8. **Content profiles** — enforced in `lib/exercise/runner/content-profile.ts`.
 
 ## Future step components
 

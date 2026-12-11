@@ -10,7 +10,7 @@ Layer diagram: [`../specs/feature/page-layout.layers.md`](../specs/feature/page-
 
 1. **Four layout modes** — `scrollable-destination`, `scrollable-drill-in`,
    `one-screen-runner`, `one-screen-exercise`. One mode per route; registry in
-   `lib/shell-page-layout.ts`.
+   `lib/platform/shell-page-layout.ts`.
 2. **Fixed overlay chrome on mobile** — floating pill + scrims stay; flex-only
    shell rejected (see spec § Industry patterns).
 3. **Shell owns vertical reserves** — `<main>` `pt`/`pb` float tokens; features
@@ -31,8 +31,8 @@ Layer diagram: [`../specs/feature/page-layout.layers.md`](../specs/feature/page-
 | File | Role |
 | --- | --- |
 | `docs/specs/feature/page-layout.md` | Normative contract |
-| `lib/shell-page-layout.ts` | Route → mode registry |
-| `lib/shell-page-layout.test.ts` | Registry tests |
+| `lib/platform/shell-page-layout.ts` | Route → mode registry |
+| `lib/platform/shell-page-layout.test.ts` | Registry tests |
 | `features/app-shell/ShellPageContent.tsx` | Feature page wrapper (`pt-page-top`, runner height) |
 | `features/app-shell/FooterScrim.tsx` | Footer tap shield |
 | `features/app-shell/useVisualViewportBottomInset.ts` | Dynamic bottom inset |

@@ -4,7 +4,7 @@ import {
   isReportCategory,
   normalizeReportNote,
   type ReportCardInput,
-} from "@/lib/card-report";
+} from "@/lib/review/card-report";
 import { getAccount } from "@/lib/db/auth";
 import { createServerSupabaseClient } from "@/lib/db/client";
 import { getSpokenLanguage } from "@/lib/db/profiles";

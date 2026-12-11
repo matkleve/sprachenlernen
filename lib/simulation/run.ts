@@ -16,7 +16,7 @@ import {
   retrievability,
   type Config,
   type Task,
-} from "@/lib/scheduler";
+} from "@/lib/review/scheduler";
 import { afterStudy, attemptRecall, recallChance, reportGrade, type TrueMemory } from "@/lib/simulation/learner";
 import type { Persona } from "@/lib/simulation/personas";
 import { rngFrom } from "@/lib/simulation/rng";

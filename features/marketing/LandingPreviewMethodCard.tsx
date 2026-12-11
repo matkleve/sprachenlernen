@@ -2,7 +2,7 @@
 
 import { Chip } from "@/components/ui/Chip";
 import { PressableCard } from "@/components/ui/PressableCard";
-import type { MethodEntry } from "@/lib/method-catalogue";
+import type { MethodEntry } from "@/lib/methods/method-catalogue";
 
 import { MethodBadgeRow } from "@/features/method-menu/MethodBadge";
 import { MethodCardHeader } from "@/features/method-menu/MethodCardHeader";

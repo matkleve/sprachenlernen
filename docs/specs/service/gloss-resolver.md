@@ -14,7 +14,7 @@ Parent: [`spoken-language.md`](spoken-language.md).
 
 ## Scope
 
-- **In:** `lib/gloss-resolver.ts` — `resolveDescription(key, spokenLanguage)`;
+- **In:** `lib/lexicon/gloss-resolver.ts` — `resolveDescription(key, spokenLanguage)`;
   batch `resolveDescriptions(keys, spokenLanguage)` for session build; load
   snapshot maps from `data/i18n/descriptions/<locale>.json`; fallback chain
   (requested locale → `source_lang` from EN snapshot → empty).

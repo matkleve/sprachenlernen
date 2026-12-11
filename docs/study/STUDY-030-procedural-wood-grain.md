@@ -40,8 +40,8 @@ hero shots. Match the board column — not a forestry textbook.
 | Lighting | radial gradient | Bench depth, oiled sheen |
 
 **CSS path:** `repeating-linear-gradient(180deg, …)` stacks in
-`app/progression-skins.css` and the archived line-stack in git history.
-**Canvas path:** `/dev/wood-textures` uses `lib/wood-grain-ridges.ts` —
+`features/labs/styles/progression-skins.css` and the archived line-stack in git history.
+**Canvas path:** `/dev/wood-textures` uses `lib/labs/wood-grain-ridges.ts` —
 `ridgeCount` sets how many horizontal ridges fit the height; `warpAmount` /
 `warpFrequency` add **irregularity within each scale**, not botanic ring
 physics. Both paths honour the same invariant below.
@@ -66,8 +66,8 @@ the grain. Per-corner SVG or `border-image` desynchronises at curves — see
 
 **[D]** If `warpAmount × warpFrequency` is too high for the rendered width,
 ridges fold into tight zigzags instead of continuous left-to-right curves.
-`stableWarpAmount()` in `lib/wood-grain-ridges.ts` caps this; regression-tested
-in `lib/wood-grain-ridges.test.ts`. Pixel screenshots alone missed it twice —
+`stableWarpAmount()` in `lib/labs/wood-grain-ridges.ts` caps this; regression-tested
+in `lib/labs/wood-grain-ridges.test.ts`. Pixel screenshots alone missed it twice —
 test the field function, not only the PNG.
 
 ### Why ChatGPT textures look effortless

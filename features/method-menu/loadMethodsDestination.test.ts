@@ -11,7 +11,7 @@ vi.mock("./catalogue", () => ({
   loadMethodCatalogue: vi.fn(() => ({ catalogue: [], presets: [], errors: [] })),
 }));
 vi.mock("./readStanding", () => ({ readStanding: vi.fn() }));
-vi.mock("@/lib/demonstration-sentence", () => ({
+vi.mock("@/lib/lexicon/demonstration-sentence", () => ({
   readDemonstrationSentence: vi.fn(async () => ({ status: "omit" })),
 }));
 

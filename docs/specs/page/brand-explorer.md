@@ -68,4 +68,4 @@ Loading, error and empty do not apply — directions are static data.
 
 ## Check
 
-`npm test -- features/brand-explorer`
+`npm test -- features/labs/brand-explorer`

@@ -1,4 +1,4 @@
-/** Shared with lib/description-keys.ts — keep in sync for export scripts. */
+/** Shared with lib/lexicon/description-keys.ts — keep in sync for export scripts. */
 
 export function cardDescriptionKey(wordId, taskType, face) {
   return `card.${wordId}.${taskType}.${face}`;

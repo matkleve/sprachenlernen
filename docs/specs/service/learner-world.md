@@ -13,7 +13,7 @@ W9, UC-005).
 ## Scope
 
 - **In:** `worldId` enum; read/write per `(user_id, language_code)`;
-  `lib/learner-world.ts`; `worldMatch` factor for
+  `lib/learner/learner-world.ts`; `worldMatch` factor for
   [`session-sampling.md`](session-sampling.md); `activeWorld` passed to Words
   and method runners; lemma `worlds[]` tags on pool rows (read-only v1).
 - **Out:** multi-select worlds; per-world retention dial; changing

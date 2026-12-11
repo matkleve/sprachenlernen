@@ -2,8 +2,8 @@ import type { Account } from "@/lib/db/auth";
 import type { CardContentFlagRow } from "@/lib/db/card-content-flags";
 import type { LearnerLanguage } from "@/lib/db/learning-languages";
 import type { ReviewLogRow } from "@/lib/db/review-log";
-import type { TaskStateRow } from "@/lib/task-from-state";
-import type { Source } from "@/lib/coverage";
+import type { TaskStateRow } from "@/lib/review/task-from-state";
+import type { Source } from "@/lib/content/coverage";
 
 import type { ExportScope } from "./content";
 

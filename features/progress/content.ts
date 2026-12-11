@@ -1,6 +1,6 @@
 // Legacy English copy — use next-intl messages instead. Kept for reference during migration.
 
-import { DOSE_BAND_SOURCE } from "@/lib/dose-band";
+import { DOSE_BAND_SOURCE } from "@/lib/methods/dose-band";
 
 /**
  * Copy for the progress destination. Contract: docs/specs/page/progress.md
@@ -11,7 +11,7 @@ import { DOSE_BAND_SOURCE } from "@/lib/dose-band";
  * status page follows for quality tiers.
  */
 
-import type { Skill, SignalId, SkillStatus } from "@/lib/level-model";
+import type { Skill, SignalId, SkillStatus } from "@/lib/progress/level-model";
 
 export const copy = {
   title: "Where you stand",

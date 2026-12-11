@@ -1,4 +1,4 @@
-import type { SessionContract } from "@/lib/method-session-contract";
+import type { SessionContract } from "@/lib/methods/method-session-contract";
 
 type ContractTranslator = (
   key: string,

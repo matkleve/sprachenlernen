@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { TextLink } from "@/components/ui/TextLink";
-import { shippedLogoDirection } from "@/lib/brand-mark";
+import { shippedLogoDirection } from "@/lib/brand/brand-mark";
 import { cn } from "@/lib/utils";
 
 const lockup = cva("inline-flex items-center no-underline hover:opacity-90", {

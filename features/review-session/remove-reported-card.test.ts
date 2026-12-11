@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { removeReportedCardFromQueue } from "@/features/review-session/remove-reported-card";
-import type { SessionCard } from "@/lib/session-builder";
+import type { SessionCard } from "@/lib/review/session-builder";
 
 function card(wordId: string, front: string, position: number, total: number): SessionCard {
   return {

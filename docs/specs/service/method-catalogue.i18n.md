@@ -15,7 +15,7 @@ Parent: [`method-catalogue.md`](method-catalogue.md) (schema and validation).
 
 ## Scope
 
-- **In:** resolver in `lib/localize-method-entry.ts`; client hook
+- **In:** resolver in `lib/methods/localize-method-entry.ts`; client hook
   `useLocalizedMethod`; server helper `localizeMethodForLocale`; wiring on
   `MethodCard`, `MethodDetail`, `LandingPreviewMethodCard`, `/practice` runner
   title, and drill-in shell titles (`methodTitlesById`); German translations for

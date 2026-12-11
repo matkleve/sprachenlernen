@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 import { loadMethodCatalogue } from "./catalogue";
 import { findMethod } from "./MethodDetail";
 import { MethodMaterialSetup } from "./MethodMaterialSetup";
-import type { MaterialSetupContext } from "@/lib/method-material-setup";
+import type { MaterialSetupContext } from "@/lib/methods/method-material-setup";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn() }),

@@ -36,7 +36,7 @@ Table `content_sources` — one row per saved learner item. Maps to
 Session-only sources use cookie `sl-ephemeral-source` (max body 3500 chars).
 
 **Saved rows are capped at 100 000 characters** for `body` and `transcript`
-(`LEARNER_SOURCE_MAX_BODY_CHARS`, `lib/learner-text-limits.ts`) — roughly a
+(`LEARNER_SOURCE_MAX_BODY_CHARS`, `lib/content/learner-text-limits.ts`) — roughly a
 long article or a book chapter. Enforced in the adapter, so the learner gets a
 message they can act on, *and* as a check constraint on the column
 (`20260820120000_content_sources_body_limit.sql`), so a future adapter that

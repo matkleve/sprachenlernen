@@ -17,13 +17,13 @@ import {
   newTask,
   type Grade,
   type Review,
-} from "@/lib/scheduler";
+} from "@/lib/review/scheduler";
 import {
   taskFromStateRow,
   taskStatePayloadFromTask,
   wordIdFromTaskId,
-} from "@/lib/task-from-state";
-import { isUuid } from "@/lib/uuid";
+} from "@/lib/review/task-from-state";
+import { isUuid } from "@/lib/platform/uuid";
 
 /**
  * Review log adapter. Contract: docs/specs/service/review-log.md

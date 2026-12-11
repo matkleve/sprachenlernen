@@ -36,7 +36,7 @@ mixes: [`exercise-recipe-composer.methods.md`](exercise-recipe-composer.methods.
    branch per component.
 6. **Build status:** `shipped` | `planned` | `card-engine` (different route).
 
-Implementation target: `lib/exercise-step-components/` registry +
+Implementation target: `lib/exercise/step-components/` registry +
 `features/exercise-runner/steps/<Component>.tsx`.
 
 ### Why one descriptor

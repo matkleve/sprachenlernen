@@ -1,6 +1,6 @@
 "use client";
 
-import { APP_VERSION_LABEL } from "@/lib/pride-version";
+import { APP_VERSION_LABEL } from "@/lib/platform/pride-version";
 import { useAppUpdateAvailable } from "./useAppUpdateAvailable";
 
 /**

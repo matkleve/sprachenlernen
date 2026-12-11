@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 
-import type { RunSegment, RunSegmentStatus } from "@/lib/review-session-run-status";
+import type { RunSegment, RunSegmentStatus } from "@/lib/review/review-session-run-status";
 import { layoutShiftMotion } from "@/components/ui/interaction-kernel";
 import { cn } from "@/lib/utils";
 

@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 
 import { Button } from "@/components/ui/Button";
 import { Table, Td, Th } from "@/components/ui/Table";
-import type { AtlasPoint } from "@/lib/vocabulary-snapshot";
+import type { AtlasPoint } from "@/lib/progress/vocabulary-snapshot";
 
 type OrbitListPopoverProps = {
   open: boolean;

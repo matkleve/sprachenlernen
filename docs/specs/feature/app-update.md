@@ -24,7 +24,7 @@ Parent: [`mobile-nav-v2.md`](mobile-nav-v2.md) (version label slot). Versioning:
   build-id / git SHA (Pride version only).
 
 **Reuse:** `Button` (`ghost`, `sm`), `APP_PRIDE_VERSION` / `formatPrideVersion`
-from `lib/pride-version.ts`, `AppUpdateProvider` (one shared check for footer +
+from `lib/platform/pride-version.ts`, `AppUpdateProvider` (one shared check for footer +
 profile), `AppUpdateChip` and `AppVersionLabel` slots in `FloatingShellChrome`.
 
 ## Behavior

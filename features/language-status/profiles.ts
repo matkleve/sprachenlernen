@@ -11,7 +11,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
-import { loadProfile, type LanguageProfile } from "@/lib/lexicon";
+import { loadProfile, type LanguageProfile } from "@/lib/lexicon/lexicon";
 
 export type InvalidProfile = { file: string; errors: string[] };
 
