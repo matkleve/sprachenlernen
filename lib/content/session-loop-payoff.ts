@@ -50,22 +50,33 @@ export function computeSessionLoopPayoff(
       tasksByTaskId[card.taskId] ?? newTask(card.taskId, card.wordId),
     ]),
   );
-  const heldBeforeTask = new Map<string, boolean>();
   const newlyHeldLemmas = new Set<string>();
+  const gradedTaskIds = new Set<string>();
 
+  // `tasksByTaskId` is read after the session, while its answers are still
+  // being saved — so a task may already include them, or not yet. Apply only
+  // the answers the task has not seen, then ask one question: held now, and
+  // not held when the session began? Comparing held before and after each
+  // answer instead is wrong for a task that already includes it.
   const sortedGrades = [...sessionGrades].sort((a, b) => a.reviewedAtMs - b.reviewedAtMs);
   for (const review of sortedGrades) {
     if (!isMeaningRecallTaskId(review.taskId)) continue;
-    const card = meaningCards.find((entry) => entry.taskId === review.taskId);
-    if (!card) continue;
+    const task = tasks.get(review.taskId);
+    if (!task) continue;
+    gradedTaskIds.add(review.taskId);
 
-    const task = tasks.get(review.taskId)!;
-    const wasHeld = heldBeforeTask.get(review.taskId) ?? isTaskHeld(task);
+    const alreadySaved =
+      task.lastReviewAt !== undefined && review.reviewedAtMs <= task.lastReviewAt;
+    if (alreadySaved) continue;
     const result = applyReview(task, review.grade, review.reviewedAtMs);
-    tasks.set(review.taskId, result.task);
-    const nowHeld = isTaskHeld(result.task);
-    heldBeforeTask.set(review.taskId, nowHeld);
-    if (!wasHeld && nowHeld) newlyHeldLemmas.add(card.lemma);
+    if (!result.illegal) tasks.set(review.taskId, result.task);
+  }
+
+  for (const card of meaningCards) {
+    if (!gradedTaskIds.has(card.taskId)) continue;
+    if (heldLemmasAtStart.has(card.lemma)) continue;
+    const task = tasks.get(card.taskId);
+    if (task && isTaskHeld(task)) newlyHeldLemmas.add(card.lemma);
   }
 
   if (newlyHeldLemmas.size === 0) return { kind: "none" };

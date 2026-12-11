@@ -11,7 +11,12 @@ import {
   loadProfile,
   parseFrequencyList,
 } from "@/lib/lexicon/lexicon";
-import { newTask } from "@/lib/review/scheduler";
+import { applyReview, newTask, type Grade, type Task } from "@/lib/review/scheduler";
+import { isTaskHeld } from "@/lib/progress/vocabulary-snapshot";
+import {
+  taskFromStateRow,
+  taskStatePayloadFromTask,
+} from "@/lib/review/task-from-state";
 import type { StarterCard } from "@/lib/lexicon/starter-deck";
 
 const RAW_TABLE: Record<string, unknown> = {
@@ -124,5 +129,75 @@ describe("computeSessionLoopPayoff", () => {
       payoff.sourceDeltas[0]?.beforePercent ?? 0,
     );
     expect(payoff.linkTarget).toBe("content");
+  });
+
+  describe("with tasks read from stored rows, as the server action has them", () => {
+    const DAY = 86_400_000;
+    const start = Date.parse("2026-11-01T09:00:00.000Z");
+    const taskId = "es:casa:meaning-recall";
+    const answers: { grade: Grade; at: number }[] = [
+      { grade: "again", at: start },
+      { grade: "good", at: start + 2 * DAY },
+      // The session's own answer — the one that makes the word held.
+      { grade: "good", at: start + 12 * DAY },
+    ];
+    const sessionGrades = [{ taskId, grade: answers[2]!.grade, reviewedAtMs: answers[2]!.at }];
+
+    /** The row as stored after the first `count` answers. */
+    function storedAfter(count: number): Task {
+      let task = newTask(taskId, "es:casa");
+      for (const answer of answers.slice(0, count)) {
+        task = applyReview(task, answer.grade, answer.at).task;
+      }
+      return taskFromStateRow({
+        taskId,
+        wordId: "es:casa",
+        ...taskStatePayloadFromTask(task, answers[count - 1]!.grade, undefined, count),
+      });
+    }
+
+    it("the fixture word is held only once the session's answer is in", () => {
+      expect(isTaskHeld(storedAfter(2))).toBe(false);
+      expect(isTaskHeld(storedAfter(3))).toBe(true);
+    });
+
+    it("reports the word when its answer has already been saved", () => {
+      const payoff = computeSessionLoopPayoff(
+        meaningCards,
+        { [taskId]: storedAfter(3) },
+        new Set(),
+        sessionGrades,
+        [fixtureSource],
+        lexicon,
+      );
+
+      expect(payoff).toMatchObject({ kind: "payoff", newlyHeldLemmas: ["casa"] });
+    });
+
+    it("reports the word when its answer has not reached the server yet", () => {
+      const payoff = computeSessionLoopPayoff(
+        meaningCards,
+        { [taskId]: storedAfter(2) },
+        new Set(),
+        sessionGrades,
+        [fixtureSource],
+        lexicon,
+      );
+
+      expect(payoff).toMatchObject({ kind: "payoff", newlyHeldLemmas: ["casa"] });
+    });
+
+    it("stays quiet about a word that was already held when the session began", () => {
+      const payoff = computeSessionLoopPayoff(
+        meaningCards,
+        { [taskId]: storedAfter(3) },
+        new Set(["casa"]),
+        sessionGrades,
+        [fixtureSource],
+        lexicon,
+      );
+
+      expect(payoff.kind).toBe("none");
+    });
   });
 });

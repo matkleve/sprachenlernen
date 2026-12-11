@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { isTaskHeld } from "@/lib/progress/vocabulary-snapshot";
+import { answerCount, isTaskHeld } from "@/lib/progress/vocabulary-snapshot";
 import { applyReview, GRADES, newTask, type Grade, type Task } from "@/lib/review/scheduler";
 import {
   taskFromStateRow,
@@ -40,7 +40,8 @@ describe("taskFromStateRow", () => {
   });
 
   it("agrees with the full history on held, except after a lone last success", () => {
-    const gaps = [1, 6, 25];
+    // 0.01: a repeat within the same sitting, the commonest shape of all.
+    const gaps = [0.01, 1, 6, 25];
     let compared = 0;
     let heldSeen = 0;
     let loneSuccess = 0;
@@ -85,5 +86,20 @@ describe("taskFromStateRow", () => {
     expect(heldSeen).toBeGreaterThan(100);
     // Rare next to the held readings it sits beside.
     expect(loneSuccess).toBeLessThan(heldSeen / 20);
+  });
+
+  it("counts answers applied on top of a stored row", () => {
+    let task = newTask("es:de:meaning-recall", "es:de");
+    task = applyReview(task, "good", START).task;
+    const stored = storeAndRead(task, "good", 1);
+    expect(answerCount(stored)).toBe(1);
+
+    // The stand-in is already in the stored figure; each applied answer adds one.
+    const once = applyReview(stored, "good", START + DAY).task;
+    expect(answerCount(once)).toBe(2);
+    expect(answerCount(applyReview(once, "good", START + 9 * DAY).task)).toBe(3);
+
+    expect(answerCount(task)).toBe(1);
+    expect(answerCount(newTask("es:que:meaning-recall", "es:que"))).toBe(0);
   });
 });

@@ -70,7 +70,7 @@ export function isTaskHeld(task: Task, config: Config = DEFAULT_CONFIG): boolean
     // at the held threshold, that differs from the full-history rule only
     // after one success that followed nothing but failures
     // (`task-from-state.test.ts` walks every sequence). Exact once the row
-    // stores a success count — see vocabulary-snapshot.md, Open questions.
+    // stores a success count — see the SPEC GAP in vocabulary-snapshot.md § Held.
     return answerCount(task) >= 2;
   }
 
