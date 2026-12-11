@@ -17,7 +17,7 @@ import { checkSessionViability } from "@/lib/exercise-recipe/viability";
 import type { ExerciseRecipe } from "@/lib/exercise-runner/types";
 import { resolveVariantMinutes } from "@/lib/method-session-budget";
 import { usesExerciseRunner, usesWordsReview } from "@/lib/method-session";
-import { countSentences } from "@/lib/read-session-material";
+import { countSentences } from "@/lib/material-unit";
 
 export type SessionFeedbackMode =
   | "self-mark"

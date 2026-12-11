@@ -49,6 +49,7 @@ function ReadableSentence({
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- nested word Buttons cannot share role=button
     <div
       role="group"
+      // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- same reason: the group is the keyboard target for the sentence gloss
       tabIndex={0}
       className={cn(
         "mb-3 block rounded-chip px-1 -mx-1 last:mb-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
