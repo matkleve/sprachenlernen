@@ -12,7 +12,7 @@ Normative rules stay in the parent; this file owns the math and UX research note
 For each candidate task `i`:
 
 ```
-wᵢ = uᵢ × bᵢ × nᵢ × fᵢ × worldMatchᵢ
+wᵢ = uᵢ × oᵢ × bᵢ × nᵢ × fᵢ × worldMatchᵢ
 ```
 
 All factors ≥ `ε` (default `1e-6`) so every schedulable card keeps non-zero
@@ -24,8 +24,23 @@ probability — **no hard exclusion** except suspended/retired and deck filter.
 uᵢ = max(ε, 1 − Rᵢ(now))
 ```
 
-`Rᵢ` from [`scheduler.md`](scheduler.md) `retrievability(task, now)` on the rebuilt task. Optional
-overdue boost (v1 off): `uᵢ × (1 + α × daysOverdue)` with `α` default `0`.
+`Rᵢ` from [`scheduler.md`](scheduler.md) `retrievability(task, now)` on the rebuilt task.
+
+### Break return `oᵢ` (T-W12, UC-006)
+
+For a reviewed task past its `due`, with `d = min(daysOverdue, D)`:
+
+```
+oᵢ = (1 + α·d) × (1 + κ · min(1, d / G) / (1 + ln(frequencyRank)))
+```
+
+`oᵢ = 1` for new tasks and tasks not yet due. Defaults `α = 0.08`, `D = 30`,
+`κ = 1`, `G = 7` (the gap that counts as a break in UC-006).
+
+**`oᵢ ≥ 1`, always.** The frequency term is a bounded boost that ramps in over
+`G` days — never `1 / rank`. A raw `1 / rank` factor (the first attempt, PR
+#204) cut a rank-500 overdue card to 0.2 % of its weight while cards not yet
+due kept theirs, so a returning learner saw overdue words *less*.
 
 Replaces binary `due ≤ now`: a card with `due` tomorrow but `R = 0.88` can still
 appear, with lower weight than `R = 0.55`.
@@ -104,8 +119,12 @@ world bias is invisible unless learner opens optional G1 disclosure.
 | `betaStruggled` | `3` | β₂ |
 | `betaFirstGood` | `1` | β₃ |
 | `lambdaNewToday` | `0.2` | λ |
+| `alphaOverdue` | `0.08` | α — urgency per overdue day |
+| `overdueCapDays` | `30` | D — a year away weighs like a month |
+| `kappaOverdueFrequency` | `1` | κ — frequency boost among overdue cards |
+| `breakGapDays` | `7` | G — ramp for the frequency boost |
 
-Six product parameters. FSRS weights unchanged.
+Ten product parameters. FSRS weights unchanged.
 
 ## Sampling algorithm
 

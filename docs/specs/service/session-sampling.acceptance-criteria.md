@@ -28,3 +28,12 @@
       then no extra review row is written for the draw itself.
 - [x] Given `samplingReason` on a queue entry, when G1 panel renders (UC-005
       future), then copy maps from reason without exposing raw weights.
+- [x] Given two reviewed tasks with equal `R`, one 20 days past `due` and one
+      not yet due, when sampling, then the overdue task appears more often
+      (T-W12).
+- [x] Given two tasks equally overdue with equal `R`, `frequencyRank` 10 and
+      2000, when sampling, then the rank-10 task appears more often (T-W12).
+- [x] Given any reviewed task and its not-yet-due twin (same `R`, same card),
+      then the overdue weight is never lower — for every rank (T-W12).
+- [x] Given tasks 30 and 300 days overdue with equal `R`, then their weights
+      are equal — the boost is capped (T-W12).

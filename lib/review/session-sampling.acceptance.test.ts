@@ -177,7 +177,12 @@ describe("session-sampling acceptance (T-W22)", () => {
 
   it("AC-4: many new reviews today throttle further new cards (Monte Carlo)", () => {
     const now = Date.now();
-    const dueTask = taskAtRetrievability(0.5, now, "es:due:meaning-recall", "es:due");
+    // Not overdue: this criterion isolates the new-card throttle, and the
+    // helper's 60-day-old review would otherwise add the break-return boost.
+    const dueTask = {
+      ...taskAtRetrievability(0.5, now, "es:due:meaning-recall", "es:due"),
+      due: now + DAY_MS,
+    };
     const newCard = baseCard(2, "new");
     const pair = [
       { card: baseCard(1, "due"), task: dueTask, isNew: false },
@@ -381,5 +386,81 @@ describe("session-sampling acceptance (T-W22)", () => {
       expect(SAMPLING_REASONS).toContain(entry.reason);
       expect(entry.reason).not.toMatch(/\d/);
     }
+  });
+});
+
+/** A reviewed task with a chosen retrievability and a chosen distance to `due`. */
+function taskWithDue(targetR: number, dueOffsetDays: number, now: number, lemma: string): Task {
+  return {
+    ...taskAtRetrievability(targetR, now, `es:${lemma}:meaning-recall`, `es:${lemma}`),
+    due: now + dueOffsetDays * DAY_MS,
+  };
+}
+
+function firstPickCount(
+  a: { rank: number; task: Task },
+  b: { rank: number; task: Task },
+  now: number,
+  trials: number,
+  seed: number,
+): number {
+  let count = 0;
+  for (let trial = 0; trial < trials; trial += 1) {
+    const picked = sampleSession({
+      candidates: [
+        { card: baseCard(a.rank, "a"), task: a.task, isNew: false },
+        { card: baseCard(b.rank, "b"), task: b.task, isNew: false },
+      ],
+      context: monteCarloContext(now, mulberry32(seed + trial)),
+      sessionLength: 1,
+    });
+    if (picked[0]?.card.lemma === "a") count += 1;
+  }
+  return count;
+}
+
+describe("break return acceptance (T-W12, UC-006)", () => {
+  const now = Date.UTC(2026, 11, 11);
+
+  it("AC-11: an overdue task beats a not-yet-due task at equal retrievability", () => {
+    const overdue = taskWithDue(0.7, -20, now, "a");
+    const notDue = taskWithDue(0.7, 3, now, "b");
+    const wins = firstPickCount({ rank: 100, task: overdue }, { rank: 100, task: notDue }, now, 1000, 7);
+    expect(wins).toBeGreaterThan(650);
+  });
+
+  it("AC-12: among equally overdue tasks the frequent lemma comes back first", () => {
+    const frequent = taskWithDue(0.7, -20, now, "a");
+    const rare = taskWithDue(0.7, -20, now, "b");
+    const wins = firstPickCount({ rank: 10, task: frequent }, { rank: 2000, task: rare }, now, 2000, 11);
+    expect(wins).toBeGreaterThan(1030);
+  });
+
+  it("AC-13: being overdue never lowers a weight, whatever the rank", () => {
+    const context = monteCarloContext(now, mulberry32(1));
+    for (const rank of [1, 10, 500, 5000, 50_000]) {
+      for (const days of [0.001, 1, 7, 30, 400]) {
+        const overdue = weightCandidate(
+          { card: baseCard(rank, "a"), task: taskWithDue(0.7, -days, now, "a"), isNew: false },
+          context,
+        );
+        const twin = weightCandidate(
+          { card: baseCard(rank, "a"), task: taskWithDue(0.7, 3, now, "a"), isNew: false },
+          context,
+        );
+        expect(overdue.weight).toBeGreaterThanOrEqual(twin.weight);
+      }
+    }
+  });
+
+  it("AC-14: the overdue boost is capped — a year away weighs like a month", () => {
+    const context = monteCarloContext(now, mulberry32(1));
+    const weigh = (days: number) =>
+      weightCandidate(
+        { card: baseCard(100, "a"), task: taskWithDue(0.7, -days, now, "a"), isNew: false },
+        context,
+      ).weight;
+    expect(weigh(300)).toBeCloseTo(weigh(30), 10);
+    expect(weigh(30)).toBeGreaterThan(weigh(5));
   });
 });

@@ -25,6 +25,14 @@ export type SamplingConfig = {
   betaFirstGood: number;
   lambdaNewToday: number;
   formStagingK: number;
+  /** T-W12 — urgency added per day past `due`. */
+  alphaOverdue: number;
+  /** T-W12 — days past `due` beyond which the boost stops growing. */
+  overdueCapDays: number;
+  /** T-W12 — size of the frequency boost among overdue tasks. */
+  kappaOverdueFrequency: number;
+  /** T-W12 — days over which the frequency boost ramps in (UC-006 break gap). */
+  breakGapDays: number;
 };
 
 export const DEFAULT_SAMPLING_CONFIG: SamplingConfig = {
@@ -36,7 +44,13 @@ export const DEFAULT_SAMPLING_CONFIG: SamplingConfig = {
   betaFirstGood: 1,
   lambdaNewToday: 0.2,
   formStagingK: 4,
+  alphaOverdue: 0.08,
+  overdueCapDays: 30,
+  kappaOverdueFrequency: 1,
+  breakGapDays: 7,
 };
+
+const MS_PER_DAY = 86_400_000;
 
 export type SamplingContext = {
   now: number;
@@ -79,6 +93,27 @@ function frequencyFactor(rank: number): number {
   return 1 / Math.max(1, rank);
 }
 
+/**
+ * Break return (T-W12, UC-006): lifts reviewed tasks past their `due`, more for
+ * frequent lemmas. Always ≥ 1 — the frequency term is a bounded boost, never
+ * `1 / rank`, because a raw rank factor pushed overdue words *below* cards
+ * that were not due yet (pull request 204).
+ */
+function overdueFactor(
+  task: Task,
+  rank: number,
+  isNew: boolean,
+  now: number,
+  config: SamplingConfig,
+): number {
+  if (isNew || task.due >= now) return 1;
+  const days = Math.min((now - task.due) / MS_PER_DAY, config.overdueCapDays);
+  const ramp = Math.min(1, days / config.breakGapDays);
+  const frequencyBoost =
+    1 + (config.kappaOverdueFrequency * ramp) / (1 + Math.log(Math.max(1, rank)));
+  return (1 + config.alphaOverdue * days) * frequencyBoost;
+}
+
 function struggledToday(taskId: string, context: SamplingContext): boolean {
   const grade = context.gradesTodayByTaskId.get(taskId);
   return grade === "again" || grade === "hard";
@@ -98,9 +133,10 @@ function computeFactors(
   candidate: { card: StarterCard; task: Task; isNew: boolean },
   context: SamplingContext,
   config: SamplingConfig,
-): { u: number; b: number; n: number; f: number; freq: number; world: number } {
+): { u: number; o: number; b: number; n: number; f: number; freq: number; world: number } {
   const { task, card, isNew } = candidate;
   const u = Math.max(config.epsilon, 1 - retrievability(task, context.now));
+  const o = overdueFactor(task, card.frequencyRank, isNew, context.now, config);
   const phi = phiHeld(context.heldMeaningRecall, config);
   const fragile = bucketForTask(task) === "fragile" ? 1 : 0;
   const struggled = struggledToday(card.taskId, context) ? 1 : 0;
@@ -122,7 +158,7 @@ function computeFactors(
   const freq = isNew ? frequencyFactor(card.frequencyRank) : 1;
   const activeWorld = context.activeWorld ?? "general";
   const world = worldMatchFactor(card.worlds, activeWorld);
-  return { u, b, n, f, freq, world };
+  return { u, o, b, n, f, freq, world };
 }
 
 function dominantReason(factors: ReturnType<typeof computeFactors>): SamplingReason {
@@ -146,7 +182,7 @@ export function weightCandidate(
   const factors = computeFactors(candidate, context, config);
   const weight = Math.max(
     config.epsilon,
-    factors.u * factors.b * factors.n * factors.f * factors.freq * factors.world,
+    factors.u * factors.o * factors.b * factors.n * factors.f * factors.freq * factors.world,
   );
   return {
     ...candidate,

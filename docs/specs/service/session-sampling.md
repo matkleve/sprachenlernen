@@ -32,7 +32,7 @@ Study: [`archive/ARCH-043-early-foundation-sessions.md`](../../study/archive/ARC
 | # | Input | System response |
 | --- | --- | --- |
 | 1 | Pool + task states + `now` | Builds candidate list (respects deck filter, sibling dedup per `wordId`, form staging floor — see supplement) |
-| 2 | Each candidate task | Computes weight `wᵢ = uᵢ × bᵢ × nᵢ × fᵢ × worldMatchᵢ` (supplement); `u` from FSRS retrievability; `worldMatch` from active Lernwelt (T-W24) |
+| 2 | Each candidate task | Computes weight `wᵢ = uᵢ × oᵢ × bᵢ × nᵢ × fᵢ × worldMatchᵢ` (supplement); `u` from FSRS retrievability; `o` ≥ 1 lifts overdue tasks by days and frequency (T-W12); `worldMatch` from active Lernwelt (T-W24) |
 | 3 | Session length L (default 15) | Draws L distinct cards by weighted sampling without replacement |
 | 4 | `held_meaning_recall` high | Foundation factor `φ(H) → 0`; sampling ≈ retrievability-only |
 | 5 | Many new cards already today | `nᵢ` down-weights remaining **new** candidates — never zero |
