@@ -16,7 +16,7 @@ import { resolveExerciseRecipe } from "@/lib/exercise/exercise-recipe";
 describe("extensive reading recipe", () => {
   const catalogueOnly = (id: string) => findContentSourceById(id);
 
-  it("builds material-preview, timed read windows, comprehension, and offers", () => {
+  it("builds material-preview, timed read windows, comprehension, and summary close", () => {
     const source = findContentSourceById(DEFAULT_EXTENSIVE_READING_SOURCE_ID)!;
     const recipe = composeExtensiveReadingRecipe(source, {
       methodId: "extensive-reading",
@@ -29,7 +29,7 @@ describe("extensive reading recipe", () => {
     expect(components[0]).toBe("material-preview");
     expect(components.filter((c) => c === "text-display").length).toBeGreaterThan(0);
     expect(components).toContain("comprehension-questions");
-    expect(components).toContain("offers");
+    expect(components).toContain("summary");
 
     const readStep = recipe.steps.find((step) => step.component === "text-display");
     expect(readStep?.config.durationSec).toBeGreaterThan(0);
