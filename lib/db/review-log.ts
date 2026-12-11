@@ -9,6 +9,7 @@ import {
   databaseNotSignedIn,
   fromSupabaseReviewError,
   logHandledErrorFromRequest,
+  reviewRefused,
 } from "@/lib/errors";
 import {
   applyReview,
@@ -55,6 +56,11 @@ export type AppendReviewInput = {
 
 export type AppendReviewOutcome =
   | { status: "appended"; id: string }
+  /**
+   * Permanent: the scheduler will not take this grade (task suspended or
+   * retired, illegal transition). The caller must not retry.
+   */
+  | { status: "refused"; error: string }
   | { status: "error"; error: string };
 
 export type ListReviewsOutcome =
@@ -183,7 +189,11 @@ export async function appendReview(
   const reviewedAtMs = input.reviewedAt.getTime();
   const outcome = applyReview(currentTask, input.grade, reviewedAtMs, DEFAULT_CONFIG);
   if (outcome.illegal) {
-    return { status: "error", error: outcome.reason ?? "Could not apply grade." };
+    const handled = reviewRefused(outcome.reason ?? "grade not applicable", {
+      taskId: input.taskId,
+    });
+    void logHandledErrorFromRequest(handled);
+    return { status: "refused", error: handled.userMessage };
   }
 
   const priorReviewCount = currentRow?.reviewCount ?? 0;

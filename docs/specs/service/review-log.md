@@ -47,7 +47,8 @@ Not a client state machine. Persistence outcomes are a discriminated union per
 | Outcome | Trigger | Effect | Terminal? |
 | --- | --- | --- | --- |
 | `appended` | valid session + insert succeeds | row exists; UI confirms | yes |
-| `error` | no session, validation failure, or DB error | no row; UI shows error | yes |
+| `refused` | the scheduler will not take the grade: task `suspended` or `retired`, or an illegal transition | no row; logged once as `review/refused`; **permanent** — the caller must not retry | yes |
+| `error` | no session, validation failure, or DB error | no row; the write queue retries | yes |
 
 ## Data
 

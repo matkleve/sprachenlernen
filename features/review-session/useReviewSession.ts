@@ -25,7 +25,7 @@ import {
   initRunSegments,
   type RunSegment,
 } from "@/lib/review/review-session-run-status";
-import { requeueInsertIndex } from "@/lib/review/review-session-requeue";
+import { requeueAfterGrade } from "@/lib/review/review-session-requeue";
 import type { ReportCardInput } from "@/lib/review/card-report";
 import type { ReviewDeck } from "@/lib/review/review-deck";
 import type { SessionCard } from "@/lib/review/session-builder";
@@ -217,20 +217,12 @@ export function useReviewSession(options: UseReviewSessionOptions = {}): UseRevi
         { taskId: currentCard.taskId, grade: value, reviewedAtMs },
       ]);
 
-      const insertAt = requeueInsertIndex(sessionIndex, queue.length, value);
-      let nextQueue = queue;
-      if (insertAt !== null) {
-        nextQueue = [
-          ...queue.slice(0, insertAt),
-          { ...currentCard },
-          ...queue.slice(insertAt),
-        ];
-        setQueue(nextQueue);
-      }
+      const nextQueue = requeueAfterGrade(queue, sessionIndex, value, reviewedAtMs);
+      if (nextQueue !== queue) setQueue(nextQueue);
 
       gradingRef.current = false;
 
-      setRunSegments((segments) => gradeRunSegment(segments, currentCard.taskId, value));
+      setRunSegments((segments) => gradeRunSegment(segments, currentCard.taskId, value, nextQueue !== queue));
 
       const nextIndex = sessionIndex + 1;
       if (nextIndex >= nextQueue.length) {

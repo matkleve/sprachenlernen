@@ -46,6 +46,7 @@ remains the default when `budgetMinutes` is omitted.
 | 7 | `deck=form` | Pool is restricted to `form-recall` Tasks before due/new selection; sibling rule applies within that subset |
 | 8 | `deck=meaning` | Pool restricted to `meaning-recall` Tasks only |
 | 9 | `deck=mixed` or omitted | Current behaviour — both task types compete; sibling rule applies |
+| 11 | Any picked task | Its card carries `lapseState` (`lapses`, `lastReviewAt`) so the session can apply the leech rule at grade time and not requeue a card its answer just suspended ([`review-session.md`](../feature/review-session.md)) |
 | 10 | T-W22 shipped (`session-sampling`) | Delegates pick order to weighted sampling — UC-079; `due` unchanged by draw |
 
 **Deck filter (UC-078):** callers pass `deck` into `buildSession`. Filtering

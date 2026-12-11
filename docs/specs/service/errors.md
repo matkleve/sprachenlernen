@@ -70,6 +70,7 @@ message. If mapping fails, `userMessage` must still name the action
 | `database/not-signed-in` | You are not signed in. | `appendReview` / `listReviews` without session |
 | `session/build-failed` | Could not prepare your review session. | `buildSessionAction` hard failure |
 | `review/flush-failed` | Your grade could not be saved. | write-queue flush exhausted retries |
+| `review/refused` | This answer was not counted because the card is paused. | `appendReview` for a suspended or retired task — logged, never shown today |
 
 New codes are added here in the same commit that introduces them. Grep this
 table before inventing a synonym.

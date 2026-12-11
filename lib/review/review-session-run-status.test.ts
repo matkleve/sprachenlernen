@@ -50,4 +50,11 @@ describe("review-session-run-status", () => {
     const display = displayRunSegments(segments, queue, 2, "a");
     expect(display.find((segment) => segment.taskId === "a")?.status).toBe("requeued");
   });
+
+  it("marks a card done when its again does not bring it back", () => {
+    const queue = [card("a", 1), card("b", 2)];
+    const segments = gradeRunSegment(initRunSegments(queue), "a", "again", false);
+
+    expect(segments.find((segment) => segment.taskId === "a")?.status).toBe("done");
+  });
 });

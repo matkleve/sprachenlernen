@@ -31,6 +31,11 @@ export type FlushReviewInput = EnqueueReviewInput;
 
 export type FlushReviewResult =
   | { status: "appended" }
+  /**
+   * The server will never accept this row (e.g. the task is suspended).
+   * Retrying cannot help, so the queue drops it — see spec row 6.
+   */
+  | { status: "refused"; error: string }
   | { status: "error"; error: string };
 
 export interface ReviewQueueStorage {
@@ -182,7 +187,13 @@ export function createReviewWriteQueue(options: {
       flushing = true;
       try {
         await reload();
+        // One task's answers must reach the server in the order they were
+        // given: the server applies each onto the state the previous one left.
+        // Letting a later answer overtake a failed earlier one can suspend the
+        // task wrongly and then have the earlier answer refused and dropped.
+        const heldBack = new Set<string>();
         for (const row of [...cache]) {
+          if (heldBack.has(row.taskId)) continue;
           const flushingRow: QueuedReviewRow = { ...row, state: "flushing" };
           await options.storage.put(flushingRow);
           await reload();
@@ -206,7 +217,14 @@ export function createReviewWriteQueue(options: {
 
           if (result.status === "appended") {
             await options.storage.remove(row.reviewId);
+          } else if (result.status === "refused") {
+            // Permanent: without this the row is retried every RETRY_MS for
+            // as long as the browser keeps its storage.
+            // The server logs the refusal (`review/refused`); nothing to
+            // show the learner here.
+            await options.storage.remove(row.reviewId);
           } else {
+            heldBack.add(row.taskId);
             const nextAttempts = row.attempts + 1;
             const flushMessage =
               result.error || reviewFlushFailed("unknown").userMessage;

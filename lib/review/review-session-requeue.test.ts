@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { AGAIN_REQUEUE_AHEAD, requeueInsertIndex } from "@/lib/review/review-session-requeue";
+import {
+  AGAIN_REQUEUE_AHEAD,
+  requeueAfterGrade,
+  requeueInsertIndex,
+} from "@/lib/review/review-session-requeue";
 
 describe("requeueInsertIndex", () => {
   it("does not requeue on good or easy", () => {
@@ -20,5 +24,59 @@ describe("requeueInsertIndex", () => {
   it("sends again to the end when fewer than five cards remain after the current one", () => {
     expect(requeueInsertIndex(12, 15, "again")).toBe(15);
     expect(requeueInsertIndex(14, 15, "again")).toBe(15);
+  });
+});
+
+describe("requeueAfterGrade", () => {
+  const DAY = 86_400_000;
+  const now = Date.parse("2026-12-10T23:55:00.000Z");
+  const THRESHOLD = 4;
+  const card = (taskId: string, lapses = 0, lastReviewAt?: number) => ({
+    taskId,
+    lapseState: { lapses, lastReviewAt },
+  });
+  const ids = (queue: { taskId: string }[]) => queue.map((entry) => entry.taskId);
+
+  it("does not bring back a card whose again suspends it", () => {
+    const queue = [card("a", THRESHOLD - 1, now - DAY), card("b"), card("c")];
+    expect(requeueAfterGrade(queue, 0, "again", now, THRESHOLD)).toBe(queue);
+  });
+
+  it("brings it back when it was already answered today — that again does not count", () => {
+    const queue = [card("a", THRESHOLD - 1, now - 3_600_000), card("b")];
+    expect(ids(requeueAfterGrade(queue, 0, "again", now, THRESHOLD))).toEqual(["a", "b", "a"]);
+  });
+
+  it("a hard first answer clears the count, so the same-day repeat cannot suspend", () => {
+    const queue = [card("a", THRESHOLD - 1, now - DAY), card("b")];
+    const afterHard = requeueAfterGrade(queue, 0, "hard", now, THRESHOLD);
+    expect(ids(afterHard)).toEqual(["a", "b", "a"]);
+    expect(afterHard[2]?.lapseState).toEqual({ lapses: 0, lastReviewAt: now });
+    expect(requeueAfterGrade(afterHard, 2, "again", now + 60_000, THRESHOLD)).toHaveLength(4);
+  });
+
+  it("a run crossing midnight UTC: the repeat is a new day's first answer and can suspend", () => {
+    const queue = [card("a", THRESHOLD - 2, now - DAY), card("b")];
+    const first = requeueAfterGrade(queue, 0, "again", now, THRESHOLD);
+    expect(ids(first)).toEqual(["a", "b", "a"]);
+    expect(first[2]?.lapseState?.lapses).toBe(THRESHOLD - 1);
+
+    const afterMidnight = now + 10 * 60_000;
+    // Without the carried count the card would come back a third time and its
+    // answer would be refused.
+    expect(requeueAfterGrade(first, 2, "again", afterMidnight, THRESHOLD)).toBe(first);
+  });
+
+  it("treats a card without lapse state as never failed", () => {
+    const queue: { taskId: string; lapseState?: { lapses: number } }[] = [
+      { taskId: "a" },
+      { taskId: "b" },
+    ];
+    expect(ids(requeueAfterGrade(queue, 0, "again", now, THRESHOLD))).toEqual(["a", "b", "a"]);
+  });
+
+  it("returns the same queue when nothing is requeued", () => {
+    const queue = [card("a"), card("b")];
+    expect(requeueAfterGrade(queue, 1, "good", now, THRESHOLD)).toBe(queue);
   });
 });

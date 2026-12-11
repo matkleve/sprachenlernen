@@ -29,6 +29,13 @@
 - [ ] Given the same row flushed twice (retry), when both requests reach the
       server, then exactly one `review_log` row exists (`review_id` idempotency).
 
+- [ ] Given a row the server refuses (task suspended), when flush runs, then
+      the row leaves the queue, no retry is scheduled, and the rows queued
+      behind it still flush.
+- [ ] Given two queued answers for one task and the first fails to flush, when
+      the pass continues, then the second is not sent before the first has
+      succeeded; rows for other tasks are not held up.
+
 ### Race and abuse
 
 - [ ] Given rapid double-tap on **Good**, when both events fire, then at most one

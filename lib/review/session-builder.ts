@@ -14,6 +14,7 @@ import {
 } from "@/lib/review/session-sampling";
 import type { StarterCard } from "@/lib/lexicon/starter-deck";
 import { newTask, type Task } from "@/lib/review/scheduler";
+import type { CardLapseState } from "@/lib/review/review-session-requeue";
 import type { FormCellExplanationData } from "@/lib/forms/form-cell-explanation";
 
 export type ExampleSentenceOnCard = {
@@ -31,6 +32,13 @@ export type SessionCard = StarterCard & {
   samplingReason?: SamplingReason;
   /** Example sentence on the card back — UC-076 / T-W25. */
   exampleSentence?: ExampleSentenceOnCard;
+  /**
+   * Lets the session tell when an answer suspends the task (UC-013), so it
+   * does not requeue the card — see `requeueAfterGrade`. A snapshot from build
+   * time; the server stays the authority and refuses a grade for a suspended
+   * task.
+   */
+  lapseState?: CardLapseState;
 };
 
 export const DEFAULT_SESSION_LENGTH = 15;
@@ -121,5 +129,6 @@ export function buildSession(
     position: index + 1,
     total,
     samplingReason: entry.reason,
+    lapseState: { lapses: entry.task.lapses, lastReviewAt: entry.task.lastReviewAt },
   }));
 }

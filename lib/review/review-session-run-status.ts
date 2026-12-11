@@ -37,9 +37,14 @@ export function gradeRunSegment(
   segments: RunSegment[],
   gradedTaskId: string,
   grade: Grade,
+  /** False when the card was not requeued — e.g. the answer suspended it. */
+  comesBack: boolean = true,
 ): RunSegment[] {
   return segments.map((segment) => {
     if (segment.taskId !== gradedTaskId) return segment;
+    // "again"/"hard" mean "waiting for its repeat"; a card with no repeat
+    // coming must not sit in that state until the run ends.
+    if (!comesBack) return { ...segment, status: "done" };
     if (grade === "again") return { ...segment, status: "again" };
     if (grade === "hard") return { ...segment, status: "hard" };
     return { ...segment, status: "done" };

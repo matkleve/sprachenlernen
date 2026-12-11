@@ -106,6 +106,12 @@ not bottom ([`../../IDEAS.md`](../../IDEAS.md) status-dots idea).
 - [ ] Given card 1 of a two-card session, when the learner grades **Again**, then
       card 2 appears next and card 1 returns after card 2 is graded (requeue at
       end when the queue is shorter than five cards ahead).
+- [ ] Given a card whose **Again** suspends its task, when the learner grades it
+      **Again**, then it does **not** return in this run and its strip segment
+      reads done, not "coming back". Decided at grade time with the scheduler's
+      own rule (`lapsesAfter`) from the card's `lapseState`
+      ([`session-builder.md`](../service/session-builder.md)), so a run that
+      crosses midnight UTC is handled. Telling the learner why is #219.
 - [ ] Given an active session, when the learner grades a card **Again**, then the
       run status strip shows that card's segment in its new queue position with
       an animated horizontal move.

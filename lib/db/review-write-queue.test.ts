@@ -16,6 +16,92 @@ const baseInput: FlushReviewInput = {
 };
 
 describe("review-write-queue", () => {
+  it("drops a row the server refuses for good and never retries it", async () => {
+    vi.useFakeTimers();
+    try {
+      const flush = vi.fn().mockResolvedValue({ status: "refused", error: "task is suspended" });
+      const storage = createInMemoryReviewQueueStorage();
+      const queue = createReviewWriteQueue({ storage, flush });
+
+      await queue.enqueue(baseInput);
+
+      expect(await storage.list()).toEqual([]);
+      expect(queue.getState()).toMatchObject({ pending: 0, failed: 0, lastError: null });
+      // No retry is ever scheduled for it.
+      await vi.advanceTimersByTimeAsync(60_000);
+      expect(flush).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("does not let a later answer overtake a failed earlier one for the same task", async () => {
+    const later = {
+      ...baseInput,
+      reviewId: "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+      grade: "again" as const,
+    };
+    const other = {
+      ...baseInput,
+      reviewId: "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+      taskId: "task-2",
+    };
+    const flush = vi
+      .fn()
+      .mockResolvedValueOnce({ status: "error", error: "offline" })
+      .mockResolvedValue({ status: "appended" });
+    const storage = createInMemoryReviewQueueStorage();
+    const now = Date.now();
+    await storage.put({ ...baseInput, queuedAt: now, attempts: 0, state: "pending" });
+    await storage.put({ ...later, queuedAt: now + 1, attempts: 0, state: "pending" });
+    await storage.put({ ...other, queuedAt: now + 2, attempts: 0, state: "pending" });
+    const queue = createReviewWriteQueue({ storage, flush });
+
+    await queue.flushAll();
+
+    // task-1's second answer waited; task-2 was not held up.
+    expect(flush.mock.calls.map(([input]) => input.reviewId)).toEqual([
+      baseInput.reviewId,
+      other.reviewId,
+    ]);
+    expect((await storage.list()).map((row) => row.reviewId)).toEqual([
+      baseInput.reviewId,
+      later.reviewId,
+    ]);
+
+    await queue.retryFailed();
+
+    expect(flush.mock.calls.map(([input]) => input.reviewId).slice(2)).toEqual([
+      baseInput.reviewId,
+      later.reviewId,
+    ]);
+    expect(await storage.list()).toEqual([]);
+  });
+
+  it("keeps flushing the rows behind a refused one", async () => {
+    const flush = vi
+      .fn()
+      .mockResolvedValueOnce({ status: "refused", error: "task is suspended" })
+      .mockResolvedValueOnce({ status: "appended" });
+    const storage = createInMemoryReviewQueueStorage();
+    const now = Date.now();
+    await storage.put({ ...baseInput, queuedAt: now, attempts: 0, state: "pending" });
+    await storage.put({
+      ...baseInput,
+      reviewId: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+      taskId: "task-2",
+      queuedAt: now + 1,
+      attempts: 0,
+      state: "pending",
+    });
+    const queue = createReviewWriteQueue({ storage, flush });
+
+    await queue.flushAll();
+
+    expect(flush).toHaveBeenCalledTimes(2);
+    expect(await storage.list()).toEqual([]);
+  });
+
   it("flushes a queued row and clears it on success", async () => {
     const flush = vi.fn().mockResolvedValue({ status: "appended" });
     const queue = createReviewWriteQueue({

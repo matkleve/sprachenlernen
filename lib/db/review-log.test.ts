@@ -79,6 +79,33 @@ describe("appendReview", () => {
     );
   });
 
+  it("refuses a grade for a suspended task for good, without writing", async () => {
+    const client = appendFakeClient({
+      userId: "user-1",
+      existingStates: [
+        {
+          task_id: validInput.taskId,
+          word_id: "es:hablar",
+          state: "suspended",
+          stability: 0.4,
+          difficulty: 8,
+          due: "2026-08-09T00:00:00.000Z",
+          last_review_at: "2026-08-09T11:00:00.000Z",
+          lapses: 4,
+          last_grade: "again",
+          review_count: 6,
+          weights_version: "fsrs-4.5-default",
+        },
+      ],
+    });
+
+    const result = await appendReview(validInput, client);
+
+    // `refused` is permanent: the write queue must drop the row, not retry it.
+    expect(result.status).toBe("refused");
+    expect(client.rpc).not.toHaveBeenCalled();
+  });
+
   it("treats a duplicate review_id as appended", async () => {
     const client = appendFakeClient({
       userId: "user-1",

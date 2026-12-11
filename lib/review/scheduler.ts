@@ -238,6 +238,28 @@ type Step = { stability: number; difficulty: number; state: TaskState; lapses: n
  */
 const utcDay = (at: number): number => Math.floor(at / 86_400_000);
 
+/**
+ * The lapse count after one answer — the whole leech rule in one place, so the
+ * session (which must know whether an answer just suspended a card) cannot
+ * drift from the scheduler.
+ *
+ * Only the first answer to a task on a day says anything about the card.
+ * Counting later answers too would let one bad day suspend a card the learner
+ * is still correcting; letting a rescued repeat reset the count would hide a
+ * card that fails first every single day (ADR-0012 decision 12). A review
+ * dated before the previous one (late sync) is never a first answer.
+ */
+export const lapsesAfter = (
+  lapses: number,
+  lastReviewAt: number | undefined,
+  grade: Grade,
+  now: number,
+): number => {
+  const repeatToday = lastReviewAt !== undefined && utcDay(now) <= utcDay(lastReviewAt);
+  if (repeatToday) return lapses;
+  return grade === "again" ? lapses + 1 : 0;
+};
+
 const step = (task: Task, grade: Grade, now: number, config: Config): Step => {
   const w = config.weights;
   const first = task.stability === undefined;
@@ -263,16 +285,9 @@ const step = (task: Task, grade: Grade, now: number, config: Config): Step => {
   const r = retrievability(task, now);
   const difficulty = nextDifficulty(task.difficulty, grade, w);
 
-  // Only the first answer to a task on a day says anything about the card.
-  // Counting later answers too would let one bad day suspend a card the learner
-  // is still correcting; letting a rescued repeat reset the count would hide a
-  // card that fails first every single day (ADR-0012 decision 12). A review
-  // dated before the previous one (late sync) is never a first answer.
-  const sameSessionRepeat =
-    task.lastReviewAt !== undefined && utcDay(now) <= utcDay(task.lastReviewAt);
+  const lapses = lapsesAfter(task.lapses, task.lastReviewAt, grade, now);
 
   if (grade === "again") {
-    const lapses = sameSessionRepeat ? task.lapses : task.lapses + 1;
     return {
       // The POST-update difficulty feeds stability. The algorithm spec says the
       // order matters; passing the pre-update value made steps 1 and 2
@@ -304,7 +319,7 @@ const step = (task: Task, grade: Grade, now: number, config: Config): Step => {
       task.state === "review" || nextStability >= config.graduationStability
         ? "review"
         : task.state,
-    lapses: sameSessionRepeat ? task.lapses : 0,
+    lapses,
   };
 };
 

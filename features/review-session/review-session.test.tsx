@@ -13,7 +13,7 @@ import {
   createInMemoryReviewQueueStorage,
   createReviewWriteQueue,
 } from "@/lib/db/review-write-queue";
-import { setReviewQueueForTests } from "@/features/review-session/review-queue";
+import { flushToServer, setReviewQueueForTests } from "@/features/review-session/review-queue";
 
 vi.mock("next/navigation", () => ({
   useRouter: vi.fn(() => ({ push: vi.fn() })),
@@ -61,19 +61,8 @@ vi.mock("@/lib/platform/installation-id", () => ({
 function installTestQueue() {
   const queue = createReviewWriteQueue({
     storage: createInMemoryReviewQueueStorage(),
-    flush: (input) =>
-      appendReviewAction({
-        reviewId: input.reviewId,
-        taskId: input.taskId,
-        grade: input.grade,
-        reviewedAtMs: input.reviewedAtMs,
-        latencyMs: input.latencyMs,
-        installationId: input.installationId,
-      }).then((result) =>
-        result.status === "appended"
-          ? { status: "appended" as const }
-          : { status: "error" as const, error: result.error },
-      ),
+    // The production mapping, so a `refused` → `error` regression shows here.
+    flush: flushToServer,
   });
   setReviewQueueForTests(queue);
   return queue;
@@ -422,5 +411,53 @@ describe("ReviewSession", () => {
 
     await waitFor(() => expect(screen.getByText("de")).toBeDefined());
     await waitFor(() => expect(appendReviewAction).toHaveBeenCalledTimes(2));
+  });
+
+  it("does not bring back a card whose again suspends it", async () => {
+    const user = userEvent.setup();
+    const [first, second] = testInitialData.queue;
+    render(
+      <ReviewSession
+        methodName="Reviewing at growing intervals"
+        initialData={{
+          ...testInitialData,
+          queue: [
+            // One failed first answer short of the threshold, last seen long ago.
+            { ...first!, lapseState: { lapses: 3, lastReviewAt: Date.parse("2026-01-01") } },
+            second!,
+          ],
+        }}
+      />,
+    );
+
+    await user.click(screen.getByRole("button", { name: en.reviewSession.flipHint }));
+    await user.click(screen.getByRole("button", { name: en.reviewSession.again }));
+    await waitFor(() => expect(screen.getByText("que")).toBeDefined());
+    await user.click(screen.getByRole("button", { name: en.reviewSession.flipHint }));
+    await user.click(screen.getByRole("button", { name: en.reviewSession.good }));
+
+    // The run ends here: the suspended card is not asked again.
+    await waitFor(() =>
+      expect(screen.queryByRole("button", { name: en.reviewSession.good })).toBeNull(),
+    );
+    expect(screen.queryByRole("button", { name: en.reviewSession.flipHint })).toBeNull();
+    expect(appendReviewAction).toHaveBeenCalledTimes(2);
+  });
+
+  it("drops a grade the server refuses instead of retrying it", async () => {
+    vi.mocked(appendReviewAction).mockResolvedValue({ status: "refused", error: "paused" });
+    const queue = installTestQueue();
+
+    await queue.enqueue({
+      reviewId: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      taskId: "es:de:meaning-recall",
+      grade: "good",
+      reviewedAtMs: Date.now(),
+      latencyMs: 10,
+      installationId: "11111111-1111-4111-8111-111111111111",
+    });
+
+    expect(queue.getState()).toMatchObject({ pending: 0, failed: 0 });
+    expect(appendReviewAction).toHaveBeenCalledTimes(1);
   });
 });

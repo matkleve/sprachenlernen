@@ -34,6 +34,8 @@ Parent contracts: [`review-session.md`](../feature/review-session.md),
 | 2 | Flush succeeds | Row removed from the queue silently |
 | 3 | Flush fails (offline, 5xx, auth) | Row stays in the local queue; **nothing** appears during the card run — flush retries on a timer, when the tab regains focus, and when connectivity returns |
 | 4 | Closes the tab with pending rows | Queue survives in IndexedDB; flush resumes on next visit |
+| 6 | Flush is **refused** (`review-log.md` outcome `refused`) | Row removed from the queue and never retried; the server logs it once (`review/refused`). Silent for the learner. A retry could never succeed, and a row that stays is retried every 5 s for as long as the browser keeps its storage |
+| 7 | A row fails while later rows for the **same task** are queued | Those later rows wait for it; other tasks' rows flush on. One task's answers reach the server in the order given — the server applies each onto the state the previous one left, so an overtaking answer can suspend a task wrongly and get the earlier one refused |
 | 5 | Session ends with pending rows | Summary may show one muted background-save line — not an error |
 
 ### Status surface (UX)
@@ -56,6 +58,7 @@ Queue row:
 | `flushing` | in flight to server |
 | `done` | removed after confirmed append |
 | `failed` | kept; retry eligible |
+| `refused` | removed; the server will never accept it |
 
 Session FSM no longer exposes a learner-visible `persisting` phase — see
 [`review-session.states.md`](../feature/review-session.states.md).

@@ -5,10 +5,31 @@ import {
   createIndexedDbReviewQueueStorage,
   createInMemoryReviewQueueStorage,
   createReviewWriteQueue,
+  type FlushReviewInput,
+  type FlushReviewResult,
   type ReviewWriteQueue,
 } from "@/lib/db/review-write-queue";
 
 let queue: ReviewWriteQueue | null = null;
+
+/** How a queued row reaches the server. Exported so tests use the real mapping. */
+export async function flushToServer(input: FlushReviewInput): Promise<FlushReviewResult> {
+  try {
+    const result = await appendReviewAction({
+      reviewId: input.reviewId,
+      taskId: input.taskId,
+      grade: input.grade,
+      reviewedAtMs: input.reviewedAtMs,
+      latencyMs: input.latencyMs,
+      installationId: input.installationId,
+    });
+    if (result.status === "appended") return { status: "appended" };
+    // `refused` must stay `refused`: mapped to `error` it is retried forever.
+    return { status: result.status, error: result.error };
+  } catch (cause) {
+    return { status: "error", error: cause instanceof Error ? cause.message : String(cause) };
+  }
+}
 
 /** Client singleton for the review write queue. */
 export function getReviewQueue(): ReviewWriteQueue {
@@ -23,29 +44,7 @@ export function getReviewQueue(): ReviewWriteQueue {
       storage = createInMemoryReviewQueueStorage();
     }
 
-    queue = createReviewWriteQueue({
-      storage,
-      flush: async (input) => {
-        try {
-          const result = await appendReviewAction({
-            reviewId: input.reviewId,
-            taskId: input.taskId,
-            grade: input.grade,
-            reviewedAtMs: input.reviewedAtMs,
-            latencyMs: input.latencyMs,
-            installationId: input.installationId,
-          });
-          return result.status === "appended"
-            ? { status: "appended" as const }
-            : { status: "error" as const, error: result.error };
-        } catch (cause) {
-          return {
-            status: "error" as const,
-            error: cause instanceof Error ? cause.message : String(cause),
-          };
-        }
-      },
-    });
+    queue = createReviewWriteQueue({ storage, flush: flushToServer });
   }
   return queue;
 }

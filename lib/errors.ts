@@ -21,6 +21,7 @@ export const ERROR_CODES = [
   "database/not-signed-in",
   "session/build-failed",
   "review/flush-failed",
+  "review/refused",
 ] as const;
 
 export type ErrorCode = (typeof ERROR_CODES)[number];
@@ -246,6 +247,22 @@ export function reviewFlushFailed(
     userMessage: "Your grade could not be saved.",
     developerMessage: upstreamMessage,
     nextStep: "Tap Retry. Your session can continue while sync catches up.",
+    context: { feature: "review-session", operation: "save your grade", ...context },
+  });
+}
+
+/**
+ * The scheduler will never take this grade (task suspended or retired). The
+ * write queue drops the row instead of retrying; this is the one record of it.
+ */
+export function reviewRefused(
+  upstreamMessage: string,
+  context?: ErrorContext,
+): HandledError {
+  return build({
+    code: "review/refused",
+    userMessage: "This answer was not counted because the card is paused.",
+    developerMessage: upstreamMessage,
     context: { feature: "review-session", operation: "save your grade", ...context },
   });
 }

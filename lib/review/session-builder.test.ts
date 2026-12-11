@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { emptySamplingContext } from "@/lib/review/sampling-context";
 import { loadSpanishMeaningRecallDeck } from "@/lib/lexicon/starter-deck";
 import { buildSession, DEFAULT_SESSION_LENGTH, sessionLengthForBudgetMinutes } from "@/lib/review/session-builder";
-import { applyReview, newTask } from "@/lib/review/scheduler";
+import { applyReview, DEFAULT_CONFIG, newTask } from "@/lib/review/scheduler";
 
 const pool = loadSpanishMeaningRecallDeck();
 const cards = pool.status === "ok" ? pool.deck.cards : [];
@@ -14,6 +14,31 @@ function testSampling(now = Date.now()) {
 }
 
 describe("session-builder", () => {
+  it("hands each card the lapse state the session needs for the leech rule", () => {
+    const DAY = 86_400_000;
+    const start = Date.parse("2026-12-01T10:00:00.000Z");
+    const failing = cards[0]!;
+    const fresh = cards[1]!;
+    let leech = newTask(failing.taskId, failing.wordId);
+    for (let day = 0; day < DEFAULT_CONFIG.lapseThreshold - 1; day += 1) {
+      leech = applyReview(leech, "again", start + day * DAY).task;
+    }
+    const now = start + DEFAULT_CONFIG.lapseThreshold * DAY;
+
+    const session = buildSession([failing, fresh], { [leech.id]: leech }, now, 2, {
+      sampling: testSampling(now),
+    });
+
+    expect(session.find((card) => card.taskId === leech.id)?.lapseState).toEqual({
+      lapses: DEFAULT_CONFIG.lapseThreshold - 1,
+      lastReviewAt: leech.lastReviewAt,
+    });
+    expect(session.find((card) => card.taskId === fresh.taskId)?.lapseState).toEqual({
+      lapses: 0,
+      lastReviewAt: undefined,
+    });
+  });
+
   it("returns 15 cards in frequency order with no history", () => {
     const session = buildSession(cards, {}, Date.now(), DEFAULT_SESSION_LENGTH, {
       sampling: testSampling(),
