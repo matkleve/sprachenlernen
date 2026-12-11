@@ -2,17 +2,17 @@ import { describe, expect, it } from "vitest";
 
 import type { Source } from "@/lib/content/coverage";
 import { loadLexiconForLanguage } from "@/lib/lexicon/shipped-language";
-import { loadContentSources } from "@/lib/content/content-sources";
 import {
   isGeneratedCatalogueSource,
   isLicenceClearedCatalogueSource,
   pickTopicSourceWithLaneFallback,
 } from "@/lib/content/generated-news";
 import { pickTopicSource } from "@/lib/methods/material-source-pick";
+import { loadFixtureSources } from "@/tests/fixtures/content-sources";
 
 const lexicon = loadLexiconForLanguage("es")!;
 const held = new Set(["uno", "dos", "tres", "cuatro", "cinco", "el", "la", "casa", "de"]);
-const sources = loadContentSources("es");
+const sources = loadFixtureSources();
 
 const generatedEnvironment: Source = {
   id: "generated-news-es-environment-2026-08",

@@ -28,7 +28,7 @@ const esLexicon = () => {
 
 describe("content-traceability", () => {
   it("links a lemma to fixture and catalogue source titles", () => {
-    const { sources } = loadSources(JSON.parse(readData("data/content/es.json")));
+    const { sources } = loadSources(JSON.parse(readData("tests/fixtures/content-es.json")));
     const index = buildContentTraceIndex(sources, esLexicon());
     expect(index).not.toBeNull();
 
@@ -47,14 +47,14 @@ describe("content-traceability", () => {
   });
 
   it("returns an empty view when the lemma is not in any persisted source", () => {
-    const { sources } = loadSources(JSON.parse(readData("data/content/es.json")));
+    const { sources } = loadSources(JSON.parse(readData("tests/fixtures/content-es.json")));
     const index = buildContentTraceIndex(sources, esLexicon())!;
 
     expect(wordTraceForLemma("zzzzz", index)).toEqual({ kind: "empty" });
   });
 
   it("ignores ephemeral sources when building the index", () => {
-    const { sources } = loadSources(JSON.parse(readData("data/content/es.json")));
+    const { sources } = loadSources(JSON.parse(readData("tests/fixtures/content-es.json")));
     const ephemeral = {
       ...sources[0]!,
       id: "es-ephemeral",
@@ -71,7 +71,7 @@ describe("content-traceability", () => {
   });
 
   it("returns null when no persisted sources exist", () => {
-    const { sources } = loadSources(JSON.parse(readData("data/content/es.json")));
+    const { sources } = loadSources(JSON.parse(readData("tests/fixtures/content-es.json")));
     const ephemeralOnly = sources.map((source) => ({ ...source, ephemeral: true }));
 
     expect(buildContentTraceIndex(ephemeralOnly, esLexicon())).toBeNull();

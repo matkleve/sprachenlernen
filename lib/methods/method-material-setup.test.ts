@@ -8,7 +8,7 @@ import { buildAdaptationCacheKey } from "@/lib/content/content-adaptation";
 import { loadMethodCatalogue } from "@/features/method-menu/catalogue";
 import { findMethod } from "@/features/method-menu/MethodDetail";
 import { loadLexiconForLanguage } from "@/lib/lexicon/shipped-language";
-import { loadContentSources } from "@/lib/content/content-sources";
+import { loadFixtureSources } from "@/tests/fixtures/content-sources";
 import {
   APP_PICK_TOPIC_ID,
   OWN_TOPIC_ID,
@@ -30,7 +30,7 @@ const partialDictation = findMethod(catalogue, "partial-dictation")!;
 const srsSession = findMethod(catalogue, "srs-session")!;
 
 const lexicon = loadLexiconForLanguage("es")!;
-const sources = loadContentSources("es");
+const sources = loadFixtureSources();
 const held = new Set(["uno", "dos", "tres", "cuatro", "cinco", "el", "la", "casa", "de"]);
 
 const labels = {
@@ -143,7 +143,7 @@ describe("buildMaterialSetupContext", () => {
       labels,
       { activeWorld: "politics" },
     )!;
-    const dailyPreview = context.previews.daily?.full;
+    const dailyPreview = context.previews.daily?.window;
     expect(dailyPreview?.title).toBe("Un paseo por la calle");
     expect(dailyPreview?.title).not.toBe("En el café");
   });
@@ -246,7 +246,7 @@ describe("adaptation delivery gate previews", () => {
       labels,
       { cache },
     )!;
-    const preview = context.previews.news?.full;
+    const preview = context.previews.news?.window;
     expect(preview?.adapted).toBe(true);
     expect(preview?.coverage.coveragePercent).toBeGreaterThanOrEqual(95);
     expect(preview?.startEnabled).toBe(true);
@@ -264,7 +264,7 @@ describe("adaptation delivery gate previews", () => {
       labels,
       { cache },
     )!;
-    const preview = context.previews.news?.full;
+    const preview = context.previews.news?.window;
     expect(preview?.adapted).toBe(true);
     expect(preview?.coverage.coveragePercent).toBeLessThan(80);
     expect(preview?.startEnabled).toBe(false);
@@ -282,7 +282,7 @@ describe("adaptation delivery gate previews", () => {
       labels,
       { cache },
     )!;
-    const preview = context.previews.news?.full;
+    const preview = context.previews.news?.window;
     expect(preview?.adapted).toBe(true);
     expect(preview?.coverage.coveragePercent).toBeGreaterThanOrEqual(80);
     expect(preview?.coverage.coveragePercent).toBeLessThan(95);
