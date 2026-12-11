@@ -67,6 +67,14 @@ describe("requeueAfterGrade", () => {
     expect(requeueAfterGrade(first, 2, "again", afterMidnight, THRESHOLD)).toBe(first);
   });
 
+  it("stamps the copy with the answer's own time, as the server does", () => {
+    // A clock that stepped back: the server stores the earlier time, so the
+    // next answer after midnight is a first answer there — and must be here.
+    const queue = [card("a", THRESHOLD - 2, now + 10 * 60_000), card("b")];
+    const first = requeueAfterGrade(queue, 0, "again", now, THRESHOLD);
+    expect(first[2]?.lapseState).toEqual({ lapses: THRESHOLD - 2, lastReviewAt: now });
+  });
+
   it("treats a card without lapse state as never failed", () => {
     const queue: { taskId: string; lapseState?: { lapses: number } }[] = [
       { taskId: "a" },

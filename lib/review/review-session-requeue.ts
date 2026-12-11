@@ -70,7 +70,10 @@ export function requeueAfterGrade<C extends { lapseState?: CardLapseState }>(
     ...queue.slice(0, insertAt),
     {
       ...card,
-      lapseState: { lapses, lastReviewAt: Math.max(now, before.lastReviewAt ?? now) },
+      // `now`, not the later of the two: the server stores each answer's own
+      // time as the task's last review, even one dated earlier, and the two
+      // must agree on which day the next answer falls in.
+      lapseState: { lapses, lastReviewAt: now },
     },
     ...queue.slice(insertAt),
   ];

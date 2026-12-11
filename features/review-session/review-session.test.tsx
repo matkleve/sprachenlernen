@@ -433,6 +433,9 @@ describe("ReviewSession", () => {
     await user.click(screen.getByRole("button", { name: en.reviewSession.flipHint }));
     await user.click(screen.getByRole("button", { name: en.reviewSession.again }));
     await waitFor(() => expect(screen.getByText("que")).toBeDefined());
+    // Its strip segment is finished, not "coming back".
+    expect(document.querySelectorAll('[data-status="again"]')).toHaveLength(0);
+    expect(document.querySelectorAll('[data-status="done"]')).toHaveLength(1);
     await user.click(screen.getByRole("button", { name: en.reviewSession.flipHint }));
     await user.click(screen.getByRole("button", { name: en.reviewSession.good }));
 

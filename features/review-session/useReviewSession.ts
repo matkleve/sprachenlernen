@@ -207,7 +207,10 @@ export function useReviewSession(options: UseReviewSessionOptions = {}): UseRevi
         taskId: currentCard.taskId,
         grade: value,
         reviewedAtMs,
-        latencyMs: reviewedAtMs - shownAtRef.current,
+        // Never negative: a clock stepping back mid-card would otherwise
+        // produce a row the server rejects on every retry, and that row
+        // would hold back every later answer for the task.
+        latencyMs: Math.max(0, reviewedAtMs - shownAtRef.current),
         installationId: getInstallationId(),
       });
 
