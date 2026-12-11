@@ -34,9 +34,9 @@ methods have a spec and no runner. Nothing works offline.
 | App did not compile — a lab stylesheet lost a selector and every route returned 500 | 2026-08-22 | Fixed |
 | Typecheck red (`countSentences` imported from the wrong module) | 2026-08-25 | Fixed |
 | Token gate: 245 violations, all in experiment code | 2026-08-21 | Green — labs zone |
-| 9 tests red (fixtures pinned to live catalogue data) | 2026-08-25 | #210 |
-| Supabase project paused — production has no backend | unknown | #211 |
-| 18 open pull requests, all conflicting; 176 remote branches | August | #212 |
+| 9 tests red (fixtures pinned to live catalogue data) | 2026-08-25 | Fixed — frozen fixture in `tests/fixtures/` |
+| Supabase project paused — production has no backend | unknown | #211 — restore refused: free plan allows two active projects |
+| 18 open pull requests, all conflicting; 176 remote branches | August | 12 left (#205 landed; #148 #159 #199 #202 closed) — #212 |
 | CI failing on `main` and not blocking merges | 2026-08-25 | #213 |
 | No commit between 2026-08-25 and 2026-12-11 | | |
 
@@ -47,13 +47,13 @@ Scored as (impact + risk) × (6 − effort), each 1–5.
 | Debt | Impact | Risk | Effort | Score | Where |
 | --- | ---: | ---: | ---: | ---: | --- |
 | Red `main` is mergeable; scoped verify skips the test suite | 5 | 5 | 1 | 50 | #213 |
-| Tests coupled to live content data | 4 | 4 | 2 | 32 | #210 |
+| Tests coupled to live content data | 4 | 4 | 2 | 32 | Done |
 | Stale PRs hold ~7,000 unmerged lines (listening methods, form practice) | 4 | 4 | 3 | 24 | #212, #225, #226 |
 | Backend paused; no deploy since August | 5 | 5 | 1 | 50 | #211 |
 | `lib/` flat, 246 root files | 4 | 2 | 3 | 18 | Done — [ADR-0015](adr/0015-lib-domains-and-the-labs-zone.md) |
 | Experiments able to break the product | 3 | 5 | 2 | 32 | Done — labs zone + `check:boundaries` |
-| 83 lint warnings; six specs at the line cap | 2 | 2 | 2 | 16 | #216, #235 |
-| Two upward imports from `lib/` | 2 | 2 | 1 | 20 | #215 |
+| 51 lint warnings (was 83); six specs at the line cap | 2 | 2 | 2 | 16 | #216, #235 |
+| Two upward imports from `lib/` | 2 | 2 | 1 | 20 | Done — gate tolerates none |
 | 44 MB of experiment images | 2 | 1 | 1 | 15 | #217 |
 
 What is sound and should be kept: the spec-first process and its gates, the
@@ -96,7 +96,7 @@ start while an earlier one has open `bug` or `infra` issues.
 
 | Phase | Outcome | Issues |
 | --- | --- | --- |
-| **0 · Green and live** | `main` builds and passes every gate; backend up; stale work triaged; CI blocks red merges | #210 #211 #212 #213 #214 #215 #216 #217 #235 |
+| **0 · Green and live** | `main` builds and passes every gate; backend up; stale work triaged; CI blocks red merges | #211 #212 #213 #216 #217 #235 (done: #210 #214 #215) |
 | **1 · Finish the core loop** | The loop a learner already has survives a break and a bad card; content pipeline is legally cleared | #218 #219 #220 #221 |
 | **2 · A level you can believe** | Vocabulary estimate and CEFR skill levels with openable derivations; hours practised; method readiness | #222 #223 #224 |
 | **3 · Method breadth** | Audio step and listening methods; form practice; from 7 towards 34 hosted methods | #225 #226 #227 #228 |
