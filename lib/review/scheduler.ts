@@ -54,7 +54,10 @@ export type Task = {
   due: number;
   /** When the last review happened. Undefined until first review. */
   lastReviewAt?: number;
-  /** Consecutive `again` answers. Reset by any success. Drives suspension. */
+  /**
+   * Consecutive sittings whose first answer was `again`. Reset by a first-answer
+   * success. Same-session repeats leave it alone. Drives suspension.
+   */
   lapses: number;
   /** Append-only. The source of truth — everything above is derived from it. */
   reviews: Review[];
@@ -64,6 +67,12 @@ export type Config = {
   targetRetention: number;
   /** Consecutive lapses at which a task suspends itself (UC-013). */
   lapseThreshold: number;
+  /**
+   * A review this soon after the previous one of the same task is a
+   * same-session repeat (UC-071) and does not move the lapse count —
+   * ADR-0012 decision 12.
+   */
+  sessionGapMinutes: number;
   /** Stability in days at which a learning task graduates to review. */
   graduationStability: number;
   /**
@@ -105,6 +114,7 @@ export const FSRS_45_WEIGHTS: Weights = [
 export const DEFAULT_CONFIG: Config = {
   targetRetention: 0.9,
   lapseThreshold: 4,
+  sessionGapMinutes: 30,
   graduationStability: 1,
   heldStabilityThreshold: 7,
   matureStabilityThreshold: 21,
@@ -253,8 +263,16 @@ const step = (task: Task, grade: Grade, now: number, config: Config): Step => {
   const r = retrievability(task, now);
   const difficulty = nextDifficulty(task.difficulty, grade, w);
 
+  // Only the first answer to a task in a sitting says anything about the card.
+  // Counting the requeued repeat too would suspend a card after two bad
+  // afternoons; letting a rescued repeat reset the count would hide a card that
+  // fails first every single time (ADR-0012 decision 12).
+  const sinceLast = task.lastReviewAt === undefined ? undefined : now - task.lastReviewAt;
+  const sameSessionRepeat =
+    sinceLast !== undefined && sinceLast >= 0 && sinceLast < config.sessionGapMinutes * 60_000;
+
   if (grade === "again") {
-    const lapses = task.lapses + 1;
+    const lapses = sameSessionRepeat ? task.lapses : task.lapses + 1;
     return {
       // The POST-update difficulty feeds stability. The algorithm spec says the
       // order matters; passing the pre-update value made steps 1 and 2
@@ -267,7 +285,7 @@ const step = (task: Task, grade: Grade, now: number, config: Config): Step => {
       // transition map forbids, and the resulting illegal move discarded the
       // learner's answer entirely.
       state:
-        lapses >= config.lapseThreshold
+        !sameSessionRepeat && lapses >= config.lapseThreshold
           ? "suspended"
           : task.state === "review"
             ? "relearning"
@@ -286,7 +304,7 @@ const step = (task: Task, grade: Grade, now: number, config: Config): Step => {
       task.state === "review" || nextStability >= config.graduationStability
         ? "review"
         : task.state,
-    lapses: 0,
+    lapses: sameSessionRepeat ? task.lapses : 0,
   };
 };
 

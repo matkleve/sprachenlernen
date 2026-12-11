@@ -53,6 +53,14 @@ failure got through, not because it seemed prudent.
 - [ ] AC-17 · Given zero elapsed time since the last review, applying a grade
       shall **not** increase stability. Reviewing what you just reviewed teaches
       nothing; this is the spacing effect, not a defect.
+- [x] AC-18 · Given `again` on a task and `again` on its same-session repeat,
+      then `lapses` rises by one, not two — and four such sittings, not two,
+      reach the default threshold (ADR-0012 decision 12).
+- [x] AC-19 · Given `again` followed by `good` on the same-session repeat, then
+      `lapses` is **not** reset: a card failed first in four sittings running is
+      suspended even though each sitting ended on a success.
+- [x] AC-20 · Given a success as the first answer of a later sitting, then
+      `lapses` resets to 0.
 
 ## Check
 

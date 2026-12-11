@@ -32,7 +32,7 @@ projections testable and the recomputation in AC-9 possible.
 | 2 | A review with a grade | new memory state, a new due date, appended to the log |
 | 3 | A task and `now` | retrievability as a probability in [0, 1] |
 | 4 | A task and `now` | the interval each of the four grades would produce |
-| 5 | A task whose consecutive lapses reach the threshold | state `suspended`; its last due date is **retained but ignored** |
+| 5 | A task whose consecutive **cross-session** lapses reach the threshold | state `suspended`; its last due date is **retained but ignored**. Only the first answer to a task in a sitting moves the count — a review within `sessionGapMinutes` (default 30) of the previous one is a same-session repeat and neither adds to nor resets it ([ADR-0012](../../adr/0012-ux-decisions-requeue-i18n-leech-nav.md) decision 12) |
 | 6 | A full review log | the same state as replaying the reviews one at a time |
 | 7 | Two tasks of one word, both due for the same session | session builder includes **at most one** — see [`session-builder.md`](session-builder.md) |
 
