@@ -134,7 +134,7 @@ Do not queue these until phase 2 map is honest at pool scope.
 | **T-W8c** | ~~**Sources shell**~~ — **shipped** (`/content` index + detail) | UC-033, UC-034, UC-007 | `content-traceability.md` | Standard | T-W7, T-W8 |
 | **T-W10a** | ~~**Method material setup**~~ — topic chips + unit preview + Your own upload; Start gating. | UC-046, UC-029, UC-007 | `method-material-setup.md`, `material-unit.md` | Standard | T-W7, T-W8c, T-MU1 | **Shipped 2026-08-18** — T-E7 |
 | **T-W9** | ~~**Word capture**~~ — persist learner sources; full library intake. | UC-012 | `word-capture.md` | **Sensitive** | persistence model | **Shipped 2026-08-18** — `content_sources`, ephemeral cookie |
-| **T-W10** | **Reading surface** — tap-to-gloss on source detail shipped v1; remainder: sentence translation, comprehension, runner. | UC-007, UC-030 | [`reading-surface.md`](../specs/feature/reading-surface.md) | Standard / Sensitive | T-W8c, T-W9 | **v1 shipped 2026-08-18** — `/content/[id]` body |
+| **T-W10** | **Reading surface** — shipped on source detail: tap-to-gloss, sentence gloss hints, comprehension check; runner shipped as `extensive-reading` (#209). Remainder: **full sentence translation** only — needs a translation source, an owner decision (#220, #228). | UC-007, UC-030 | [`reading-surface.md`](../specs/feature/reading-surface.md) | Standard / Sensitive | T-W8c, T-W9 | **v1 shipped 2026-08-18** — `/content/[id]` body |
 | **T-W11** | **Session loop line (K4)** — extend `SessionComplete`: lemmas newly held + coverage delta; link to `/words` or `/content`. | UC-031 | `content-traceability.md` | Standard | T-W7 |
 | **T-W11b** | **Unlock rollup (K2)** — monthly “moved to comfortable” on `/content`; before→after lines on source detail; history snapshots. | UC-033 | `content-traceability.md`, `coverage.md` | **Sensitive** | T-W7, T-W8c |
 | **T-LD1** | **Listening defer** — infra shipped; menu UI removed 2026-08-18; UI on mixed stacks — UC-077 | UC-045, UC-077 | `listening-defer.md` | Standard | mixed-stack chrome |
@@ -212,7 +212,7 @@ Quick reference: where each vocabulary-heavy use case lands.
 | UC-019 | Learn for something specific | 5 | ✓ draft | — | **T-W23** → **T-W26** |
 | UC-069 | App in my language | 1/3 | ✓ | partial (chrome ✓; glosses via resolver) | app-texts AC remainder |
 | UC-076 | Example sentence on card | 3 | ✓ draft | — | **T-W19** |
-| UC-007 | Read at my level | 3 | ✓ draft | partial (tap-to-gloss v1) | T-W10 remainder |
+| UC-007 | Read at my level | 3 | ✓ active | tap-to-gloss, sentence hints, comprehension, timed reading runner | full sentence translation (#220) |
 
 Full list: 43 vocabulary-touching use cases; 15 with spec links; 8 with meaningful
 code. Do not try to link all 28 unlinked use cases until their specs exist —

@@ -18,24 +18,35 @@ type ComprehensionQuestionsStepProps = {
   config: Record<string, unknown>;
 };
 
-function parseQuestions(config: Record<string, unknown>): Question[] {
+type Translate = (key: string) => string;
+
+/** Literal text wins; otherwise the key is looked up in `exerciseRunner`. */
+function resolveText(literal: unknown, key: unknown, t: Translate): string | null {
+  if (typeof literal === "string") return literal;
+  if (typeof key === "string") return t(key);
+  return null;
+}
+
+function parseQuestions(config: Record<string, unknown>, t: Translate): Question[] {
   if (!Array.isArray(config.questions)) return [];
   return config.questions.flatMap((entry) => {
     if (!entry || typeof entry !== "object") return [];
     const question = entry as Record<string, unknown>;
-    if (typeof question.id !== "string" || typeof question.prompt !== "string") return [];
+    const prompt = resolveText(question.prompt, question.promptKey, t);
+    if (typeof question.id !== "string" || prompt === null) return [];
     if (!Array.isArray(question.options)) return [];
     const options = question.options.flatMap((option) => {
       if (!option || typeof option !== "object") return [];
       const row = option as Record<string, unknown>;
-      if (typeof row.id !== "string" || typeof row.label !== "string") return [];
-      return [{ id: row.id, label: row.label }];
+      const label = resolveText(row.label, row.labelKey, t);
+      if (typeof row.id !== "string" || label === null) return [];
+      return [{ id: row.id, label }];
     });
     if (options.length === 0) return [];
     return [
       {
         id: question.id,
-        prompt: question.prompt,
+        prompt,
         options,
         correctOptionId:
           typeof question.correctOptionId === "string" ? question.correctOptionId : undefined,
@@ -46,7 +57,7 @@ function parseQuestions(config: Record<string, unknown>): Question[] {
 
 export function ComprehensionQuestionsStep({ config }: ComprehensionQuestionsStepProps) {
   const t = useTranslations("exerciseRunner");
-  const questions = parseQuestions(config);
+  const questions = parseQuestions(config, t as unknown as Translate);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
 
